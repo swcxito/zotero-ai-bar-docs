@@ -1,0 +1,68 @@
+---
+import { Sun, Moon } from '@lucide/astro';
+---
+
+<script is:inline>
+  // 初始主题设置，防止闪屏
+  (function() {
+    const theme = localStorage.getItem('theme') || 'light';
+    const isDark = theme === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+    document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+  })();
+</script>
+
+<button
+  id="theme-toggle"
+  class="group p-2 hover:scale-110 transition-all active:scale-95 cursor-pointer text-slate-700 dark:text-rose-400 flex items-center justify-center"
+  aria-label="切换主题"
+>
+  <span id="theme-icon-light" class="hidden"><Sun size={24} /></span>
+  <span id="theme-icon-dark" class="hidden"><Moon size={24} /></span>
+</button>
+
+<script>
+  function initTheme() {
+    const themeToggle = document.getElementById('theme-toggle');
+    const lightIcon = document.getElementById('theme-icon-light');
+    const darkIcon = document.getElementById('theme-icon-dark');
+
+    function getTheme() {
+      return localStorage.getItem('theme') || 'light';
+    }
+
+    function updateUI(theme: string) {
+      if (!lightIcon || !darkIcon) return;
+
+      // 切换图标显示（显示当前模式对应的图标，点击则切换到另一种）
+      // 这里逻辑改为：如果是浅色模式，显示太阳图标；如果是深色模式，显示月亮图标
+      const isDark = theme === 'dark';
+      
+      if (isDark) {
+        lightIcon.classList.add('hidden');
+        darkIcon.classList.remove('hidden');
+      } else {
+        lightIcon.classList.remove('hidden');
+        darkIcon.classList.add('hidden');
+      }
+
+      document.documentElement.classList.toggle('dark', isDark);
+      document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    }
+
+    // 初始化 UI
+    updateUI(getTheme());
+
+    themeToggle?.addEventListener('click', () => {
+      const currentTheme = getTheme();
+      const nextTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+      localStorage.setItem('theme', nextTheme);
+      updateUI(nextTheme);
+    });
+  }
+
+  // 处理 Astro 页面导航后的重新初始化
+  initTheme();
+  document.addEventListener('astro:after-swap', initTheme);
+</script>

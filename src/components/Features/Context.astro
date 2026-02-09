@@ -1,0 +1,44 @@
+---
+import Image from "astro/components/Image.astro";
+import { getImage } from "astro:assets";
+import FeatureSection from "../FeatureSection.astro";
+import { ALargeSmall, ScanText, TextSelect, TextQuote } from "@lucide/astro";
+import unuseImg from "../../assets/context-off.png";
+import useImg from "../../assets/context-on.png";
+import ImageSwitcher from "./ImageSwitcher.svelte";
+---
+
+<FeatureSection
+  title="上下文提取"
+  description="AI 回答的质量，与上下文息息相关。智能提取文献中的关键信息，提升 AI 回答的准确度与相关性。"
+  features={[
+    { icon: ALargeSmall, detail: "精确锁定缩写" },
+    { icon: TextQuote, detail: "联系前后语境" },
+    { icon: TextSelect, detail: "结合全文信息（即将推出）" },
+  ]}
+  iconColorClass="bg-blue-500"
+  bgColorClass="from-blue-500"
+  featureColorClass="text-blue-600 dark:text-blue-400"
+  reversed={true}
+  icon={ScanText}
+>
+  <ImageSwitcher
+    client:load
+    mode="image"
+    activeColor="#3b82f6"
+    imgA={unuseImg.src}
+    imgB={useImg.src}
+    txtA="直接提问"
+    txtB="提取上下文提问"
+  />
+  <ImageSwitcher
+    client:load
+    slot="footer"
+    mode="toggle"
+    activeColor="#3b82f6"
+    imgA={unuseImg.src}
+    imgB={useImg.src}
+    txtA="直接提问"
+    txtB="提取上下文提问"
+  />
+</FeatureSection>

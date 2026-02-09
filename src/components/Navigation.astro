@@ -1,0 +1,31 @@
+---
+import "../styles/global.css"
+import DayNightButton from "./DayNightButton.astro";
+import {ExternalLink} from '@lucide/astro';
+---
+
+<nav class="fixed top-0 w-full z-50 glass border-b border-rose-100 dark:border-rose-900/30">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between h-16 items-center">
+      <div class="flex items-center gap-2 group cursor-pointer">
+        <div
+          class="w-8 h-8 bg-rose-500 rounded-lg flex items-center justify-center text-white font-bold shadow-lg shadow-rose-500/30">
+          Z
+        </div>
+        <span class="text-xl font-bold bg-clip-text text-transparent bg-linear-to-r from-rose-600 to-rose-400">
+                Zotero AI Bar
+              </span>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <div class="flex items-center gap-6 text-sm font-medium">
+          <a href="https://github.com/swcxito/zotero-ai-bar"
+             class="hover:text-rose-500 transition-colors flex items-center gap-1 text-base">
+            <ExternalLink class="size-4"/>
+            Github</a>
+        </div>
+        <DayNightButton/>
+      </div>
+    </div>
+  </div>
+</nav>

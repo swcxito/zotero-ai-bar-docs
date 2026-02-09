@@ -1,0 +1,25 @@
+---
+import Image from "astro/components/Image.astro";
+import FeatureSection from "../FeatureSection.astro";
+import {TextCursor,BookOpenCheck,MessageCircleQuestionMark,Languages} from "@lucide/astro";
+import testImg from "../../assets/fun-context-unuse.png";
+---
+
+<FeatureSection
+  title="划词工具栏"
+  description="文献阅读时的得力助手。一划，一点，AI 问答只在弹指之间。"
+  features={[
+    {detail: "AI 解释，名词不再晦涩难懂",icon: BookOpenCheck},
+    {detail: "AI 翻译，跨语言阅读无障碍",icon: Languages},
+    {detail: "AI 问答，快速获取文献信息",icon: MessageCircleQuestionMark},
+  ]}
+  iconColorClass="bg-rose-500"
+  bgColorClass="from-rose-500"
+  featureColorClass="text-rose-600 dark:text-rose-400"
+  reversed={false}
+  icon={TextCursor}
+>
+  <video autoplay muted loop
+  src="/videos/barDemo.mp4"
+  />
+</FeatureSection>
