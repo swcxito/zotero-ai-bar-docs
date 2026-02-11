@@ -1,0 +1,111 @@
+---
+import { useTranslations, type SupportedLanguage } from '../i18n/utils';
+import { Download, FileBox, Zap } from "@lucide/astro";
+
+interface Props {
+  lang: SupportedLanguage;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const successLink = lang === 'en' ? '/success' : `/${lang}/success`;
+---
+
+<main class="grow">
+  <!-- Header Section -->
+  <section class="pt-32 pb-16 px-4 relative overflow-hidden text-center">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-125 bg-rose-400/10 blur-[120px] rounded-full -z-10"></div>
+    
+    <div class="max-w-4xl mx-auto space-y-6">
+      <h1 class="text-4xl md:text-6xl font-black tracking-tight leading-none">
+        <span class="bg-clip-text text-transparent bg-linear-to-r from-rose-600 to-rose-400">
+          {t('downloads.title')}
+        </span>
+      </h1>
+      <p class="text-xl md:text-2xl text-slate-600 dark:text-slate-300 font-medium">
+        {t('downloads.subtitle')}
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Download Card -->
+  <section class="px-4 pb-24">
+    <div class="max-w-3xl mx-auto">
+      <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 md:p-12 border border-slate-200 dark:border-slate-700 shadow-2xl relative overflow-hidden group hover:border-rose-200 dark:hover:border-rose-900/50 transition-all duration-300">
+        <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
+          <Download size={120} />
+        </div>
+
+        <div class="relative z-10 flex flex-col items-center text-center space-y-8">
+          <div class="p-4 bg-rose-50 dark:bg-rose-900/20 text-rose-600 dark:text-rose-400 rounded-2xl ring-1 ring-rose-100 dark:ring-rose-800 transition-all duration-300">
+            <FileBox size={40} />
+          </div>
+          
+          <div class="space-y-4">
+            <h2 class="text-3xl font-bold tracking-tight">{t('downloads.latestRelease')}</h2>
+            <div class="flex flex-wrap justify-center gap-3">
+              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1.5 transition-all duration-300">
+                <Zap size={14} class="text-amber-500"/> {t('downloads.compatible')}
+              </span>
+            </div>
+          </div>
+
+          <a
+            href={successLink}
+            class="flex items-center gap-3 px-8 py-4 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold text-xl shadow-lg shadow-rose-600/30 transition-all hover:scale-105 active:scale-95 w-full md:w-auto justify-center"
+          >
+            <Download size={24} />
+            <span>{t('downloads.downloadBtn')}</span>
+          </a>
+          
+          <p class="text-slate-500 dark:text-slate-400 text-sm">
+            {t('downloads.viewAll')} <a href="https://github.com/swcxito/zotero-ai-bar/releases" target="_blank" class="text-rose-600 dark:text-rose-400 font-bold hover:underline">{t('downloads.allReleases')}</a> {t('downloads.onGithub')}
+          </p>
+        </div>
+      </div>
+      
+      <!-- Installation Steps -->
+      <div class="mt-20 space-y-10">
+        <div class="text-center space-y-4">
+          <h3 class="text-2xl md:text-3xl font-bold">{t('downloads.installGuide')}</h3>
+          <p class="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">{t('downloads.installDesc')}</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Step 1 -->
+          <div class="relative p-6 bg-white dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-300">
+            <div class="absolute -right-4 -top-4 text-slate-100 dark:text-slate-800/50 font-black text-8xl z-0 pointer-events-none select-none transition-all duration-300">1</div>
+            <div class="relative z-10">
+              <h4 class="font-bold text-lg mb-2 text-rose-600 dark:text-rose-400">{t('downloads.step1Title')}</h4>
+              <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                {t('downloads.step1Desc')}
+              </p>
+            </div>
+          </div>
+          
+          <!-- Step 2 -->
+          <div class="relative p-6 bg-white dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-300">
+            <div class="absolute -right-4 -top-4 text-slate-100 dark:text-slate-800/50 font-black text-8xl z-0 pointer-events-none select-none transition-all duration-300">2</div>
+            <div class="relative z-10">
+              <h4 class="font-bold text-lg mb-2 text-rose-600 dark:text-rose-400">{t('downloads.step2Title')}</h4>
+              <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                {t('downloads.step2Desc')}
+              </p>
+            </div>
+          </div>
+          
+          <!-- Step 3 -->
+          <a href={t('downloads.step3Link')} class="relative p-6 bg-white dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-300">
+            <div class="absolute -right-4 -top-4 text-slate-100 dark:text-slate-800/50 font-black text-8xl z-0 pointer-events-none select-none transition-all duration-300">3</div>
+            <div class="relative z-10">
+              <h4 class="font-bold text-lg mb-2 text-rose-600 dark:text-rose-400">{t('downloads.step3Title')}</h4>
+              <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                {t('downloads.step3Desc')} <span class="text-rose-600 dark:text-red-400 font-bold">·</span>
+              </p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

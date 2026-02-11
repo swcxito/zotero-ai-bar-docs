@@ -4,37 +4,84 @@ import { getImage } from "astro:assets";
 import FeatureSection from "../FeatureSection.astro";
 import {Languages, Globe, MessageSquare} from "@lucide/astro";
 import MultiLangSwitcher from "./MultiLangSwitcher.svelte";
-import enImg from "../../assets/lang-en.png";
-import zhImg from "../../assets/lang-zh.png";
-import frImg from "../../assets/lang-fr.png";
-import deImg from "../../assets/lang-de.png";
-import jpImg from "../../assets/lang-jp.png";
+import enImgSrc from "../../assets/lang-en.png";
+import zhImgSrc from "../../assets/lang-zh.png";
+import frImgSrc from "../../assets/lang-fr.png";
+import deImgSrc from "../../assets/lang-de.png";
+import jpImgSrc from "../../assets/lang-jp.png";
 import { Zotero } from "simple-icons-astro";
+import { useTranslations } from '../../i18n/utils';
+import type { SupportedLanguage } from '../../i18n/ui';
+
+interface Props {
+  lang: SupportedLanguage;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// 优化图片尺寸，根据实际显示大小生成响应式图片
+const enImg = await getImage({ 
+  src: enImgSrc, 
+  width: 536,  // 2x for retina (268 * 2)
+  height: 596, // 2x for retina (298 * 2)
+  format: 'webp',
+  quality: 80
+});
+const zhImg = await getImage({ 
+  src: zhImgSrc, 
+  width: 536, 
+  height: 596,
+  format: 'webp',
+  quality: 80
+});
+const frImg = await getImage({ 
+  src: frImgSrc, 
+  width: 536, 
+  height: 596,
+  format: 'webp',
+  quality: 80
+});
+const deImg = await getImage({ 
+  src: deImgSrc, 
+  width: 536, 
+  height: 596,
+  format: 'webp',
+  quality: 80
+});
+const jpImg = await getImage({ 
+  src: jpImgSrc, 
+  width: 536, 
+  height: 596,
+  format: 'webp',
+  quality: 80
+});
 ---
 
 <FeatureSection
-  title="多语言支持"
-  description="不再受限于语言鸿沟。无论是文献语言和你的母语，AI 都能为你精准提取核心要点，翻译、解释一气呵成。"
+  title={t('features.multiLang.title') as unknown as string}
+  description={t('features.multiLang.description') as unknown as string}
   features={[
-    {detail: "自动跟随 Zotero 语言输出", icon: Zotero},
-    {detail: "多语种互译，精准还原术语", icon: Globe},
-    {detail: "智能问答，打破语言阅读障碍", icon: MessageSquare},
+    {detail: t('features.multiLang.f1') as unknown as string, icon: Zotero},
+    {detail: t('features.multiLang.f2') as unknown as string, icon: Globe},
+    {detail: t('features.multiLang.f3') as unknown as string, icon: MessageSquare},
   ]}
   iconColorClass="bg-emerald-500"
   bgColorClass="from-emerald-500"
-  featureColorClass="text-emerald-600 dark:text-emerald-400"
+  featureColorClass="text-emerald-700 dark:text-emerald-300"
   reversed={true}
   icon={Languages}
 >
   <MultiLangSwitcher 
-    client:load 
-    activeColor="#10b981"
+    client:visible 
+    activeColor="#059669"
+    activeColorDark="#34d399"
     items={[
-      { label: "English", image: enImg.src },
-      { label: "简体中文", image: zhImg.src },
-      { label: "Deutsch", image: deImg.src },
-      { label: "Français", image: frImg.src },
-      { label: "日本語", image: jpImg.src },
+      { label: "English", image: enImg.src, width: enImg.attributes.width, height: enImg.attributes.height },
+      { label: "简体中文", image: zhImg.src, width: zhImg.attributes.width, height: zhImg.attributes.height },
+      { label: "Deutsch", image: deImg.src, width: deImg.attributes.width, height: deImg.attributes.height },
+      { label: "Français", image: frImg.src, width: frImg.attributes.width, height: frImg.attributes.height },
+      { label: "日本語", image: jpImg.src, width: jpImg.attributes.width, height: jpImg.attributes.height },
     ]}
   />
 </FeatureSection>

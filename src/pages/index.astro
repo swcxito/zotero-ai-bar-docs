@@ -3,7 +3,6 @@ import "../styles/global.css";
 import Hero from "../components/Hero.astro";
 import Navigation from "../components/Navigation.astro";
 import Footer from "../components/Footer.astro";
-import FeatureSection from "../components/FeatureSection.astro";
 import SelectionBar from "../components/Features/SelectionBar.astro";
 import Context from "../components/Features/Context.astro";
 import MultiLang from "../components/Features/MultiLang.astro";
@@ -11,32 +10,58 @@ import QuickStart from "../components/QuickStart.svelte";
 import RichText from "../components/Features/RichText.svelte";
 import { ChevronDown } from "@lucide/astro";
 import RoadMap from "../components/RoadMap.astro";
+
+const lang = "en";
 ---
 
-<html lang="zh-CN" class="scroll-smooth">
+<html lang={lang} class="scroll-smooth motion-safe:scroll-smooth">
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Zotero AI Bar</title>
-  <!--<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="fukeke" data-description="Support me on Buy me a coffee!" data-message="Thank you for trying this plugin! You can buy me a coffee." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script>-->
+  <title>Zotero AI Bar - AI-Powered Research Assistant for Zotero</title>
+  <meta name="description" content="Enhance your Zotero research workflow with AI-powered context-aware assistance, multi-language support, and intelligent selection tools."/>
+  <meta name="keywords" content="Zotero, AI, research assistant, academic tools, citation management"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="Zotero AI Bar"/>
+  <meta property="og:description" content="AI-powered research assistant for Zotero"/>
+  <meta property="og:type" content="website"/>
+  
+  <!-- Performance hints -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com"/>
+  
+  <script is:inline>
+    // Language detection
+    try {
+      if (!localStorage.getItem('selected-lang')) {
+        const userLang = navigator.language.toLowerCase();
+        if (userLang.startsWith('zh')) {
+          window.location.replace('/zh-cn');
+        }
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body
   class="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-300"
 >
-  <Navigation/>
-  <Hero/>
-  <section id="features" class="py-24">
-    <SelectionBar/>
-    <Context/>
-    <RichText client:visible/>
-    <MultiLang/>
-  </section>
-  <section id="quickstart">
-  <QuickStart client:visible>
-    <ChevronDown/>
-  </QuickStart>
-  </section>
-  <RoadMap/>
-  <Footer/>
+  <Navigation lang={lang}/>
+  <main>
+    <Hero lang={lang}/>
+    <section id="features" class="py-24">
+      <SelectionBar lang={lang}/>
+      <Context lang={lang}/>
+      <RichText client:visible lang={lang}/>
+      <MultiLang lang={lang}/>
+    </section>
+    <section id="quickstart">
+      <QuickStart client:visible lang={lang}>
+        <ChevronDown/>
+      </QuickStart>
+    </section>
+    <RoadMap lang={lang}/>
+  </main>
+  <Footer lang={lang}/>
 </body>
 </html>

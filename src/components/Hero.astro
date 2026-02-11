@@ -1,33 +1,41 @@
 ---
-import "../styles/global.css";
 import {Sparkles, PlayCircle, FileText, Download, Heart, Coffee, Github} from "@lucide/astro";
+import { useTranslations } from '../i18n/utils';
+import type { SupportedLanguage } from '../i18n/ui';
+
+interface Props {
+  lang: SupportedLanguage;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 ---
 
 <section class="pt-24 pb-20 px-4 relative overflow-hidden text-center">
   <div
-    class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[500px] bg-rose-400/10 blur-[120px] rounded-full -z-10"></div>
+    class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-125 bg-rose-400/10 blur-[120px] rounded-full -z-10"></div>
 
   <div class="max-w-5xl mx-auto space-y-12">
     <div
-      class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 text-sm font-bold border border-rose-100 dark:border-rose-800 shadow-sm">
+      class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 text-sm font-bold border border-rose-100 dark:border-rose-800 shadow-sm">
       <Sparkles size={14}/>
-      <span>适配 Zotero 7 / 8</span>
+      <span>{t('hero.badge')}</span>
     </div>
 
     <div class="space-y-6">
       <h1 class="text-5xl md:text-7xl font-black tracking-tight leading-none">
-            <span class="bg-clip-text text-transparent bg-gradient-to-r from-rose-600 to-rose-400">
-              Zotero AI Bar
+            <span class="bg-clip-text text-transparent bg-linear-to-r from-rose-600 to-rose-400">
+              {t('hero.title')}
             </span>
       </h1>
 
       <div class="space-y-4">
         <h2 class="text-2xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          你手边的 AI 助手
+          {t('hero.subtitle')}
         </h2>
         <div class="space-y-2">
           <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 font-medium">
-            只需一划一点，剩下的让 AI 帮你搞定
+            {t('hero.description')}
           </p>
         </div>
       </div>
@@ -40,42 +48,42 @@ import {Sparkles, PlayCircle, FileText, Download, Heart, Coffee, Github} from "@
           class="px-8 py-5 bg-white dark:bg-slate-800 text-slate-900 dark:text-white border-2 border-slate-200 dark:border-slate-700 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all hover:-translate-y-1 shadow-sm active:scale-95"
         >
           <PlayCircle size={22}/>
-          快速开始
+          {t('hero.button.quickstart')}
         </a>
 
         <a
-          href="guides/example"
+          href={lang.toLowerCase() === 'en' ? '/en/guides/install' : '/zh-cn/guides/install'}
           target="_blank"
           rel="noopener noreferrer"
           class="px-8 py-5 bg-white dark:bg-slate-800 text-slate-900 dark:text-white border-2 border-slate-200 dark:border-slate-700 rounded-2xl font-bold text-lg flex items-center justify-center gap-3 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all hover:-translate-y-1 shadow-sm active:scale-95"
         >
           <FileText size={22}/>
-          查看文档
+          {t('hero.button.docs')}
         </a>
       </div>
 
       <div class="flex justify-center">
         <a
-          href="https://github.com/swcxito/zotero-ai-bar/releases"
+          href={`/${lang.toLowerCase()}/downloads`}
           target="_blank"
           rel="noopener noreferrer"
           class="group flex items-center justify-center gap-3 px-4 py-5 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl font-bold text-lg shadow-xl shadow-rose-600/30 transition-all duration-300 hover:-translate-y-1 active:scale-95 w-full max-w-sm"
         >
           <Download size={24} class="transition-transform group-hover:scale-110"/>
-          <span>下载插件 (Releases)</span>
+          <span>{t('hero.button.download')}</span>
         </a>
       </div>
 
       <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
         <a href="https://afdian.com/a/fukeke" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-6 py-2.5 bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 border border-purple-100 dark:border-purple-800 rounded-xl font-bold hover:bg-purple-100 dark:hover:bg-purple-900/40 transition-all shadow-sm">
+           class="inline-flex items-center gap-2 px-6 py-2.5 bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300 border border-purple-100 dark:border-purple-800 rounded-xl font-bold hover:bg-purple-100 dark:hover:bg-purple-900/40 transition-all shadow-sm">
           <Heart size={18}/>
-          爱发电赞助
+          {t('hero.button.sponsor.afdian')}
         </a>
         <a href="https://www.buymeacoffee.com/fukeke" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-6 py-2.5 bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400 border border-amber-100 dark:border-amber-800 rounded-xl font-bold hover:bg-amber-100 dark:hover:bg-amber-900/40 transition-all shadow-sm">
+           class="inline-flex items-center gap-2 px-6 py-2.5 bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 border border-amber-100 dark:border-amber-800 rounded-xl font-bold hover:bg-amber-100 dark:hover:bg-amber-900/40 transition-all shadow-sm">
           <Coffee size={18}/>
-          Buy Me a Coffee
+          {t('hero.button.sponsor.coffee')}
         </a>
       </div>
     </div>
@@ -85,9 +93,9 @@ import {Sparkles, PlayCircle, FileText, Download, Heart, Coffee, Github} from "@
          class="group flex items-center gap-3 text-xl font-mono text-slate-500 hover:text-rose-500 transition-all">
         <Github size={24} class="group-hover:rotate-12 transition-transform"/>
         <span
-          class="underline underline-offset-8 decoration-slate-200 dark:decoration-slate-800 group-hover:decoration-rose-500/50 font-bold tracking-tight">swcxito/zotero-ai-bar</span>
+          class="underline underline-offset-8 decoration-slate-200 dark:decoration-slate-700 group-hover:decoration-rose-500/50 font-bold tracking-tight">swcxito/zotero-ai-bar</span>
       </a>
-      <span class="text-[10px] uppercase tracking-[0.3em] text-slate-400 opacity-60 font-black">AGPL-3.0 LICENSE</span>
+      <span class="text-[10px] uppercase tracking-[0.3em] text-slate-500 dark:text-slate-400 font-black">AGPL-3.0 LICENSE</span>
     </div>
   </div>
 </section>

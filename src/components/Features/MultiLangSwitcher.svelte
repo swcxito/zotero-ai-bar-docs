@@ -2,7 +2,13 @@
   import { fade } from 'svelte/transition';
   import { onMount, onDestroy } from 'svelte';
 
-  let { items = [], activeColor = '#10b981', autoPlay = true, interval = 5000 } = $props();
+  let { 
+    items = [], 
+    activeColor = '#059669', 
+    activeColorDark = '#34d399', 
+    autoPlay = true, 
+    interval = 5000 
+  } = $props();
   let activeIndex = $state(0);
   let intervalId;
   let isPaused = $state(false);
@@ -48,7 +54,13 @@
   });
 </script>
 
-<div role="region" aria-label="Multi-language switcher" class="flex flex-row h-112 w-full" onmouseleave={handleMouseLeave}>
+<div 
+  role="region" 
+  aria-label="Multi-language switcher" 
+  class="flex flex-row h-112 w-full multilang-switcher-wrapper" 
+  onmouseleave={handleMouseLeave}
+  style="--active-color: {activeColor}; --active-color-dark: {activeColorDark}"
+>
     <!-- 图片展示区域 -->
   <div class="flex-1 relative overflow-hidden flex items-center justify-center bg-zinc-100 dark:bg-slate-800/30">
     {#each items as item, i}
@@ -61,7 +73,11 @@
           <img 
             src={item.image} 
             alt={item.label} 
+            width={item.width}
+            height={item.height}
             class="w-full h-full object-contain"
+            loading={i === 0 ? "eager" : "lazy"}
+            fetchpriority={i === 0 ? "high" : "auto"}
           />
         </div>
       {/if}
@@ -73,18 +89,16 @@
     {#each items as item, i}
       <button
         onmouseenter={() => handleMouseEnter(i)}
-        class="relative py-3 w-full rounded-lg text-sm font-bold transition-all duration-300 overflow-hidden border {activeIndex === i ? 'shadow-sm translate-x-1' : 'border-transparent text-slate-400 hover:text-slate-600 dark:hover:text-slate-300'}"
-        style="
-          border-color: {activeIndex === i ? activeColor : 'transparent'};
-          color: {activeIndex === i ? activeColor : ''};
-          background-color: {activeIndex === i ? `${activeColor}10` : 'transparent'};
-        "
+        class="relative py-3 w-full rounded-lg text-sm font-bold transition-all duration-300 overflow-hidden border {activeIndex === i ? 'shadow-sm translate-x-1' : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300'}"
+        style:border-color={activeIndex === i ? 'var(--active-color-current)' : 'transparent'}
+        style:color={activeIndex === i ? 'var(--active-color-current)' : ''}
+        style:background-color={activeIndex === i ? 'color-mix(in srgb, var(--active-color-current) 10%, transparent)' : 'transparent'}
       >
         {item.label}
         {#if activeIndex === i}
           <div 
             class="absolute left-0 top-0 bottom-0 w-1" 
-            style="background-color: {activeColor}"
+            style="background-color: var(--active-color-current)"
           ></div>
         {/if}
       </button>
@@ -96,5 +110,13 @@
   button {
     cursor: pointer;
     outline: none;
+  }
+
+  .multilang-switcher-wrapper {
+    --active-color-current: var(--active-color);
+  }
+
+  :global(.dark) .multilang-switcher-wrapper {
+    --active-color-current: var(--active-color-dark);
   }
 </style>

@@ -1,0 +1,57 @@
+---
+import "../../styles/global.css";
+import Hero from "../../components/Hero.astro";
+import Navigation from "../../components/Navigation.astro";
+import Footer from "../../components/Footer.astro";
+import SelectionBar from "../../components/Features/SelectionBar.astro";
+import Context from "../../components/Features/Context.astro";
+import MultiLang from "../../components/Features/MultiLang.astro";
+import QuickStart from "../../components/QuickStart.svelte";
+import RichText from "../../components/Features/RichText.svelte";
+import { ChevronDown } from "@lucide/astro";
+import RoadMap from "../../components/RoadMap.astro";
+
+const lang = "zh-cn";
+---
+
+<html lang={lang} class="scroll-smooth motion-safe:scroll-smooth">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Zotero AI Bar - AI驱动的Zotero研究助手</title>
+  <meta name="description" content="使用AI驱动的上下文感知助手、多语言支持和智能选择工具增强您的Zotero研究工作流程。"/>
+  <meta name="keywords" content="Zotero, AI, 研究助手, 学术工具, 文献管理"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  
+  <!-- Open Graph / Social Media -->
+  <meta property="og:title" content="Zotero AI Bar"/>
+  <meta property="og:description" content="AI驱动的Zotero研究助手"/>
+  <meta property="og:type" content="website"/>
+  
+  <!-- Performance hints -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com"/>
+  
+  <!--<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="fukeke" data-description="Support me on Buy me a coffee!" data-message="Thank you for trying this plugin! You can buy me a coffee." data-color="#FF5F5F" data-position="Right" data-x_margin="18" data-y_margin="18"></script>-->
+</head>
+<body
+  class="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-300"
+>
+  <Navigation lang={lang}/>
+  <main>
+    <Hero lang={lang}/>
+    <section id="features" class="py-24">
+      <SelectionBar lang={lang}/>
+      <Context lang={lang}/>
+      <RichText client:visible lang={lang}/>
+      <MultiLang lang={lang}/>
+    </section>
+    <section id="quickstart">
+      <QuickStart client:visible lang={lang}>
+        <ChevronDown/>
+      </QuickStart>
+    </section>
+    <RoadMap lang={lang}/>
+  </main>
+  <Footer lang={lang}/>
+</body>
+</html>

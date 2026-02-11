@@ -1,36 +1,40 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import {getVideoSuffix, useTranslations} from '../i18n/utils';
+  import type { SupportedLanguage } from '../i18n/ui';
 
-  let { children }: { children?: Snippet } = $props();
+  let { children, lang = 'en' }: { children?: Snippet, lang?: SupportedLanguage } = $props();
   let activeStep = $state(1);
 
-  const steps = [
+  const t = $derived(useTranslations(lang));
+
+  const steps = $derived.by(() => [
     {
       step: 1,
-      text: "下载并安装 Zotero AI Bar 插件 (.xpi 文件)",
-      video: "/videos/step1.mp4",
+      text: t('quickstart.step1'),
+      video: `/videos/step1${getVideoSuffix(lang)}.mp4`,
     },
     {
       step: 2,
-      text: "在 Zotero 设置中找到 AI Bar 标签页",
-      video: "/videos/step2.mp4",
+      text: t('quickstart.step2'),
+      video: `/videos/step2${getVideoSuffix(lang)}.mp4`,
     },
     {
       step: 3,
-      text: "添加 AI 供应商，填写 API Key 和模型名称",
-      video: "/videos/step3.mp4",
+      text: t('quickstart.step3'),
+      video: `/videos/step3${getVideoSuffix(lang)}.mp4`,
     },
     {
       step: 4,
-      text: "保存设置并返回阅读器",
-      video: "/videos/step4.mp4",
+      text: t('quickstart.step4'),
+      video: `/videos/step4${getVideoSuffix(lang)}.mp4`,
     },
     {
       step: 5,
-      text: "划选一段文字，点击出现的 AI 按钮！",
-      video: "/videos/barDemo.mp4",
+      text: t('quickstart.step5'),
+      video: `/videos/barDemo${getVideoSuffix(lang)}.mp4`,
     },
-  ];
+  ]);
 
   function toggleStep(step: number) {
     activeStep = activeStep === step ? 0 : step;
@@ -41,10 +45,10 @@
   <div class="mx-auto max-w-4xl px-4">
     <div class="mb-16 text-center">
       <h2 class="mb-4 text-4xl font-black text-slate-900 dark:text-white">
-        快速开始
+        {t('quickstart.title')}
       </h2>
-      <p class="text-lg font-medium text-slate-500 dark:text-slate-400">
-        只需五步，开启你的科研 AI 之旅
+      <p class="text-lg font-medium text-slate-500 dark:text-slate-300">
+        {t('quickstart.subtitle')}
       </p>
     </div>
 
@@ -64,8 +68,7 @@
               class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-lg font-black transition-all duration-300 md:h-12 md:w-12 md:text-xl {activeStep ===
               item.step
                 ? 'bg-rose-600 text-white shadow-lg shadow-rose-600/20'
-                : 'bg-slate-100 text-slate-500 group-hover:bg-rose-50 group-hover:text-rose-600 dark:bg-slate-800 dark:text-slate-400 dark:group-hover:bg-rose-900/20'}"
-            >
+                : 'bg-slate-100 text-slate-500 group-hover:bg-rose-50 group-hover:text-rose-600 dark:bg-slate-800 dark:text-slate-300 dark:group-hover:bg-rose-900/20 dark:group-hover:text-rose-300'}">
               {item.step}
             </div>
             <div
@@ -74,7 +77,7 @@
               {item.text}
             </div>
             <div
-              class="h-6 w-6 text-slate-400 transition-transform duration-300 {activeStep ===
+              class="h-6 w-6 text-slate-600 dark:text-slate-400 transition-transform duration-300 {activeStep ===
               item.step
                 ? 'rotate-180 text-rose-600'
                 : ''}"
@@ -100,6 +103,7 @@
                     loop
                     muted
                     playsinline
+                    preload={item.step === 5 ? "none" : "metadata"}
                     class="h-auto w-full object-cover"
                   >
                   </video>

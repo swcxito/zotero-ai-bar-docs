@@ -3,7 +3,12 @@
   import { imageState } from './imageStore.svelte.ts';
   import { onMount, onDestroy } from 'svelte';
 
-  let { activeColor = '#3b82f6', imgA, imgB, txtA, txtB, mode = 'both', autoPlay = true, interval = 5000 } = $props();
+  let { 
+    activeColor = '#2563eb', 
+    activeColorDark = '#93c5fd', 
+    imgA, imgB, widthA, heightA, widthB, heightB, txtA, txtB, 
+    mode = 'both', autoPlay = true, interval = 5000 
+  } = $props();
   
   let intervalId;
   let isPaused = $state(false);
@@ -27,6 +32,16 @@
     }
   }
 
+  function resetAutoPlay() {
+    stopAutoPlay();
+    startAutoPlay();
+  }
+
+  function handleToggle() {
+    toggle();
+    resetAutoPlay();
+  }
+
   function handleMouseEnter() {
     isPaused = true;
     stopAutoPlay();
@@ -48,6 +63,7 @@
   });
 </script>
 
+<div class="image-switcher-wrapper" style="--active-color: {activeColor}; --active-color-dark: {activeColorDark}">
 {#if mode === 'image' || mode === 'both'}
 <div 
   role="region"
@@ -59,27 +75,31 @@
   <div class="relative w-full grid grid-cols-1 grid-rows-1">
     {#if !imageState.isActive}
       <div 
-        class="col-start-1 row-start-1 w-full flex items-start justify-center"
+        class="col-start-1 row-start-1 w-full flex items-start justify-center text-slate-900 dark:text-slate-100"
         in:fly={{ x: -20, duration: 400 }}
         out:fade={{ duration: 400 }}
       >
         <img 
           src={imgA} 
           alt={txtA} 
+          width={widthA}
+          height={heightA}
           class="w-full h-auto object-contain" 
           loading="eager"
-
+          fetchpriority="high"
         />
       </div>
     {:else}
       <div 
-        class="col-start-1 row-start-1 w-full flex items-start justify-center"
+        class="col-start-1 row-start-1 w-full flex items-start justify-center text-slate-900 dark:text-slate-100"
         in:fly={{ x: 20, duration: 400 }}
         out:fade={{ duration: 400 }}
       >
         <img 
           src={imgB} 
           alt={txtB} 
+          width={widthB}
+          height={heightB}
           class="w-full h-auto object-contain" 
           loading="eager"
         />
@@ -92,9 +112,9 @@
 {#if mode === 'toggle' || mode === 'both'}
   <div class="flex justify-center items-center gap-4 mt-6">
     <button
-      onclick={toggle}
-      class="relative w-14 h-7 rounded-full transition-colors duration-300 focus:outline-none flex-shrink-0"
-      style="background-color: {imageState.isActive ? activeColor : '#d1d5db'}"
+      onclick={handleToggle}
+      class="relative w-14 h-7 rounded-full transition-colors duration-300 focus:outline-none shrink-0 {imageState.isActive ? '' : 'bg-slate-300 dark:bg-slate-700'}"
+      style={imageState.isActive ? 'background-color: var(--active-color-current)' : ''}
       aria-label="Toggle images"
     >
       <div
@@ -102,10 +122,10 @@
       ></div>
     </button>
 
-    <div class="relative min-w-[120px] h-7">
+    <div class="relative min-w-30 h-7 text-left">
       {#if !imageState.isActive}
         <span
-          class="absolute inset-y-0 left-0 flex items-center whitespace-nowrap text-lg font-medium text-gray-600 dark:text-gray-400"
+          class="absolute inset-y-0 left-0 flex items-center whitespace-nowrap text-lg font-bold text-slate-600 dark:text-slate-400"
           in:fade={{ duration: 300 }}
           out:fade={{ duration: 300 }}
         >
@@ -113,8 +133,8 @@
         </span>
       {:else}
         <span
-          class="absolute inset-y-0 left-0 flex items-center whitespace-nowrap text-lg font-medium"
-          style="color: {activeColor}"
+          class="absolute inset-y-0 left-0 flex items-center whitespace-nowrap text-lg font-bold"
+          style="color: var(--active-color-current)"
           in:fade={{ duration: 300 }}
           out:fade={{ duration: 300 }}
         >
@@ -124,8 +144,15 @@
     </div>
   </div>
 {/if}
-
+</div>
 
 <style>
-  /* 可选：添加一些平滑滚动相关的样式 */
+  .image-switcher-wrapper {
+    --active-color-current: var(--active-color);
+    width: 100%;
+  }
+
+  :global(.dark) .image-switcher-wrapper {
+    --active-color-current: var(--active-color-dark);
+  }
 </style>

@@ -1,5 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import hljs from 'highlight.js/lib/core';
+  import typescript from 'highlight.js/lib/languages/typescript';
+  import 'highlight.js/styles/atom-one-dark.css';
   import {
     Sparkles,
     Type,
@@ -8,9 +11,33 @@
     Code,
     Table as TableIcon,
   } from "lucide-svelte";
+  import { ui } from '../../i18n/ui';
+
+  let { lang = 'en' } = $props();
+  const strings = $derived(ui[lang as keyof typeof ui] || ui['en']);
+
+
+  // Register TypeScript language for highlight.js
+  hljs.registerLanguage('typescript', typescript);
 
   let richTextStep = $state(0);
   let richTextRef: HTMLDivElement | undefined = $state();
+  
+  // Highlighted code
+  const codeString = `import { GoogleGenerativeAI } from "@google/generative-ai";
+
+const genAI: GoogleGenerativeAI = new GoogleGenerativeAI(
+  process.env.API_KEY as string
+);
+const model = genAI.getGenerativeModel({ model: "gemini-pro" });
+
+async function run(): Promise<void> {
+  const prompt: string = "Explain AI to me.";
+  const result = await model.generateContent(prompt);
+  console.log(result.response.text());
+}`;
+  
+  const highlightedCode = hljs.highlight(codeString, { language: 'typescript' }).value;
 
   const handleScroll = () => {
     if (!richTextRef) return;
@@ -46,17 +73,17 @@
     });
   };
 
-  const steps = [
-    { icon: Type, label: "基础格式" },
-    { icon: Layers, label: "列表排版" },
-    { icon: Sigma, label: "数学公式" },
-    { icon: Code, label: "代码展示" },
-    { icon: TableIcon, label: "表格与引用" },
-  ];
+  const steps = $derived([
+    { icon: Type, label: strings['features.richText.step0'] },
+    { icon: Layers, label: strings['features.richText.step1'] },
+    { icon: Sigma, label: strings['features.richText.step2'] },
+    { icon: Code, label: strings['features.richText.step3'] },
+    { icon: TableIcon, label: strings['features.richText.step4'] },
+  ]);
 </script>
 
 <div bind:this={richTextRef} class="relative h-[200vh]">
-  <div class="sticky top-0 flex h-screen items-end overflow-hidden">
+  <div class="sticky top-0 flex h-screen items-center overflow-hidden">
     <div class="mx-auto grid w-full max-w-7xl items-end gap-16 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
       <div class="space-y-8 py-12 text-left">
         <div class="flex h-16 w-16 items-center justify-center rounded-3xl bg-amber-500 text-white shadow-xl shadow-amber-500/20">
@@ -64,11 +91,10 @@
         </div>
         <div class="space-y-4">
           <h3 class="text-4xl font-black text-slate-900 md:text-5xl dark:text-white">
-            精美富文本渲染
+            {strings['features.richText.title']}
           </h3>
-          <p class="text-xl leading-relaxed text-slate-600 dark:text-slate-400">
-            AI 的回答不仅有深度，更有颜值。支持完整的 Markdown
-            渲染，让公式、代码、表格清晰可读。
+          <p class="text-xl leading-relaxed text-slate-600 dark:text-slate-300">
+            {strings['features.richText.description']}
           </p>
         </div>
 
@@ -77,13 +103,13 @@
             <button
               onclick={() => handleStepClick(idx)}
               class="group -ml-2 flex w-full items-center gap-3 rounded-2xl p-2 text-left transition-all {richTextStep === idx
-                ? 'translate-x-2 bg-rose-50/50 text-rose-600 dark:bg-rose-900/10'
-                : 'text-slate-400 opacity-60 hover:bg-slate-50 hover:opacity-100 dark:hover:bg-slate-800/50'}"
+                ? 'translate-x-2 bg-rose-50/50 text-rose-700 dark:bg-rose-900/10 dark:text-rose-300'
+                : 'text-slate-500 dark:text-slate-400 hover:bg-slate-50 hover:text-slate-700 dark:hover:bg-slate-800/50 dark:hover:text-slate-300'}"
             >
               <div
                 class="flex h-10 w-10 items-center justify-center rounded-xl transition-colors {richTextStep === idx
-                  ? 'bg-rose-100 text-rose-600 dark:bg-rose-900/30'
-                  : 'bg-slate-100 text-slate-400 group-hover:text-slate-600 dark:bg-slate-800 dark:group-hover:text-slate-300'}"
+                  ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300'
+                  : 'bg-slate-100 text-slate-600 group-hover:text-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:group-hover:text-slate-200'}"
               >
                 <item.icon size={18} />
               </div>
@@ -99,18 +125,18 @@
           <div
             class="chat-message absolute left-8 right-8 top-1/2 -translate-y-1/2 gap-2 transition-all duration-500 {richTextStep === 0 ? 'opacity-100' : 'pointer-events-none opacity-0'}"
           >
-            <h1>主标题 H1</h1>
-            <h2>副标题 H2</h2>
-            <p class="font-bold">这是加粗文字</p>
-            <p class="italic">这是斜体演示</p>
-            <p class="line-through">这是删除线内容</p>
+            <h1>{strings['features.richText.demo.h1']}</h1>
+            <h2>{strings['features.richText.demo.h2']}</h2>
+            <p class="font-bold">{strings['features.richText.demo.bold']}</p>
+            <p class="italic">{strings['features.richText.demo.italic']}</p>
+            <p class="line-through">{strings['features.richText.demo.strike']}</p>
             <p class="">
-              <a href="#" class="">
-                这是一个链接
+              <a href="https://example.com" class="text-rose-600 dark:text-rose-400 hover:underline">
+                {strings['features.richText.demo.link']}
               </a>
             </p>
-            <p class="mt-8 text-sm text-slate-500">
-              所有基础 Markdown 语法均可完美解析。
+            <p class="mt-8 text-sm text-slate-600 dark:text-slate-400">
+              {strings['features.richText.demo.basicdesc']}
             </p>
           </div>
 
@@ -118,16 +144,16 @@
           <div
             class="chat-message absolute left-8 right-8 top-1/2 -translate-y-1/2 transition-all duration-500 {richTextStep === 1 ? 'text-left opacity-100' : 'pointer-events-none opacity-0'}"
           >
-            <h3>有序与无序列表</h3>
+            <h3>{strings['features.richText.demo.listHeader']}</h3>
             <ul>
-              <li>第一项关键发现</li>
-              <li>第二项实验观察</li>
-              <li>第三项结论总结</li>
+              <li>{strings['features.richText.demo.list1']}</li>
+              <li>{strings['features.richText.demo.list2']}</li>
+              <li>{strings['features.richText.demo.list3']}</li>
             </ul>
             <ol>
-              <li>第一步：配置 API</li>
-              <li>第二步：选择模型</li>
-              <li>第三步：开始对话</li>
+              <li>{strings['features.richText.demo.ordered1']}</li>
+              <li>{strings['features.richText.demo.ordered2']}</li>
+              <li>{strings['features.richText.demo.ordered3']}</li>
             </ol>
           </div>
 
@@ -135,7 +161,7 @@
           <div
             class="absolute left-8 right-8 top-1/2 -translate-y-1/2 transition-all duration-500 {richTextStep === 2 ? 'text-left opacity-100' : 'pointer-events-none opacity-0'}"
           >
-            <h3 class="mb-4 text-xl font-bold">数学公式 (LaTex)</h3>
+            <h3 class="mb-4 text-xl font-bold">{strings['features.richText.demo.mathTitle']}</h3>
             <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 text-center text-xl dark:border-slate-700 dark:bg-slate-800">
               <!-- svelte-ignore a11y_missing_content -->
               <math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
@@ -152,8 +178,8 @@
                 <mn>0</mn>
               </math>
             </div>
-            <p class="mt-4 text-slate-500">
-              行内公式如
+            <p class="mt-4 text-slate-600 dark:text-slate-400">
+              {strings['features.richText.demo.mathDescPre']}
               <math xmlns="http://www.w3.org/1998/Math/MathML" display="inline">
                 <mi>E</mi>
                 <mo>=</mo>
@@ -163,7 +189,7 @@
                   <mn>2</mn>
                 </msup>
               </math>
-              也能优雅地融合在正文中。
+              {strings['features.richText.demo.mathDescPost']}
             </p>
           </div>
 
@@ -171,30 +197,15 @@
           <div
             class="chat-message absolute left-8 right-8 top-1/2 -translate-y-1/2 transition-all duration-500 {richTextStep === 3 ? 'text-left opacity-100' : 'pointer-events-none opacity-0'}"
           >
-            <h2>代码块与行内代码</h2>
+            <h2>{strings['features.richText.demo.codeTitle']}</h2>
             <div class="group relative mb-4">
-              <div class="absolute top-2 right-4 font-mono text-[10px] text-slate-400">
-                JAVASCRIPT
+              <div class="absolute top-2 right-4 font-mono text-[10px] text-slate-500 dark:text-slate-400">
+                TYPESCRIPT
               </div>
-              <pre class="overflow-x-auto rounded-xl bg-slate-900 p-4 text-left font-mono text-[10px] leading-relaxed text-rose-300">
-                {
-                  'import { GoogleGenerativeAI } from "@google/generative-ai";\n\n'
-                }
-                {
-                  "const genAI = new GoogleGenerativeAI(process.env.API_KEY);\n"
-                }
-                {
-                  'const model = genAI.getGenerativeModel({ model: "gemini-pro" });\n\n'
-                }
-                {"async function run() {\n"}
-                {'  const prompt = "Explain AI to me.";\n'}
-                {"  const result = await model.generateContent(prompt);\n"}
-                {"  console.log(result.response.text());\n"}
-                {"}"}
-              </pre>
+              <pre class="overflow-x-auto rounded-xl bg-[#282c34]! p-4 text-left font-mono text-[11px] leading-relaxed"><code class="hljs language-typescript">{@html highlightedCode}</code></pre>
             </div>
             <p class="chat-message">
-              支持行内代码，例如 <code>const x = 10;</code> 。
+              {strings['features.richText.demo.codeDesc']} <code>const x = 10;</code> 。
             </p>
           </div>
 
@@ -202,48 +213,49 @@
           <div
             class="chat-message absolute left-8 right-8 top-1/2 -translate-y-1/2 transition-all duration-500 {richTextStep === 4 ? 'text-left opacity-100' : 'pointer-events-none opacity-0'}"
           >
-            <h2>表格与引用</h2>
+            <h2>{strings['features.richText.demo.tableTitle']}</h2>
             <table>
               <thead>
                 <tr>
                   <th>
-                    模型
+                    {strings['features.richText.demo.tableHeader1']}
                   </th>
                   <th>
-                    延迟
+                    {strings['features.richText.demo.tableHeader2']}
                   </th>
                   <th>
-                    准确度
+                    {strings['features.richText.demo.tableHeader3']}
                   </th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>
-                    Flash
+                    {strings['features.richText.demo.tableRow1Col1']}
                   </td>
                   <td>
-                    低
+                    {strings['features.richText.demo.tableRow1Col2']}
                   </td>
                   <td>
-                    高
+                    {strings['features.richText.demo.tableRow1Col3']}
                   </td>
                 </tr>
                 <tr>
                   <td>
-                    Pro
+                    {strings['features.richText.demo.tableRow2Col1']}
                   </td>
                   <td>
-                    中
+                    {strings['features.richText.demo.tableRow2Col2']}
                   </td>
                   <td>
-                    极高
+                    {strings['features.richText.demo.tableRow2Col3']}
                   </td>
                 </tr>
               </tbody>
             </table>
             <blockquote>
-              "科学的边界在于我们提问的能力。"
+              "<span class="font-black">{strings['features.richText.demo.quote']}</span>"
+              <p class="pl-12">—— <span class="font-bold">{strings['features.richText.demo.quoteAuthor']}</span></p>
             </blockquote>
           </div>
         </div>

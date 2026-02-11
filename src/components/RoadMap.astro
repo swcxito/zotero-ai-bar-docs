@@ -1,29 +1,30 @@
 ---
 
-import { CheckCircle2, Circle } from '@lucide/astro';
+import { Circle, CircleCheck } from '@lucide/astro';
+import { useTranslations } from '../i18n/utils';
+import type { SupportedLanguage } from '../i18n/ui';
+
+interface Props {
+  lang: SupportedLanguage;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const tasks = t('roadmap.tasks') as unknown as Array<{task: string, done: boolean}>;
 ---
 
 <section class="py-24 bg-slate-50 dark:bg-slate-800/30">
   <div class="max-w-4xl mx-auto px-4">
     <div class="text-center mb-16">
-      <h2 class="text-4xl font-black text-slate-900 dark:text-white mb-4">开发计划</h2>
-      <p class="text-lg text-slate-500 dark:text-slate-400">不断完善，打造极致体验</p>
+      <h2 class="text-4xl font-black text-slate-900 dark:text-white mb-4">{t('roadmap.title')}</h2>
+      <p class="text-lg text-slate-500 dark:text-slate-300">{t('roadmap.subtitle')}</p>
     </div>
 
     <div class="grid sm:grid-cols-2 gap-4">
-      {[
-        { task: "基础框架 & UI 适配", done: true },
-        { task: "Markdown & 公式渲染", done: true },
-        { task: "模型配置支持", done: true },
-        { task: "美化工具栏", done: false },
-        { task: "自定义提示词", done: false },
-        { task: "重试对话", done: false },
-        { task: "新建对话、连续对话、对话保存", done: false },
-        { task: "窗口对话", done: false },
-      ].map((item, idx) => (
+      {tasks.map((item) => (
         <div class={`p-5 rounded-2xl flex items-center gap-4 border transition-all ${item.done ? 'bg-rose-50/50 dark:bg-rose-900/10 border-rose-200 dark:border-rose-900/40' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-sm'}`}>
-          {item.done ? <CheckCircle2 size={22} class="text-rose-600" /> : <Circle size={22} class="text-slate-300 dark:text-slate-700" />}
-          <span class={`text-lg ${item.done ? 'text-slate-900 dark:text-slate-100 font-bold' : 'text-slate-400'}`}>
+          {item.done ? <CircleCheck size={22} class="text-rose-600" /> : <Circle size={22} class="text-slate-300 dark:text-slate-700" />}
+          <span class={`text-lg ${item.done ? 'text-slate-900 dark:text-slate-100 font-bold' : 'text-slate-500 dark:text-slate-300'}`}>
               {item.task}
             </span>
         </div>
