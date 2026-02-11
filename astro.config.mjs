@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
+import cloudflare from "@astrojs/cloudflare";
 
 import tailwindcss from "@tailwindcss/vite";
 
@@ -14,6 +15,8 @@ export default defineConfig({
   site: "https://zotero.fukeke.com",
   base: "/",
   trailingSlash: "never",
+  output: "static",
+  adapter: cloudflare(),
   prefetch: {
     prefetchAll: false,
     defaultStrategy: "hover",

@@ -6,7 +6,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "astro build && wrangler pages dev dist",
     "astro": "astro"
   },
   "dependencies": {
@@ -25,9 +25,11 @@
     "typescript": "^5.9.3"
   },
   "devDependencies": {
+    "@astrojs/cloudflare": "^12.6.12",
     "astro-compress": "^2.3.9",
     "eslint": "^10.0.0",
     "prettier": "^3.8.1",
-    "prettier-plugin-tailwindcss": "^0.7.2"
+    "prettier-plugin-tailwindcss": "^0.7.2",
+    "wrangler": "^3.101.1"
   }
 }
