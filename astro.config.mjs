@@ -21,9 +21,9 @@ export default defineConfig({
   build: {
     inlineStylesheets: "auto", // 自动内联小CSS文件以减少渲染阻塞
   },
-  redirects: {
-    "/en/index": "/index",
-  },
+  // redirects: {
+  //   "/en": "/",
+  // },
   integrations: [
     starlight({
       title: "Zotero AI Bar",
