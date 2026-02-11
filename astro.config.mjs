@@ -15,8 +15,11 @@ export default defineConfig({
   site: "https://zotero.fukeke.com",
   base: "/",
   trailingSlash: "never",
-  output: "static",
-  adapter: cloudflare(),
+  adapter: cloudflare({
+    platformProxy: {
+			enabled: true,
+		},
+  }),
   prefetch: {
     prefetchAll: false,
     defaultStrategy: "hover",
