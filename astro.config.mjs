@@ -68,11 +68,29 @@ export default defineConfig({
           ],
         },
         {
-          label: "Setting Reference",
+          label: "Features",
+          translations: {
+            "zh-cn": "功能介绍",
+          },
+          items: [
+            "features/overview",
+            "features/reader-toolbar",
+            "features/chat-window",
+            "features/prompts",
+            "features/context-management",
+          ],
+        },
+        {
+          label: "Settings Reference",
           translations: {
             "zh-cn": "设置参考",
           },
-          autogenerate: { directory: "reference" },
+          items: [
+            "reference/model-settings",
+            "reference/prompt-settings",
+            "reference/ui-settings",
+            "reference/advanced-settings",
+          ],
         },
       ],
       head: [
