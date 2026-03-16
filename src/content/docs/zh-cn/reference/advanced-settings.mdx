@@ -1,0 +1,148 @@
+---
+title: 高级设置
+description: 公式优化和其他高级功能配置
+---
+
+import { Aside, Card, Steps } from '@astrojs/starlight/components';
+
+<sub style="color: var(--sl-color-gray-3);">该章节由人工智能生成</sub>
+
+## 打开设置
+
+1. 在 Zotero 中点击顶部菜单栏的 **编辑** → **设置**
+2. 在设置窗口左侧选择 **AI 工具栏** 选项卡
+3. 第四个分组即为 **高级设置**
+
+## 公式优化
+
+### 功能说明
+
+启用后，插件会优化 AI 输出中的数学公式格式，确保 LaTeX 语法正确渲染。
+
+**功能特点**：
+- 自动识别和修正 LaTeX 语法错误
+- 优化公式的显示格式
+- 确保行内公式和块级公式正确渲染
+- 处理复杂的数学表达式
+
+<Aside type="tip">
+  公式优化功能对性能影响很小，建议保持启用，特别是对于理工科研究者。
+</Aside>
+
+## 配置导入/导出
+
+### 配置存储位置
+
+插件的所有配置（包括模型设置、自定义提示词等）都存储在 Zotero 的偏好设置中，前缀为 `extensions.zaibar`。
+
+### 导出配置
+
+<Steps>
+1. 在 Zotero 中打开 **配置编辑器**
+   - 编辑 → 设置 → 高级 → 配置编辑器
+2. 搜索 `extensions.zaibar` 前缀的所有配置项
+3. 记录或导出相关配置值
+</Steps>
+
+### 导入配置
+
+<Steps>
+1. 在配置编辑器中找到对应的配置项
+2. 修改配置值为之前保存的值
+3. 重启 Zotero 使配置生效
+</Steps>
+
+<Aside type="caution">
+  修改高级配置可能导致插件异常，请谨慎操作。建议在修改前记录原始值，以便恢复。
+</Aside>
+
+### 主要配置项
+
+| 配置项 | 说明 |
+|--------|------|
+| `extensions.zaibar.llm.modelId` | 当前选中的模型 ID |
+| `extensions.zaibar.llm.temperature100` | Temperature 参数（乘以 100） |
+| `extensions.zaibar.llm.maxTokens` | 最大 Token 数 |
+| `extensions.zaibar.llm.streamUpdateSpeed` | 流式更新速度 |
+| `extensions.zaibar.chat.location` | 聊天位置（sidebar/window） |
+| `extensions.zaibar.chat.windowAlwaysOnTop` | 窗口置顶（true/false） |
+| `extensions.zaibar.chat.contextRounds` | 上下文保留轮数 |
+| `extensions.zaibar.chat.autoAttachFullText` | 自动附加全文（true/false） |
+| `extensions.zaibar.chat.autoAttachItemData` | 自动附加条目数据（true/false） |
+| `extensions.zaibar.chat.formulaOptimization` | 公式优化（true/false） |
+| `extensions.zaibar.extend-selection-context` | 扩展选区内容（true/false） |
+| `extensions.zaibar.extend-selection-size` | 扩展选区大小 |
+| `extensions.zaibar.providers` | 服务商配置（JSON 格式） |
+| `extensions.zaibar.prompt.userPrompts` | 自定义提示词（JSON 格式） |
+
+## 故障排除
+
+### 公式显示异常
+
+**症状**：公式无法正确渲染或显示格式错误
+
+**可能原因**：
+- LaTeX 语法错误
+- 公式优化功能未启用
+- 渲染引擎问题
+
+**解决方法**：
+1. 确保已启用 **公式块优化**
+2. 检查公式语法是否正确
+3. 尝试重新生成回复
+4. 重启 Zotero
+
+### 配置丢失
+
+**症状**：设置重置为默认值
+
+**可能原因**：
+- Zotero 配置文件损坏
+- 插件重新安装
+- 手动修改配置出错
+
+**解决方法**：
+1. 检查配置编辑器中的值
+2. 如有备份，恢复之前的配置
+3. 重新配置插件设置
+
+### 性能问题
+
+**症状**：界面卡顿、响应慢
+
+**优化建议**：
+1. 在界面设置中将 **对话更新速度** 设为 **节约性能**
+2. 减少 **上下文保留轮数**
+3. 关闭不必要的上下文选项
+4. 定期清空对话历史
+5. 确保电脑有足够的内存
+
+## 开发者选项
+
+### 调试模式
+
+如需启用调试模式查看详细日志：
+
+1. 打开 Zotero 配置编辑器
+2. 找到 `extensions.zaibar.debug` 配置项
+3. 将其设为 `true`
+4. 重启 Zotero
+5. 查看控制台日志（Tools → Developer → Error Console）
+
+<Aside type="note">
+  调试模式会产生大量日志，建议仅在排查问题时启用，平时保持关闭。
+</Aside>
+
+## 相关设置
+
+- [模型设置](/zh-cn/reference/model-settings) - 配置 AI 模型和参数
+- [提示词设置](/zh-cn/reference/prompt-settings) - 配置提示词和上下文选项
+- [界面设置](/zh-cn/reference/ui-settings) - 配置对话窗口和显示选项
+
+## 获取帮助
+
+如果您在使用高级功能时遇到问题：
+
+1. 查看本文档的相关章节
+2. 访问 [GitHub Issues](https://github.com/swcxito/zotero-ai-bar/issues) 报告问题
+3. 在配置中启用调试模式查看详细日志
