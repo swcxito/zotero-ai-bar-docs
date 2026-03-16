@@ -61,8 +61,15 @@
     @apply bg-transparent p-0 text-inherit;
   }
 
-  ol {
+  ol:not([role="list"]) {
     @apply mb-3 ml-5 list-decimal marker:text-rose-500;
+  }
+
+  .sl-steps ol,
+  [class*="sl-steps"] ol,
+  ol[role="list"] {
+    list-style: none !important;
+    margin-left: 0 !important;
   }
 
 }
@@ -81,7 +88,14 @@
     @apply bg-transparent p-0 text-inherit;
   }
 
-  ol {
+  ol:not([role="list"]) {
     @apply mb-3 ml-5 list-decimal marker:text-rose-400;
+  }
+
+  .sl-steps ol,
+  [class*="sl-steps"] ol,
+  ol[role="list"] {
+    list-style: none !important;
+    margin-left: 0 !important;
   }
 }
