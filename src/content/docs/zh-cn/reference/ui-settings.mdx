@@ -99,6 +99,45 @@ import { Aside, Card, Tabs, TabItem, Steps } from '@astrojs/starlight/components
 
 → 详细了解两种模式的区别：[对话窗口功能](/zh-cn/features/chat-window)
 
+## 启动时打开窗口
+
+### 功能说明
+
+启用此选项后，每次启动 Zotero 时会自动打开 AI 对话窗口（独立窗口模式）。
+
+**效果**：
+- Zotero 启动后自动弹出 AI 对话窗口
+- 无需手动点击工具栏或侧边栏按钮
+- 适合经常使用 AI 助手的用户
+
+### 使用场景
+
+<Card title="何时启用" icon="rocket">
+**建议启用**：
+- 每次使用 Zotero 都需要 AI 助手辅助
+- 希望减少操作步骤，提高工作效率
+- 主要用于 AI 辅助写作或分析
+
+**不需要启用**：
+- 偶尔才使用 AI 功能
+- 希望保持 Zotero 启动时的简洁界面
+- 电脑性能有限，希望减少启动时的资源占用
+</Card>
+
+### 启用方法
+
+1. 确保 **聊天位置** 设置为 **独立窗口** 模式
+2. 勾选 **启动时打开窗口** 复选框
+3. 重启 Zotero 后生效
+
+<Aside type="note">
+  此选项仅在 **独立窗口** 模式下有效。选择侧边栏模式时，此选项会被禁用。
+</Aside>
+
+<Aside type="tip">
+  启用后，如果需要临时阻止窗口自动打开，可以在 Zotero 启动时按住 Shift 键。
+</Aside>
+
 ## 置顶聊天窗口
 
 ### 功能说明
@@ -190,6 +229,7 @@ import { Aside, Card, Tabs, TabItem, Steps } from '@astrojs/starlight/components
 ```
 对话更新速度: 默认
 聊天位置: 侧边栏
+启动时打开窗口: 关闭（侧边栏模式下不可用）
 置顶聊天窗口: 关闭（侧边栏模式下不可用）
 上下文保留轮数: 8
 ```
@@ -201,6 +241,7 @@ import { Aside, Card, Tabs, TabItem, Steps } from '@astrojs/starlight/components
 ```
 对话更新速度: 默认
 聊天位置: 独立窗口
+启动时打开窗口: 启用
 置顶聊天窗口: 启用
 上下文保留轮数: 12
 ```
@@ -212,6 +253,7 @@ import { Aside, Card, Tabs, TabItem, Steps } from '@astrojs/starlight/components
 ```
 对话更新速度: 节约性能
 聊天位置: 侧边栏
+启动时打开窗口: 关闭（侧边栏模式下不可用）
 置顶聊天窗口: 关闭
 上下文保留轮数: 4
 ```
@@ -223,6 +265,7 @@ import { Aside, Card, Tabs, TabItem, Steps } from '@astrojs/starlight/components
 ```
 对话更新速度: 快
 聊天位置: 根据偏好选择
+启动时打开窗口: 根据需要
 置顶聊天窗口: 根据需要
 上下文保留轮数: 16
 ```
@@ -261,6 +304,22 @@ import { Aside, Card, Tabs, TabItem, Steps } from '@astrojs/starlight/components
 
 **原因**：切换聊天位置需要重启 Zotero
 **解决**：关闭并重新打开 Zotero
+
+### 启动时窗口未自动打开
+
+**原因**：
+- 未启用"启动时打开窗口"选项
+- 聊天位置设置为侧边栏模式（此选项仅在独立窗口模式下有效）
+- 设置更改后未重启 Zotero
+
+**解决**：
+1. 确保 **聊天位置** 设置为 **独立窗口** 模式
+2. 勾选 **启动时打开窗口** 选项
+3. 重启 Zotero
+
+<Aside type="tip">
+  如需临时阻止窗口自动打开，启动 Zotero 时按住 Shift 键即可。
+</Aside>
 
 ### 独立窗口无法置顶
 

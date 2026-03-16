@@ -99,6 +99,45 @@ Choose where the AI chat window should be displayed.
 
 → Learn more about the differences between the two modes: [Chat Window Feature](/en/features/chat-window)
 
+## Open Window on Startup
+
+### Function Description
+
+When enabled, the AI chat window (standalone window mode) will automatically open every time Zotero starts.
+
+**Effect**:
+- AI chat window pops up automatically after Zotero launches
+- No need to manually click toolbar or sidebar buttons
+- Ideal for users who frequently use the AI assistant
+
+### Use Cases
+
+<Card title="When to Enable" icon="rocket">
+**Recommended to Enable**:
+- Need AI assistant every time you use Zotero
+- Want to reduce operation steps and improve efficiency
+- Mainly use AI for writing assistance or analysis
+
+**Not Needed**:
+- Only occasionally use AI features
+- Prefer a clean interface when Zotero starts
+- Limited computer performance, want to minimize resource usage at startup
+</Card>
+
+### Enabling Method
+
+1. Ensure **Chat Location** is set to **Standalone Window** mode
+2. Check **Open Window on Startup** checkbox
+3. Restart Zotero for changes to take effect
+
+<Aside type="note">
+  This option is only effective in **Standalone Window** mode. When Sidebar mode is selected, this option is disabled.
+</Aside>
+
+<Aside type="tip">
+  After enabling, if you need to temporarily prevent the window from opening automatically, hold Shift key while Zotero is starting.
+</Aside>
+
 ## Window Always on Top
 
 ### Function Description
@@ -190,6 +229,7 @@ Chat History (assuming set to 8 rounds):
 ```
 Stream Update Speed: Default
 Chat Location: Sidebar
+Open Window on Startup: Disabled (not available in sidebar mode)
 Window Always on Top: Disabled (not available in sidebar mode)
 Context Rounds: 8
 ```
@@ -201,6 +241,7 @@ Context Rounds: 8
 ```
 Stream Update Speed: Default
 Chat Location: Window
+Open Window on Startup: Enabled
 Window Always on Top: Enabled
 Context Rounds: 12
 ```
@@ -212,6 +253,7 @@ Context Rounds: 12
 ```
 Stream Update Speed: Performance
 Chat Location: Sidebar
+Open Window on Startup: Disabled (not available in sidebar mode)
 Window Always on Top: Disabled
 Context Rounds: 4
 ```
@@ -223,6 +265,7 @@ Context Rounds: 4
 ```
 Stream Update Speed: Fast
 Chat Location: Choose based on preference
+Open Window on Startup: As needed
 Window Always on Top: As needed
 Context Rounds: 16
 ```
@@ -261,6 +304,22 @@ Context Rounds: 16
 
 **Cause**: Changing chat location requires restarting Zotero
 **Solution**: Close and reopen Zotero
+
+### Window Not Opening on Startup
+
+**Cause**:
+- "Open Window on Startup" option not enabled
+- Chat Location set to Sidebar mode (this option only works in Standalone Window mode)
+- Zotero not restarted after changing settings
+
+**Solution**:
+1. Ensure **Chat Location** is set to **Standalone Window** mode
+2. Check **Open Window on Startup** option
+3. Restart Zotero
+
+<Aside type="tip">
+  To temporarily prevent the window from opening automatically, hold Shift key while launching Zotero.
+</Aside>
 
 ### Standalone Window Cannot Stay on Top
 
