@@ -17,8 +17,8 @@ export default defineConfig({
   trailingSlash: "never",
   adapter: cloudflare({
     platformProxy: {
-			enabled: true,
-		},
+      enabled: true,
+    },
   }),
   prefetch: {
     prefetchAll: false,
@@ -57,7 +57,7 @@ export default defineConfig({
         {
           label: "Guides",
           translations: {
-            "zh-cn": "指南",
+            "zh-CN": "指南",
           },
           items: [
             // Each item here is one entry in the navigation menu.
@@ -70,7 +70,7 @@ export default defineConfig({
         {
           label: "Features",
           translations: {
-            "zh-cn": "功能介绍",
+            "zh-CN": "功能介绍",
           },
           items: [
             "features/overview",
@@ -83,7 +83,7 @@ export default defineConfig({
         {
           label: "Settings Reference",
           translations: {
-            "zh-cn": "设置参考",
+            "zh-CN": "设置参考",
           },
           items: [
             "reference/model-settings",
