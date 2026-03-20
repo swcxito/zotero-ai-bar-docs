@@ -50,6 +50,14 @@
       <p class="text-lg font-medium text-slate-500 dark:text-slate-300">
         {t('quickstart.subtitle')}
       </p>
+      <div class="mt-8 text-center">
+        <a
+          href={`/docs/${lang}/guides/install`}
+          class="inline-block rounded-full bg-rose-600 px-8 py-3 font-bold text-white transition-all duration-300 hover:bg-rose-700"
+        >
+          {t('quickstart.viewDocs')}
+        </a>
+      </div>
     </div>
 
     <div class="space-y-4">
