@@ -3,7 +3,7 @@ title: 阅读器工具栏
 description: 选中文本后的 AI 快捷操作工具栏
 ---
 
-import { Aside, Card, Steps } from '@astrojs/starlight/components';
+import { Aside, Card, Steps, Icon } from '@astrojs/starlight/components';
 
 <sub style="color: var(--sl-color-gray-3);">该章节由人工智能生成</sub>
 
@@ -17,7 +17,7 @@ import { Aside, Card, Steps } from '@astrojs/starlight/components';
 
 ## 快捷操作按钮
 
-### 📖 解释 (Explain)
+### <Icon name="open-book" /> 解释 (Explain)
 
 根据选中文本的内容类型，自动选择合适的解释策略：
 
@@ -55,7 +55,7 @@ import { Aside, Card, Steps } from '@astrojs/starlight/components';
 ```
 </Card>
 
-### 🌐 翻译 (Translate)
+### <Icon name="translate" /> 翻译 (Translate)
 
 智能识别选中文本的类型，提供针对性的翻译：
 
@@ -102,7 +102,7 @@ abbr. 美国国家航空航天局
 ```
 </Card>
 
-### 📋 智能复制 (Smart Copy)
+### <Icon name="document" /> 智能复制 (Smart Copy)
 
 清理和格式化选中文本，专为从 PDF 复制内容优化：
 
@@ -123,7 +123,7 @@ abbr. 美国国家航空航天局
 - 保留学术术语的原貌
 - 维持原文的学术风格
 
-<Card title="智能复制示例" icon="copy">
+<Card title="智能复制示例" icon="document">
 **输入（PDF 原文）：**
 ```
 --- Page 42 ---
@@ -141,7 +141,7 @@ The relationship between energy and mass is given by Einstein's famous equation 
 ```
 </Card>
 
-### 📝 总结 (Summarize)
+### <Icon name="pen" /> 总结 (Summarize)
 
 在 **更多** (⋮) 菜单中，可以访问总结功能：
 

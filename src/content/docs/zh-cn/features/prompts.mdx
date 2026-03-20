@@ -3,7 +3,7 @@ title: 提示词功能
 description: 内置提示词和自定义提示词功能介绍
 ---
 
-import { Aside, Card, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import { Aside, Card, Steps, Tabs, TabItem, Icon } from '@astrojs/starlight/components';
 
 <sub style="color: var(--sl-color-gray-3);">该章节由人工智能生成</sub>
 
@@ -22,7 +22,7 @@ import { Aside, Card, Steps, Tabs, TabItem } from '@astrojs/starlight/components
 
 插件内置了以下 4 个提示词，会在选中文字时显示为快捷按钮：
 
-### 📖 解释 (Explain)
+### <Icon name="open-book" /> 解释 (Explain)
 
 **用途**：智能分析选中文本，提供针对性解释
 
@@ -41,7 +41,7 @@ import { Aside, Card, Steps, Tabs, TabItem } from '@astrojs/starlight/components
 - 需要理解某个结论的推导过程
 - 复杂段落需要简化解释
 
-### 🌐 翻译 (Translate)
+### <Icon name="translate" /> 翻译 (Translate)
 
 **用途**：智能识别选中文本类型，提供针对性翻译
 
@@ -70,7 +70,7 @@ import { Aside, Card, Steps, Tabs, TabItem } from '@astrojs/starlight/components
 - 理解学术缩写的全称
 - 翻译重要段落用于笔记
 
-### 📋 智能复制 (Smart Copy)
+### <Icon name="document" /> 智能复制 (Smart Copy)
 
 **用途**：清理和格式化选中文本，移除 PDF 文档中的噪声
 
@@ -96,7 +96,7 @@ import { Aside, Card, Steps, Tabs, TabItem } from '@astrojs/starlight/components
 - 整理文献引用
 - 提取公式和数学表达式
 
-### 📝 总结 (Summarize)
+### <Icon name="pen" /> 总结 (Summarize)
 
 **用途**：简洁总结选中文本的核心要点
 
@@ -127,7 +127,7 @@ import { Aside, Card, Steps, Tabs, TabItem } from '@astrojs/starlight/components
   <Card title="固定格式输出" icon="document">
     让 AI 按特定格式整理信息，如"提取所有实验参数"
   </Card>
-  <Card title="批量处理" icon="list">
+  <Card title="批量处理" icon="list-format">
     创建模板化的处理流程，如"按APA格式整理引用"
   </Card>
   <Card title="语言学习" icon="translate">

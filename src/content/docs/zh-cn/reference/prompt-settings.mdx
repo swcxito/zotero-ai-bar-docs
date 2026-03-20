@@ -3,7 +3,7 @@ title: 提示词设置
 description: 提示词配置和上下文管理设置
 ---
 
-import { Aside, Card, Steps } from '@astrojs/starlight/components';
+import { Aside, Card, Steps, Icon } from '@astrojs/starlight/components';
 
 <sub style="color: var(--sl-color-gray-3);">该章节由人工智能生成</sub>
 
@@ -26,7 +26,7 @@ import { Aside, Card, Steps } from '@astrojs/starlight/components';
 
 ### 使用场景
 
-<Card title="何时需要扩展上下文" icon="expand">
+<Card title="何时需要扩展上下文" icon="add-document">
 **建议使用**：
 - 选中的内容是一个专业术语或缩写
 - 选中内容含义不明确
@@ -121,7 +121,7 @@ import { Aside, Card, Steps } from '@astrojs/starlight/components';
 
 ### 使用建议
 
-<Card title="何时启用" icon="check">
+<Card title="何时启用" icon="approve-check">
 **建议启用**：
 - 进行文献综述或比较分析
 - 询问文献的整体评价
@@ -208,28 +208,28 @@ import { Aside, Card, Steps } from '@astrojs/starlight/components';
 
 插件内置了以下提示词，会在选中文字时显示为快捷按钮：
 
-### 📖 解释 (Explain)
+### <Icon name="open-book" /> 解释 (Explain)
 
 根据选中文本的内容类型，自动选择合适的解释策略：
 - **概念/术语**：清晰定义，用通俗语言解释
 - **结论/论断**：解释推理逻辑，逐步分析
 - **一般文本**：释义核心含义，分析潜在影响
 
-### 🌐 翻译 (Translate)
+### <Icon name="translate" /> 翻译 (Translate)
 
 智能识别选中文本的类型：
 - **单词**：显示音标、词性、当前语境含义及常见义项
 - **缩写/首字母缩写**：展开全称并解释
 - **句子/段落**：提供流畅的学术翻译
 
-### 📋 智能复制 (Smart Copy)
+### <Icon name="document" /> 智能复制 (Smart Copy)
 
 清理和格式化选中文本，移除 PDF 文档中的噪声：
 - 删除页眉页脚、页码
 - 修复断行和分栏格式
 - 将数学公式转换为 LaTeX 格式
 
-### 📝 总结 (Summarize)
+### <Icon name="pen" /> 总结 (Summarize)
 
 简洁总结选中文本的核心要点。
 

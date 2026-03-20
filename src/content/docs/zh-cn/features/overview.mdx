@@ -3,7 +3,7 @@ title: 概述
 description: Zotero AI Bar 功能总览
 ---
 
-import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import { Card, CardGrid, Aside, Icon } from '@astrojs/starlight/components';
 
 <sub style="color: var(--sl-color-gray-3);">该章节由人工智能生成</sub>
 
@@ -12,22 +12,22 @@ import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
 Zotero AI Bar 是一款集成在 Zotero 文献管理工具中的 AI 助手插件，让您在阅读文献时可以随时调用 AI 进行智能分析和交互。无需切换窗口，选中即问，边看边学。
 
 <CardGrid>
-  <Card title="🤖 AI 智能对话" icon="seti:powershell">
+  <Card title="AI 智能对话" icon="seti:powershell">
     与文献内容进行交互式问答，支持多轮连续对话，深入理解学术内容
   </Card>
-  <Card title="📖 选中即解释" icon="seti:python">
+  <Card title="选中即解释" icon="seti:python">
     划词即可获取概念解释，智能识别术语、结论和一般文本
   </Card>
-  <Card title="🌐 智能翻译" icon="seti:json">
+  <Card title="智能翻译" icon="seti:json">
     针对学术场景优化的翻译，支持单词、缩写和段落，保留学术语境
   </Card>
-  <Card title="📋 智能复制" icon="seti:markdown">
+  <Card title="智能复制" icon="seti:markdown">
     清理 PDF 噪声，自动转换公式为 LaTeX 格式，学术写作好帮手
   </Card>
-  <Card title="📝 自定义提示词" icon="seti:todo">
+  <Card title="自定义提示词" icon="seti:todo">
     创建适合您工作流的 AI 指令，扩展插件功能，满足个性化需求
   </Card>
-  <Card title="💬 双模式对话" icon="seti:chat">
+  <Card title="双模式对话" icon="seti:chat">
     侧边栏和独立窗口两种模式，适应不同阅读和写作场景
   </Card>
 </CardGrid>
@@ -49,7 +49,7 @@ Zotero AI Bar 是一款集成在 Zotero 文献管理工具中的 AI 助手插件
 
 ## 功能模块
 
-### 📚 阅读器工具栏
+### <Icon name="open-book" /> 阅读器工具栏
 
 在阅读 PDF 文献时，选中任意文本后，会自动弹出 AI 工具栏，提供快捷的 AI 功能入口。
 
@@ -60,7 +60,7 @@ Zotero AI Bar 是一款集成在 Zotero 文献管理工具中的 AI 助手插件
 
 → 详细了解：[阅读器工具栏](./reader-toolbar)
 
-### 💬 AI 对话窗口
+### <Icon name="comment" /> AI 对话窗口
 
 Zotero AI Bar 提供两种对话窗口模式，适应不同的使用场景：
 
@@ -76,7 +76,7 @@ Zotero AI Bar 提供两种对话窗口模式，适应不同的使用场景：
 
 → 详细了解：[对话窗口](./chat-window)
 
-### 🎯 提示词功能
+### <Icon name="star" /> 提示词功能
 
 插件内置了多个针对学术场景优化的提示词，同时支持自定义提示词：
 
@@ -93,7 +93,7 @@ Zotero AI Bar 提供两种对话窗口模式，适应不同的使用场景：
 
 → 详细了解：[提示词功能](./prompts)
 
-### 🧠 智能上下文管理
+### <Icon name="star" /> 智能上下文管理
 
 插件会自动将多种上下文信息传递给 AI，帮助提供更准确的回答：
 
@@ -113,7 +113,7 @@ Zotero AI Bar 提供两种对话窗口模式，适应不同的使用场景：
   <Card title="跨语言阅读" icon="translate">
     阅读外文文献时快速翻译，单词可查音标和词性
   </Card>
-  <Card title="笔记整理" icon="pencil">
+  <Card title="笔记整理" icon="pen">
     智能复制清理 PDF 噪声，公式自动转 LaTeX
   </Card>
   <Card title="写作辅助" icon="document">
