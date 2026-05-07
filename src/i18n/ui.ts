@@ -12,7 +12,7 @@ export const ui = {
     'nav.downloads': 'Downloads',
     'nav.github': 'Github',
     
-    'hero.badge': 'Support Zotero 7 / 8',
+    'hero.badge': 'Support Zotero 7 / 8 / 9',
     'hero.title': 'Zotero AI Bar',
     'hero.subtitle': 'Your AI Toolkit beside Cursor',
     'hero.description': 'Select, Click, and let AI handle the rest.',
@@ -147,10 +147,10 @@ export const ui = {
     'nav.downloads': '下载',
     'nav.github': 'Github',
     
-    'hero.badge': '适配 Zotero 7 / 8',
+    'hero.badge': '适配 Zotero 7 / 8 / 9',
     'hero.title': 'Zotero AI Bar',
-    'hero.subtitle': '你手边的 AI 工具包',
-    'hero.description': '只需一划一点，剩下的让 AI 帮你搞定',
+    'hero.subtitle': '好看又好用的AI工具栏！',
+    'hero.description': '一划，一点，答案即显。',
     'hero.button.quickstart': '快速开始',
     'hero.button.docs': '查看文档',
     'hero.button.download': '下载插件',
@@ -158,7 +158,7 @@ export const ui = {
     'hero.button.sponsor.coffee': 'Buy Me a Coffee',
     
     'features.selectionBar.title': '划词工具栏',
-    'features.selectionBar.description': '文献阅读时的得力助手。一划，一点，AI 问答只在弹指之间。',
+    'features.selectionBar.description': '文献阅读时的得力助手。一划，一点，答案即显。',
     'features.selectionBar.f1': 'AI 解释，名词不再晦涩难懂',
     'features.selectionBar.f2': 'AI 翻译，跨语言阅读无障碍',
     'features.selectionBar.f3': 'AI 问答，快速获取文献信息',
