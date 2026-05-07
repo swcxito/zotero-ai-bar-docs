@@ -56,24 +56,28 @@ All plugin configurations (including model settings, custom prompts, etc.) are s
   Modifying advanced configurations may cause plugin issues. Please proceed with caution. It is recommended to record original values before modification for recovery.
 </Aside>
 
-### Main Configuration Items
+### Main Configuration Items (V2 Persistence)
+
+Plugin settings use the V2 persistence format. Provider configurations and model settings are stored in a structured JSON format.
 
 | Configuration Item | Description |
 |-------------------|-------------|
 | `extensions.zaibar.llm.modelId` | Currently selected model ID |
-| `extensions.zaibar.llm.temperature100` | Temperature parameter (multiplied by 100) |
+| `extensions.zaibar.llm.temperature100` | Temperature parameter (multiplied by 100, default: 50) |
 | `extensions.zaibar.llm.maxTokens` | Maximum token count |
-| `extensions.zaibar.llm.streamUpdateSpeed` | Stream update speed |
+| `extensions.zaibar.llm.streamUpdateSpeed` | Stream update speed (realtime/fast/default/performance) |
 | `extensions.zaibar.chat.location` | Chat location (sidebar/window) |
 | `extensions.zaibar.chat.windowAlwaysOnTop` | Window always on top (true/false) |
+| `extensions.zaibar.chat.windowOpenOnStartup` | Open window on startup (true/false) |
 | `extensions.zaibar.chat.contextRounds` | Context rounds to retain |
 | `extensions.zaibar.chat.autoAttachFullText` | Auto attach full text (true/false) |
 | `extensions.zaibar.chat.autoAttachItemData` | Auto attach item data (true/false) |
 | `extensions.zaibar.chat.formulaOptimization` | Formula optimization (true/false) |
 | `extensions.zaibar.extend-selection-context` | Extend selection context (true/false) |
-| `extensions.zaibar.extend-selection-size` | Extend selection size |
-| `extensions.zaibar.providers` | Provider configuration (JSON format) |
-| `extensions.zaibar.prompt.userPrompts` | Custom prompts (JSON format) |
+| `extensions.zaibar.extend-selection-size` | Extend selection size (default: 200) |
+| `extensions.zaibar.llm.providerConfigs` | V2 provider configurations (JSON format, 27+ built-in providers) |
+| `extensions.zaibar.prompt.userPrompts` | Custom prompts with drag-and-drop ordering (JSON format) |
+| `extensions.zaibar.debug` | Debug mode toggle (true/false) |
 
 ## Troubleshooting
 

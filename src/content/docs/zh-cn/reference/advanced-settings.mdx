@@ -56,24 +56,28 @@ import { Aside, Card, Steps } from '@astrojs/starlight/components';
   修改高级配置可能导致插件异常，请谨慎操作。建议在修改前记录原始值，以便恢复。
 </Aside>
 
-### 主要配置项
+### 主要配置项 (V2 持久化)
+
+插件使用 V2 持久化格式。服务商配置和模型设置以结构化 JSON 格式存储。
 
 | 配置项 | 说明 |
 |--------|------|
 | `extensions.zaibar.llm.modelId` | 当前选中的模型 ID |
-| `extensions.zaibar.llm.temperature100` | Temperature 参数（乘以 100） |
+| `extensions.zaibar.llm.temperature100` | Temperature 参数（乘以 100，默认值：50） |
 | `extensions.zaibar.llm.maxTokens` | 最大 Token 数 |
-| `extensions.zaibar.llm.streamUpdateSpeed` | 流式更新速度 |
+| `extensions.zaibar.llm.streamUpdateSpeed` | 流式更新速度 (realtime/fast/default/performance) |
 | `extensions.zaibar.chat.location` | 聊天位置（sidebar/window） |
 | `extensions.zaibar.chat.windowAlwaysOnTop` | 窗口置顶（true/false） |
+| `extensions.zaibar.chat.windowOpenOnStartup` | 启动时打开窗口（true/false） |
 | `extensions.zaibar.chat.contextRounds` | 上下文保留轮数 |
 | `extensions.zaibar.chat.autoAttachFullText` | 自动附加全文（true/false） |
 | `extensions.zaibar.chat.autoAttachItemData` | 自动附加条目数据（true/false） |
 | `extensions.zaibar.chat.formulaOptimization` | 公式优化（true/false） |
 | `extensions.zaibar.extend-selection-context` | 扩展选区内容（true/false） |
-| `extensions.zaibar.extend-selection-size` | 扩展选区大小 |
-| `extensions.zaibar.providers` | 服务商配置（JSON 格式） |
-| `extensions.zaibar.prompt.userPrompts` | 自定义提示词（JSON 格式） |
+| `extensions.zaibar.extend-selection-size` | 扩展选区大小（默认：200） |
+| `extensions.zaibar.llm.providerConfigs` | V2 服务商配置（JSON 格式，内置 27+ 服务商） |
+| `extensions.zaibar.prompt.userPrompts` | 自定义提示词，支持拖拽排序（JSON 格式） |
+| `extensions.zaibar.debug` | 调试模式开关（true/false） |
 
 ## 故障排除
 

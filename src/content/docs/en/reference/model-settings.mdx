@@ -37,27 +37,33 @@ Example: `GPT-4 (OpenAI)`, `Claude 3 (Anthropic)`
 
 ## Edit Models
 
-Click the **Edit Models** button to open the Model Manager window. Here you can:
+Click the **Edit Models** button to open the Model Manager dialog. The dialog features a two-panel layout: a **Provider Browser** on the left and **Model List** on the right. Here you can:
 
-- Add new model providers
-- Configure API Keys for providers
-- Add or remove models
-- Enable or disable specific models
+- Browse 27+ built-in AI providers with search and alphabetical sorting
+- Configure API Keys for providers (multi-field for providers like Azure)
+- Browse and search 763+ models with family-aware icons
+- Add or remove models (Enter to add, dedup protection)
+- Add custom providers with OpenAI-compatible API endpoints
 - Manage multiple providers and models
 
 ### Model Manager Features
 
 <Card title="Model Manager" icon="setting">
 **Provider Management**
-- Add preset providers (OpenAI, Anthropic, Google, etc.)
+- 27+ built-in providers (OpenAI, Anthropic, Google, DeepSeek, Zhipu, and more)
+- Popular providers pinned to top for quick access
+- Search bar to filter providers by name
 - Add custom providers (supports OpenAI-compatible APIs)
-- Configure API Key and Base URL
+- Configure API Key, Base URL, and provider-specific environment variables
+- Provider metadata and icons updated online — no plugin upgrade needed
 - Delete unwanted providers
 
 **Model Management**
+- Browse available models with family-based icons (GPT, Claude, Gemini, etc.)
+- Search models by name
+- Type model name and press Enter to add quickly
 - Add multiple models for each provider
-- Set model name and ID
-- Enable or disable models
+- Automatic dedup protection prevents duplicate models
 - Delete unwanted models
 </Card>
 
@@ -83,7 +89,7 @@ The temperature parameter controls the randomness and creativity of AI outputs. 
 ### Temperature Setting Recommendations
 
 <Aside type="tip">
-  **Recommended Setting**: Daily use recommends **0.3 - 0.5**, providing good response quality with moderate flexibility.
+  **Recommended Setting**: Daily use default is **0.5**, providing good response quality with moderate flexibility.
 </Aside>
 
 **Specific Scenario Recommendations:**
@@ -144,8 +150,8 @@ Sets the maximum number of tokens for AI's single response. Range is 256 to 8192
 ### Academic Reading Scenario
 
 ```
-Model: GPT-4 or Claude 3
-Temperature: 0.3
+Model: GPT-4, Claude, or Gemini
+Temperature: 0.5
 Max Tokens: 2048
 ```
 
@@ -154,7 +160,7 @@ Max Tokens: 2048
 ### Writing Assistance Scenario
 
 ```
-Model: GPT-4 or Claude 3
+Model: GPT-4, Claude, or Gemini
 Temperature: 0.5
 Max Tokens: 4096
 ```
@@ -164,8 +170,8 @@ Max Tokens: 4096
 ### Budget-Friendly Scenario
 
 ```
-Model: GPT-3.5 or lightweight model
-Temperature: 0.3
+Model: GPT-4o-mini, Gemini Flash, or lightweight model
+Temperature: 0.5
 Max Tokens: 1024
 ```
 
@@ -176,7 +182,12 @@ Max Tokens: 1024
 ### Empty Model List
 
 **Cause**: No model providers configured
-**Solution**: Click **Edit Models** button to add providers and models
+**Solution**: Click **Edit Models** button to browse providers and add models
+
+### Provider List Not Up-to-Date
+
+**Cause**: Provider metadata is cached locally
+**Solution**: Provider data is fetched online periodically. If you need to force an update, toggle `extensions.zaibar.debug` in Zotero's Config Editor and restart.
 
 ### Error When Calling Model
 
@@ -185,18 +196,20 @@ Max Tokens: 1024
 - Network connection issues
 - Insufficient account balance
 - Model temporarily unavailable
+- Provider SDK compatibility issue
 
 **Solution Steps**:
 1. Check if API Key is correct
 2. Confirm network connection is normal
 3. Log in to provider account to check balance
 4. Try switching to another model
+5. For custom providers, verify the API endpoint is OpenAI-compatible
 
 ### Poor Response Quality
 
 **Optimization Suggestions**:
-- Try lowering Temperature (e.g., 0.3)
-- Use a more powerful model (e.g., GPT-4)
+- Adjust Temperature (default 0.5 is suitable for most scenarios)
+- Use a more powerful model (e.g., GPT-4, Claude, Gemini Pro)
 - Increase Max Tokens for more complete answers
 - Optimize question phrasing, provide more context
 

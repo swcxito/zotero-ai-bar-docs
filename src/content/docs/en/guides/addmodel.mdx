@@ -7,48 +7,48 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## Open Model Manager
 
-<video
-  src="/videos/step2-en.mp4"
-  autoplay
-  loop
-  muted
-  playsinline
-  preload="none"
-  class="h-auto w-full rounded-xl object-cover"/>
+1. In Zotero, click on **Edit** in the top menu bar → select **Settings**.
+2. In the settings window, click on the **AI Bar** tab on the left.
+3. Click the **Edit Models** button to open the Model Manager dialog.
 
-1. In Zotero, click on "Edit" in the top menu bar -> select "Settings".
-2. In the settings window, click on the "AI Bar" tab on the left.
-3. Click the "Edit Models" button to open the Model Manager window.
+The Model Manager opens as a centered modal window with a two-panel layout: the **Provider Browser** on the left and **Model List** on the right.
 
-## Add New Model Service
+<Aside type="tip">
+  Zotero AI Bar ships with metadata for **27+ AI providers** and **763+ models** built in. Provider data is updated online, so new providers and models become available without plugin upgrades.
+</Aside>
 
-<video
-  src="/videos/step3-en.mp4"
-  autoplay
-  loop
-  muted
-  playsinline
-  preload="none"
-  class="h-auto w-full rounded-xl object-cover"/>
+## Browse and Add a Provider
 
-1. Click the "Add Provider" button and select the model service provider for which you applied for an API Key. If your provider is not in the list, select "Custom" to add it manually.
-2. Enter your API Key at the top of the provider card.
-3. Click the "Add Model" button and enter the model name in the input field.
-4. You can add multiple providers and multiple models for each provider.
-5. Once configured, close the window. Settings are saved automatically.
+1. In the Provider Browser, browse the list of available providers. Popular providers (OpenAI, Google, Anthropic, DeepSeek, etc.) are pinned to the top.
+2. Use the **search bar** at the top to quickly find a provider by name.
+3. Click on a provider to select it. The right panel shows the provider's available models.
+4. Enter your **API Key** in the field at the top of the provider detail panel.
+5. For providers that require multiple environment variables (e.g., Azure), separate input fields are shown for each.
 
-<Aside type="tip" title="Not sure which model name to use?">
+<Aside type="tip" title="Looking for a provider not in the list?">
+   Select **Custom** at the bottom of the provider list to add any OpenAI-compatible API endpoint with your own base URL.
+</Aside>
+
+## Add Models
+
+1. With a provider selected, click the **Add Model** button or type a model name and press **Enter**.
+2. The model browser shows available models with **family-aware icons** (e.g., GPT, Claude, Gemini families each have distinct icons).
+3. Use the search field to filter models by name.
+4. Click a model to add it, or type a custom model ID manually.
+5. The plugin prevents adding duplicate models for the same provider.
+
+<Aside type="tip" title="Not sure which model to use?">
     If you're not sure which model to choose, refer to our [Model Selection Guide](/en/guides/pickup) to help you decide.
 </Aside>
 
-## Use the Newly Added Model
-<video
-  src="/videos/step4-en.mp4"
-  autoplay
-  loop
-  muted
-  playsinline
-  preload="none"
-  class="h-auto w-full rounded-xl object-cover"/>
+## Manage Configured Models
 
-In the settings window, use the dropdown menu to the left of the "Edit Models" button to select the model you just added.
+- **Add multiple providers** - Repeat the steps above for each provider
+- **Add multiple models per provider** - Each provider can have many models configured
+- **Remove models** - Click the delete button next to any model
+- **Remove providers** - Click the delete button on a provider card
+- Settings are saved automatically when you close the dialog
+
+## Use the Newly Added Model
+
+In the settings window, use the dropdown menu to the left of the **Edit Models** button to select the model you just added. The selected model is used for all AI conversations by default.

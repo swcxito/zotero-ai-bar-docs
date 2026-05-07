@@ -7,48 +7,48 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## 打开模型管理器
 
-<video
-  src="/videos/step2-zh.mp4"
-  autoplay
-  loop
-  muted
-  playsinline
-  preload="none"
-  class="h-auto w-full rounded-xl object-cover"/>
+1. 在 Zotero 中点击顶部菜单栏的 **编辑** → 选择 **设置**。
+2. 在设置窗口中，点击左侧的 **AI 工具栏** 选项卡。
+3. 点击 **编辑模型** 按钮，打开模型管理器对话框。
 
-1. 在 Zotero 点击顶部菜单栏的“编辑”选项->选择“设置”。
-2. 在设置窗口中，点击左侧的“AI 工具栏”选项卡。
-3. 点击“编辑模型”按钮，打开模型管理器窗口。
+模型管理器以居中模态窗口的形式打开，采用双面板布局：左侧为**服务商浏览器**，右侧为**模型列表**。
 
-## 添加新模型服务
+<Aside type=”tip”>
+  Zotero AI Bar 内置了 **27+ AI 服务商**和 **763+ 模型**的元数据。服务商数据支持在线更新，无需升级插件即可获取新的服务商和模型信息。
+</Aside>
 
-<video
-  src="/videos/step3-zh.mp4"
-  autoplay
-  loop
-  muted
-  playsinline
-  preload="none"
-  class="h-auto w-full rounded-xl object-cover"/>
+## 浏览和添加服务商
 
-1. 点击“Add Provider”按钮，选择您申请 API Key 的模型服务提供商。如果您的模型服务不在列表中，选择“Custom”以手动添加。
-2. 在创建服务商的卡片顶部填写 API Key。
-3. 点击“Add Model”按钮，在输入框中填写模型名称。
-4. 您可以添加多个服务商，也可以为每个服务商添加多个模型。
-5. 配置完成后，关闭此窗口，配置会自动保存。
+1. 在服务商浏览器中，浏览可用的服务商列表。常用服务商（OpenAI、Google、Anthropic、DeepSeek 等）置顶显示。
+2. 使用顶部的**搜索栏**按名称快速查找服务商。
+3. 点击服务商选中，右侧面板将显示该服务商的可用模型。
+4. 在服务商详情面板顶部输入您的 **API Key**。
+5. 对于需要多个环境变量的服务商（如 Azure），会显示对应的多个输入框。
 
-<Aside type="tip" title="不知道模型名称？">
+<Aside type=”tip” title=”列表中没有您要的服务商？”>
+   在服务商列表底部选择 **自定义（Custom）**，可添加任意 OpenAI 兼容 API 端点并配置自定义 Base URL。
+</Aside>
+
+## 添加模型
+
+1. 选中服务商后，点击 **添加模型** 按钮，或输入模型名称后按 **Enter** 快速添加。
+2. 模型浏览器显示可用模型，并带有 **基于 family 的图标**（如 GPT、Claude、Gemini 系列各有独特图标）。
+3. 使用搜索字段按名称过滤模型。
+4. 点击模型添加，或手动输入自定义模型 ID。
+5. 插件会阻止在同一服务商下重复添加相同模型。
+
+<Aside type=”tip” title=”不知道模型名称？”>
     如果您不确定选择哪个模型，可以参考我们的[模型挑选指南](/zh-cn/guides/pickup)，帮助您做出决定。
 </Aside>
 
-## 使用新添加的模型
-<video
-  src="/videos/step4-zh.mp4"
-  autoplay
-  loop
-  muted
-  playsinline
-  preload="none"
-  class="h-auto w-full rounded-xl object-cover"/>
+## 管理已配置的模型
 
-在设置窗口中，使用“编辑模型”按钮左侧的下拉菜单选择您刚添加的模型。
+- **添加多个服务商** - 重复以上步骤添加各服务商
+- **每个服务商添加多个模型** - 每个服务商可配置多个模型
+- **删除模型** - 点击模型旁的删除按钮
+- **删除服务商** - 点击服务商卡片上的删除按钮
+- 关闭对话框后设置会自动保存
+
+## 使用新添加的模型
+
+在设置窗口中，使用 **编辑模型** 按钮左侧的下拉菜单选择您刚添加的模型。选中的模型将作为所有 AI 对话的默认模型。

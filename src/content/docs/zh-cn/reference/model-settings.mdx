@@ -37,27 +37,33 @@ import { Aside, Card, Tabs, TabItem, Steps } from '@astrojs/starlight/components
 
 ## 编辑模型
 
-点击 **编辑模型** 按钮，打开模型管理器窗口。在这里您可以：
+点击 **编辑模型** 按钮，打开模型管理器对话框。对话框采用双面板布局：左侧为**服务商浏览器**，右侧为**模型列表**。在这里您可以：
 
-- 添加新的模型服务商
-- 为服务商配置 API Key
-- 添加或删除模型
-- 启用或禁用特定模型
+- 浏览 27+ 内置 AI 服务商，支持搜索和按字母排序
+- 为服务商配置 API Key（Azure 等多字段服务商显示独立输入框）
+- 浏览和搜索 763+ 模型，支持 family 感知图标
+- 添加或删除模型（回车添加，防重复保护）
+- 添加自定义 OpenAI 兼容 API 服务商
 - 管理多个服务商和模型
 
 ### 模型管理器功能
 
 <Card title="模型管理器" icon="setting">
 **服务商管理**
-- 添加预设服务商（OpenAI、Anthropic、Google 等）
+- 27+ 内置服务商（OpenAI、Anthropic、Google、DeepSeek、智谱等）
+- 常用服务商置顶显示，方便快速访问
+- 搜索栏按名称过滤服务商
 - 添加自定义服务商（支持 OpenAI 兼容 API）
-- 配置 API Key 和 Base URL
+- 配置 API Key、Base URL 和服务商专属环境变量
+- 服务商元数据和图标在线更新，无需升级插件
 - 删除不需要的服务商
 
 **模型管理**
+- 浏览可用模型，显示基于 family 的图标（GPT、Claude、Gemini 等）
+- 按名称搜索模型
+- 输入模型名称后按 Enter 快速添加
 - 为每个服务商添加多个模型
-- 设置模型名称和 ID
-- 启用或禁用模型
+- 自动防重复保护，避免重复添加相同模型
 - 删除不需要的模型
 </Card>
 
@@ -83,7 +89,7 @@ import { Aside, Card, Tabs, TabItem, Steps } from '@astrojs/starlight/components
 ### 温度设置建议
 
 <Aside type="tip">
-  **推荐设置**：日常使用 **0.3 - 0.5** 的温度值，既能保证回答质量，又有适度的灵活性。
+  **推荐设置**：默认温度值为 **0.5**，既能保证回答质量，又有适度的灵活性。
 </Aside>
 
 **具体场景建议：**
@@ -144,8 +150,8 @@ import { Aside, Card, Tabs, TabItem, Steps } from '@astrojs/starlight/components
 ### 学术阅读场景
 
 ```
-模型: GPT-4 或 Claude 3
-Temperature: 0.3
+模型: GPT-4、Claude 或 Gemini
+Temperature: 0.5
 Max Tokens: 2048
 ```
 
@@ -154,7 +160,7 @@ Max Tokens: 2048
 ### 写作辅助场景
 
 ```
-模型: GPT-4 或 Claude 3
+模型: GPT-4、Claude 或 Gemini
 Temperature: 0.5
 Max Tokens: 4096
 ```
@@ -164,8 +170,8 @@ Max Tokens: 4096
 ### 经济型场景
 
 ```
-模型: GPT-3.5 或轻量级模型
-Temperature: 0.3
+模型: GPT-4o-mini、Gemini Flash 或轻量级模型
+Temperature: 0.5
 Max Tokens: 1024
 ```
 
@@ -176,7 +182,12 @@ Max Tokens: 1024
 ### 模型列表为空
 
 **原因**：未配置任何模型服务商
-**解决**：点击 **编辑模型** 按钮，添加服务商和模型
+**解决**：点击 **编辑模型** 按钮，浏览服务商并添加模型
+
+### 服务商列表未更新
+
+**原因**：服务商元数据本地缓存
+**解决**：服务商数据会定期在线获取。如需强制更新，可在 Zotero Config Editor 中切换 `extensions.zaibar.debug` 后重启。
 
 ### 调用模型时出错
 
@@ -185,18 +196,20 @@ Max Tokens: 1024
 - 网络连接问题
 - 账户余额不足
 - 模型暂时不可用
+- 服务商 SDK 兼容性问题
 
 **解决步骤**：
 1. 检查 API Key 是否正确
 2. 确认网络连接正常
 3. 登录服务商账户查看余额
 4. 尝试切换其他模型
+5. 对于自定义服务商，验证 API 端点是否为 OpenAI 兼容
 
 ### 回复质量不佳
 
 **优化建议**：
-- 尝试降低 Temperature（如 0.3）
-- 使用更强大的模型（如 GPT-4）
+- 调整 Temperature（默认 0.5 适合大多数场景）
+- 使用更强大的模型（如 GPT-4、Claude、Gemini Pro）
 - 增加 Max Tokens 以获得更完整的回答
 - 优化提问方式，提供更多上下文
 

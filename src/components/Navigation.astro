@@ -1,6 +1,6 @@
 ---
 import DayNightButton from "./DayNightButton.astro";
-import {ExternalLink, Languages, FileText, Download} from '@lucide/astro';
+import {ExternalLink, Languages, FileText, Download, Menu, X} from '@lucide/astro';
 import { useTranslations } from '../i18n/utils';
 import type { SupportedLanguage } from '../i18n/ui';
 import logo from "../assets/favicon.svg";
@@ -20,42 +20,106 @@ const label = lang === 'en' ? '中文' : 'English';
 <nav class="fixed top-0 w-full z-50 glass border-b border-rose-100 dark:border-rose-900/30">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between h-16 items-center">
-      <div class="flex items-center gap-8">
+      <div class="flex items-center gap-4 md:gap-8">
         <a href={lang === 'en' ? '/' : `/${lang.toLowerCase()}/`} class="flex items-center gap-2 group cursor-pointer no-underline">
           <img src={logo.src} alt="Logo" class="w-8 h-8 group-hover:scale-110 transition-transform" />
           <span class="text-xl font-bold bg-clip-text text-transparent bg-linear-to-r from-rose-600 to-rose-400">
                   {t('nav.title')}
                 </span>
         </a>
-
-        <div class="hidden md:flex items-center gap-2">
-          <a href={lang === 'en' ? '/en/guides/install' : '/zh-cn/guides/install'} 
-             class="px-4 py-2 text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all flex items-center gap-2">
-            <FileText size={16}/>
-            {t('nav.docs')}
-          </a>
-          <a href={lang === 'en' ? '/downloads' : '/zh-cn/downloads'} 
-             class="px-4 py-2 text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all flex items-center gap-2">
-            <Download size={16}/>
-            {t('nav.downloads')}
-          </a>
-        </div>
       </div>
 
-      <div class="flex items-center gap-6">
-        <div class="flex items-center gap-6 text-sm font-medium">
-          <a href={targetLink} onclick={`localStorage.setItem('selected-lang', '${targetLang}')`}
-             class="text-slate-700 dark:text-slate-300 hover:text-rose-500 transition-colors flex items-center gap-1 text-base cursor-pointer">
-            <Languages class="size-4"/>
-            {label}
-          </a>
-          <a href="https://github.com/swcxito/zotero-ai-bar"
-             class="text-slate-700 dark:text-slate-300 hover:text-rose-500 transition-colors flex items-center gap-1 text-base">
-            <ExternalLink class="size-4"/>
-            {t('nav.github')}</a>
-        </div>
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center gap-6">
+        <a href={lang === 'en' ? '/en/guides/install' : '/zh-cn/guides/install'} 
+           class="px-4 py-2 text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all flex items-center gap-2">
+          <FileText size={16}/>
+          {t('nav.docs')}
+        </a>
+        <a href={lang === 'en' ? '/downloads' : '/zh-cn/downloads'} 
+           class="px-4 py-2 text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all flex items-center gap-2">
+          <Download size={16}/>
+          {t('nav.downloads')}
+        </a>
+        <a href={targetLink} onclick={`localStorage.setItem('selected-lang', '${targetLang}')`}
+           class="text-slate-700 dark:text-slate-300 hover:text-rose-500 transition-colors flex items-center gap-1 text-base cursor-pointer">
+          <Languages class="size-4"/>
+          {label}
+        </a>
+        <a href="https://github.com/swcxito/zotero-ai-bar"
+           class="text-slate-700 dark:text-slate-300 hover:text-rose-500 transition-colors flex items-center gap-1 text-base">
+          <ExternalLink class="size-4"/>
+          {t('nav.github')}</a>
+        <DayNightButton/>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button 
+        id="mobile-menu-btn"
+        class="md:hidden p-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-slate-700 dark:text-slate-300 hover:text-rose-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+      >
+        <Menu id="menu-icon" class="w-6 h-6" />
+        <X id="close-icon" class="w-6 h-6 hidden" />
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Menu -->
+  <div id="mobile-menu" class="hidden md:hidden glass border-t border-rose-100 dark:border-rose-900/30">
+    <div class="px-4 py-4 space-y-2">
+      <a href={lang === 'en' ? '/en/guides/install' : '/zh-cn/guides/install'} 
+         class="block px-4 py-3 min-h-[44px] text-base font-bold text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all flex items-center gap-2">
+        <FileText size={18}/>
+        {t('nav.docs')}
+      </a>
+      <a href={lang === 'en' ? '/downloads' : '/zh-cn/downloads'} 
+         class="block px-4 py-3 min-h-[44px] text-base font-bold text-slate-600 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all flex items-center gap-2">
+        <Download size={18}/>
+        {t('nav.downloads')}
+      </a>
+      <a href={targetLink} onclick={`localStorage.setItem('selected-lang', '${targetLang}')`}
+         class="block px-4 py-3 min-h-[44px] text-base font-bold text-slate-600 dark:text-slate-300 hover:text-rose-500 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all flex items-center gap-2">
+        <Languages class="size-5"/>
+        {label}
+      </a>
+      <a href="https://github.com/swcxito/zotero-ai-bar"
+         class="block px-4 py-3 min-h-[44px] text-base font-bold text-slate-600 dark:text-slate-300 hover:text-rose-500 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all flex items-center gap-2">
+        <ExternalLink class="size-5"/>
+        {t('nav.github')}</a>
+      <div class="pt-2 pb-2">
         <DayNightButton/>
       </div>
     </div>
   </div>
 </nav>
+
+<script>
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const menuIcon = document.getElementById('menu-icon');
+  const closeIcon = document.getElementById('close-icon');
+  
+  let isOpen = false;
+  
+  menuBtn?.addEventListener('click', () => {
+    isOpen = !isOpen;
+    mobileMenu?.classList.toggle('hidden', !isOpen);
+    menuIcon?.classList.toggle('hidden', isOpen);
+    closeIcon?.classList.toggle('hidden', !isOpen);
+    menuBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  // Close menu when clicking outside
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    if (isOpen && !menuBtn?.contains(target) && !mobileMenu?.contains(target)) {
+      isOpen = false;
+      mobileMenu?.classList.add('hidden');
+      menuIcon?.classList.remove('hidden');
+      closeIcon?.classList.add('hidden');
+      menuBtn?.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>
