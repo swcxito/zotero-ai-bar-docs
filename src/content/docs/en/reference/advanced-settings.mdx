@@ -65,19 +65,19 @@ Plugin settings use the V2 persistence format. Provider configurations and model
 | `extensions.zaibar.llm.modelId` | Currently selected model ID |
 | `extensions.zaibar.llm.temperature100` | Temperature parameter (multiplied by 100, default: 50) |
 | `extensions.zaibar.llm.maxTokens` | Maximum token count |
-| `extensions.zaibar.llm.streamUpdateSpeed` | Stream update speed (realtime/fast/default/performance) |
+| `extensions.zaibar.llm.streamUpdateSpeed` | Stream update speed (realtime/default/slow/performance) |
 | `extensions.zaibar.chat.location` | Chat location (sidebar/window) |
 | `extensions.zaibar.chat.windowAlwaysOnTop` | Window always on top (true/false) |
-| `extensions.zaibar.chat.windowOpenOnStartup` | Open window on startup (true/false) |
+| `extensions.zaibar.chat.openOnStartup` | Open window on startup (true/false) |
 | `extensions.zaibar.chat.contextRounds` | Context rounds to retain |
-| `extensions.zaibar.chat.autoAttachFullText` | Auto attach full text (true/false) |
+| `extensions.zaibar.chat.defaultMode` | Default chat mode (normal/full-text/agent) |
+| `extensions.zaibar.chat.thinkingEffort` | Default thinking effort (none/low/medium/high/xhigh) |
 | `extensions.zaibar.chat.autoAttachItemData` | Auto attach item data (true/false) |
 | `extensions.zaibar.chat.formulaOptimization` | Formula optimization (true/false) |
 | `extensions.zaibar.extend-selection-context` | Extend selection context (true/false) |
-| `extensions.zaibar.extend-selection-size` | Extend selection size (default: 200) |
+| `extensions.zaibar.extend-selection-size` | Extend selection size (default: 70) |
 | `extensions.zaibar.llm.providerConfigs` | V2 provider configurations (JSON format, 27+ built-in providers) |
 | `extensions.zaibar.prompt.userPrompts` | Custom prompts with drag-and-drop ordering (JSON format) |
-| `extensions.zaibar.debug` | Debug mode toggle (true/false) |
 
 ## Troubleshooting
 
@@ -121,22 +121,6 @@ Plugin settings use the V2 persistence format. Provider configurations and model
 4. Regularly clear chat history
 5. Ensure computer has sufficient memory
 
-## Developer Options
-
-### Debug Mode
-
-To enable debug mode and view detailed logs:
-
-1. Open Zotero Config Editor
-2. Find `extensions.zaibar.debug` configuration item
-3. Set it to `true`
-4. Restart Zotero
-5. View console logs (Tools → Developer → Error Console)
-
-<Aside type="note">
-  Debug mode generates a large amount of logs. It is recommended to enable only when troubleshooting issues, and keep disabled during normal use.
-</Aside>
-
 ## Related Settings
 
 - [Model Settings](/en/reference/model-settings) - Configure AI model and parameters
@@ -149,4 +133,3 @@ If you encounter issues when using advanced features:
 
 1. Check relevant sections of this documentation
 2. Visit [GitHub Issues](https://github.com/swcxito/zotero-ai-bar/issues) to report problems
-3. Enable debug mode in configuration to view detailed logs

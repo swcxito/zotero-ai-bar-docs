@@ -41,7 +41,7 @@ import { Aside, Card, Tabs, TabItem, Steps } from '@astrojs/starlight/components
 
 - 浏览 27+ 内置 AI 服务商，支持搜索和按字母排序
 - 为服务商配置 API Key（Azure 等多字段服务商显示独立输入框）
-- 浏览和搜索 763+ 模型，支持 family 感知图标
+- 浏览和搜索 610+ 模型，支持 family 感知图标
 - 添加或删除模型（回车添加，防重复保护）
 - 添加自定义 OpenAI 兼容 API 服务商
 - 管理多个服务商和模型
@@ -71,14 +71,32 @@ import { Aside, Card, Tabs, TabItem, Steps } from '@astrojs/starlight/components
   详细操作请参考 [添加模型服务](/zh-cn/guides/addmodel) 指南。
 </Aside>
 
-## Agent / 工具调用
+## 默认对话模式
 
-**启用 Agent / 工具调用** 复选框控制 AI 在回答时是否可以调用内置工具。该选项默认开启。
+**默认对话模式** 控制新对话会话开始时使用的行为模式。它将原先分散的「自动附加全文」和「启用 Agent」选项合并为一个统一设置。可选值如下：
 
-开启后，AI 可以自行补充上下文，例如搜索当前文档、读取页面或行、检索 Zotero 文库、将 PDF 页面截取为图片，或向您提出澄清问题。每次工具调用都会在对话中显示为可折叠卡片。
+| 值 | 含义 | 行为 |
+|----|------|------|
+| **普通 (normal)** | 仅使用对话历史和选中文本 | 不自动附加全文，不调用工具；回答仅基于您提供的上下文 |
+| **全文 (full-text)** | 自动附加当前文献全文 | 每次对话自动将文献完整文本加入上下文，便于针对全文提问，但 Token 消耗显著增加 |
+| **Agent (agent)** | 启用 Agent / 工具调用 | AI 可在回复过程中调用工具补充上下文：搜索文档、读取页面、检索 Zotero 文库、截取 PDF 图片、向您追问等 |
+
+默认值为 `普通`。
 
 <Aside type="tip">
-  对于需要模型主动查看文献上下文的研究流程，建议保持 Agent 开启。如果您希望每次回答只使用您明确提供的上下文，可以关闭它。
+  日常阅读建议保持 `普通` 模式。需要让 AI 通览整篇文献时切到 `全文`，但请留意 Token 用量。让 AI 主动查阅上下文则使用 `Agent`，工具调用会以可折叠卡片展示。
+</Aside>
+
+<Aside type="note">
+  您仍可在聊天输入栏临时切换当前会话的行为。工具调用是否生效取决于当前模式是否为 `Agent`。
+</Aside>
+
+## 输入栏模型切换
+
+除了在设置中选择默认模型外，您还可以直接在对话输入栏点击模型徽章，弹出向上的下拉菜单快速切换当前会话使用的模型。该选择会同步反映到所有窗口（侧边栏、阅读器弹出窗口、独立窗口）。
+
+<Aside type="tip">
+  进行中的会话切换模型后，下一轮对话会立即使用新模型。已生成的回复不会被重新生成。
 </Aside>
 
 ## 默认思考强度
@@ -117,7 +135,7 @@ import { Aside, Card, Tabs, TabItem, Steps } from '@astrojs/starlight/components
 ### 温度设置建议
 
 <Aside type="tip">
-  **推荐设置**：默认温度值为 **0.5**，既能保证回答质量，又有适度的灵活性。
+  默认温度值为 **0.5**，可平衡回答质量与灵活性。
 </Aside>
 
 **具体场景建议：**
@@ -181,7 +199,7 @@ import { Aside, Card, Tabs, TabItem, Steps } from '@astrojs/starlight/components
 模型: GPT-4、Claude 或 Gemini
 思考强度: 关 或 低
 Temperature: 0.5
-Max Tokens: 2048
+Max Tokens: 3000
 ```
 
 **适用场景**：文献精读、术语查询、方法分析
@@ -218,7 +236,7 @@ Max Tokens: 1024
 ### 服务商列表未更新
 
 **原因**：服务商元数据本地缓存
-**解决**：服务商数据会定期在线获取。如需强制更新，可在 Zotero Config Editor 中切换 `extensions.zaibar.debug` 后重启。
+**解决**：服务商数据会定期在线获取。重启 Zotero 可触发一次刷新。
 
 ### 调用模型时出错
 

@@ -42,7 +42,7 @@ When enabled, the plugin automatically retrieves content before and after the se
 ### Configuration Method
 
 1. Check **Extend Selection Context** checkbox
-2. Set **Extension Size** (1-300 words, default 200 words)
+2. Set **Extension Size** (1-300 words, default 70 words)
 
 <Aside type="tip">
   **Recommended Setting**: Daily use recommends enabling with 200 words. If you frequently process highly technical content, you can increase to 300 words.
@@ -68,14 +68,12 @@ Sets how many characters to retrieve before and after when extending context.
 - Too large context may include irrelevant information, interfering with AI judgment
 - Adjust based on actual usage effects
 
-## Auto Attach Full Text
+## Full Text Mode
 
-### Function Description
-
-When enabled, the complete text content of the current document will be automatically attached to each conversation. Suitable for scenarios requiring questions about the full text.
+The "Auto Attach Full Text" option has been merged into the [Default Chat Mode](/en/reference/model-settings#default-chat-mode). Setting the default chat mode to **Full Text** causes each conversation to automatically attach the complete text of the current document — suitable for questions about the full paper.
 
 <Aside type="caution" title="Note">
-  Full text content can be very long. Enabling this option **significantly increases Token consumption**. We recommend enabling it manually only when needed.
+  Full text content can be very long. Enabling this mode **significantly increases Token consumption**. We recommend keeping `Normal` mode in daily use and switching only when needed.
 </Aside>
 
 ### Working Principle
@@ -89,9 +87,9 @@ When enabled, the complete text content of the current document will be automati
 **Not recommended to keep enabled**, recommended usage:
 
 <Steps>
-1. Keep disabled during normal use
-2. When you need to ask about full text, manually enable by clicking **📎 Attach Full Text** button in sidebar
-3. Click again to disable after use
+1. Keep `Normal` mode in daily use
+2. When you need to ask about full text, switch the default chat mode to `Full Text` in settings, or click **📎 Attach Full Text** in the sidebar manually
+3. Switch back to `Normal` mode after use
 </Steps>
 
 ### Token Consumption Estimation
@@ -248,29 +246,29 @@ Concisely summarizes the key points of selected text.
 ```
 Extend Selection Context: Enabled
 Extension Size: 200 words
-Auto Attach Full Text: Disabled (manual control)
+Default Chat Mode: Normal
 Auto Attach Item Data: Enabled
 ```
 
-**Reason**: Extended context helps understand terminology, auto item data provides background, full text manually controlled to save tokens.
+**Reason**: Extended context helps understand terminology, auto item data provides background, full text enabled manually when needed to save tokens.
 
 ### Deep Analysis Configuration
 
 ```
 Extend Selection Context: Enabled
 Extension Size: 300 words
-Auto Attach Full Text: Disabled (enable manually when needed)
+Default Chat Mode: Agent or Full Text
 Auto Attach Item Data: Enabled
 ```
 
-**Reason**: Increased context size for handling more complex content, others remain default.
+**Reason**: Let the AI actively inspect the document or attach full text for complex content.
 
 ### Budget-Friendly Configuration
 
 ```
 Extend Selection Context: Disabled
 Extension Size: 100 words
-Auto Attach Full Text: Disabled
+Default Chat Mode: Normal
 Auto Attach Item Data: Disabled
 ```
 

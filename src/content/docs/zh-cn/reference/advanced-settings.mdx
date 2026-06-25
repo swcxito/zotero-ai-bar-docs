@@ -65,19 +65,19 @@ import { Aside, Card, Steps } from '@astrojs/starlight/components';
 | `extensions.zaibar.llm.modelId` | 当前选中的模型 ID |
 | `extensions.zaibar.llm.temperature100` | Temperature 参数（乘以 100，默认值：50） |
 | `extensions.zaibar.llm.maxTokens` | 最大 Token 数 |
-| `extensions.zaibar.llm.streamUpdateSpeed` | 流式更新速度 (realtime/fast/default/performance) |
+| `extensions.zaibar.llm.streamUpdateSpeed` | 流式更新速度 (realtime/default/slow/performance) |
 | `extensions.zaibar.chat.location` | 聊天位置（sidebar/window） |
 | `extensions.zaibar.chat.windowAlwaysOnTop` | 窗口置顶（true/false） |
-| `extensions.zaibar.chat.windowOpenOnStartup` | 启动时打开窗口（true/false） |
+| `extensions.zaibar.chat.openOnStartup` | 启动时打开窗口（true/false） |
 | `extensions.zaibar.chat.contextRounds` | 上下文保留轮数 |
-| `extensions.zaibar.chat.autoAttachFullText` | 自动附加全文（true/false） |
+| `extensions.zaibar.chat.defaultMode` | 默认对话模式（normal/full-text/agent） |
+| `extensions.zaibar.chat.thinkingEffort` | 默认思考强度（none/low/medium/high/xhigh） |
 | `extensions.zaibar.chat.autoAttachItemData` | 自动附加条目数据（true/false） |
 | `extensions.zaibar.chat.formulaOptimization` | 公式优化（true/false） |
 | `extensions.zaibar.extend-selection-context` | 扩展选区内容（true/false） |
-| `extensions.zaibar.extend-selection-size` | 扩展选区大小（默认：200） |
+| `extensions.zaibar.extend-selection-size` | 扩展选区大小（默认：70） |
 | `extensions.zaibar.llm.providerConfigs` | V2 服务商配置（JSON 格式，内置 27+ 服务商） |
 | `extensions.zaibar.prompt.userPrompts` | 自定义提示词，支持拖拽排序（JSON 格式） |
-| `extensions.zaibar.debug` | 调试模式开关（true/false） |
 
 ## 故障排除
 
@@ -121,22 +121,6 @@ import { Aside, Card, Steps } from '@astrojs/starlight/components';
 4. 定期清空对话历史
 5. 确保电脑有足够的内存
 
-## 开发者选项
-
-### 调试模式
-
-如需启用调试模式查看详细日志：
-
-1. 打开 Zotero 配置编辑器
-2. 找到 `extensions.zaibar.debug` 配置项
-3. 将其设为 `true`
-4. 重启 Zotero
-5. 查看控制台日志（Tools → Developer → Error Console）
-
-<Aside type="note">
-  调试模式会产生大量日志，建议仅在排查问题时启用，平时保持关闭。
-</Aside>
-
 ## 相关设置
 
 - [模型设置](/zh-cn/reference/model-settings) - 配置 AI 模型和参数
@@ -149,4 +133,3 @@ import { Aside, Card, Steps } from '@astrojs/starlight/components';
 
 1. 查看本文档的相关章节
 2. 访问 [GitHub Issues](https://github.com/swcxito/zotero-ai-bar/issues) 报告问题
-3. 在配置中启用调试模式查看详细日志

@@ -86,6 +86,7 @@ export default defineConfig({
             "zh-CN": "设置参考",
           },
           items: [
+            "reference/ui",
             "reference/model-settings",
             "reference/prompt-settings",
             "reference/ui-settings",

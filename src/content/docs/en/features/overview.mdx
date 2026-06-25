@@ -27,8 +27,8 @@ Zotero AI Bar is an AI assistant plugin integrated into Zotero reference managem
   <Card title="Custom Prompts" icon="pen">
     Create AI instructions tailored to your workflow with drag-and-drop sorting, extending plugin functionality
   </Card>
-  <Card title="Agent / Tool Calling" icon="rocket">
-    Let AI search documents, read pages, inspect your library, capture PDF screenshots, and ask follow-up questions
+  <Card title="Unified Chat Mode" icon="rocket">
+    Switch between Normal / Full Text / Agent modes to let the AI auto-attach full text or call tools as needed
   </Card>
   <Card title="Thinking Effort Control" icon="star">
     Choose reasoning depth per session or set a default effort level for models that support thinking
@@ -40,7 +40,7 @@ Zotero AI Bar is an AI assistant plugin integrated into Zotero reference managem
     Sidebar and standalone window modes, with sync loading and window always-on-top support
   </Card>
   <Card title="Rich Provider Ecosystem" icon="settings">
-    Built-in support for 27+ AI providers and 763+ models, with online updates and custom provider compatibility
+    Built-in support for 27+ AI providers and 610+ models, with online updates and custom provider compatibility
   </Card>
   <Card title="Screenshot Capture" icon="image">
     Capture PDF reader content as screenshots for AI visual analysis and discussion
@@ -77,9 +77,10 @@ When reading PDF literature, select any text and the AI toolbar automatically ap
 
 ### <Icon name="comment" /> AI Chat Window
 
-Zotero AI Bar offers two chat window modes to suit different usage scenarios. The chat UI also includes Agent tool-call cards, thinking-effort controls, and token usage indicators for better visibility into each request:
+Zotero AI Bar offers two chat window modes to suit different usage scenarios. The chat UI also includes a unified chat-mode switcher, a model badge, thinking-effort controls, and token usage indicators for better visibility into each request:
 
-- **Agent / Tool Calling** - The AI can use document and library tools when needed instead of requiring you to manually paste every piece of context
+- **Chat Mode** - Switch between `Normal`, `Full Text`, and `Agent`; in Agent mode the AI can use document and library tools instead of requiring you to manually paste context
+- **Model Badge** - Quickly switch the current session's model from the input bar
 - **Thinking Effort** - Choose `none`, `low`, `medium`, `high`, or `xhigh` from the input bar for the current session
 - **Token Indicators** - See input/output tokens on each reply and current context usage beside the disclaimer when available
 
@@ -126,7 +127,7 @@ The plugin automatically passes various context information to AI for more accur
 
 ### <Icon name="settings" /> Rich Provider Ecosystem
 
-Zotero AI Bar ships with a data-driven provider system supporting 27+ AI providers and 763+ models out of the box:
+Zotero AI Bar ships with a data-driven provider system supporting 27+ AI providers and 610+ models out of the box:
 
 - **Built-in Providers** - OpenAI, Anthropic, Google, DeepSeek, Zhipu, and 22+ more, each using native AI SDKs
 - **Provider Browser** - Searchable, alphabetically sorted with popular providers pinned to top

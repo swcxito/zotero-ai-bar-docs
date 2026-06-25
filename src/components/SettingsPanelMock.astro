@@ -1,0 +1,1198 @@
+---
+type Lang = 'en' | 'zh-cn';
+
+interface SettingItem {
+  key: string;
+  label?: string;
+  hint: string;
+  href: string;
+  control: 'select' | 'checkbox' | 'number' | 'slider' | 'radio' | 'button' | 'table' | 'link';
+  options?: string[];
+  value?: string;
+  unit?: string;
+  checked?: boolean;
+  // When set, renders a checkbox before the label (used by Temperature's enable toggle)
+  checkbox?: boolean;
+  // Range hint shown on the right of the label row (e.g. "0-2" for Temperature)
+  rangeHint?: string;
+  // Layout of label vs control inside the item
+  // 'horizontal' = label left (flex:1), control right — matches `<label flex="1"/> <select/>`
+  // 'vertical'   = label on top, control below — matches Temperature / Max Tokens vbox
+  // 'inline'     = checkbox + label on one line (no separate label)
+  layout?: 'horizontal' | 'vertical' | 'inline';
+  desc?: string;
+}
+
+interface Row {
+  items: SettingItem[];
+}
+
+interface Section {
+  id: string;
+  title: string;
+  rows: Row[];
+}
+
+const { lang } = Astro.props as { lang: Lang };
+const base = lang === 'zh-cn' ? '/zh-cn/reference' : '/en/reference';
+
+const sections: Section[] =
+  lang === 'zh-cn'
+    ? [
+        {
+          id: 'model',
+          title: '模型设置',
+          rows: [
+            {
+              items: [
+                {
+                  key: 'model-select',
+                  label: '模型选择',
+                  hint: '选择 AI 对话使用的默认模型。下拉列表只显示已启用的模型，可在「编辑模型」中配置。',
+                  href: `${base}/model-settings#当前模型`,
+                  control: 'select',
+                  layout: 'horizontal',
+                  options: ['GPT-4o (OpenAI)', 'Claude 3.5 (Anthropic)', 'Gemini 1.5 (Google)'],
+                },
+                {
+                  key: 'edit-models',
+                  hint: '打开模型管理器：浏览 27+ 内置服务商、添加模型、配置 API Key，或新增自定义 OpenAI 兼容服务商。',
+                  href: `${base}/model-settings#编辑模型`,
+                  control: 'button',
+                  layout: 'inline',
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'temperature',
+                  label: 'Temperature',
+                  hint: '控制输出随机性，0 最稳定保守，1+ 更有创造性。取消勾选可禁用温度参数。',
+                  href: `${base}/model-settings#温度-temperature`,
+                  control: 'slider',
+                  layout: 'vertical',
+                  value: '0.5',
+                  checkbox: true,
+                  rangeHint: '0-2',
+                },
+                {
+                  key: 'max-tokens',
+                  label: 'Max Tokens',
+                  hint: '单次回复的最大 Token 数。',
+                  href: `${base}/model-settings#最大-token-max-tokens`,
+                  control: 'number',
+                  layout: 'vertical',
+                  value: '3000',
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'default-chat-mode',
+                  label: '默认对话模式',
+                  hint: '新会话的默认行为：普通（仅历史+选区）、全文（自动附加全文）、Agent（启用工具调用）。',
+                  href: `${base}/model-settings#默认对话模式`,
+                  control: 'select',
+                  layout: 'horizontal',
+                  options: ['普通', '全文', 'Agent'],
+                  value: '普通',
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'thinking-effort',
+                  label: '默认思考强度',
+                  hint: '新会话的默认推理深度。可选 关/低/中/高/极高，仅对支持推理控制的模型生效。',
+                  href: `${base}/model-settings#默认思考强度`,
+                  control: 'select',
+                  layout: 'horizontal',
+                  options: ['关', '低', '中', '高', '极高'],
+                  value: '关',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'prompt',
+          title: '提示词设置',
+          rows: [
+            {
+              items: [
+                {
+                  key: 'extend-selection-context',
+                  label: '扩展选区内容',
+                  hint: '自动获取选中文本前后的内容作为上下文，帮助 AI 准确理解术语和缩写。',
+                  href: `${base}/prompt-settings#扩展选区内容`,
+                  control: 'checkbox',
+                  layout: 'inline',
+                  checked: true,
+                },
+                {
+                  key: 'extend-selection-size',
+                  label: '扩展选区大小',
+                  hint: '扩展上下文时前后各获取的词数，1–300，默认 70。',
+                  href: `${base}/prompt-settings#扩展选区大小`,
+                  control: 'number',
+                  layout: 'horizontal',
+                  value: '70',
+                  unit: '词',
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'auto-attach-item-data',
+                  label: '自动附加条目数据',
+                  hint: '每次对话自动附加文献的标题、作者、摘要、发表信息等元数据，便于 AI 理解背景。',
+                  href: `${base}/prompt-settings#自动附加条目数据`,
+                  control: 'checkbox',
+                  layout: 'inline',
+                  checked: false,
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'auto-image-prompt',
+                  label: '自动补充纯图片消息提示词',
+                  hint: '发送纯图片消息时自动补充一段提示词，引导模型进行视觉分析。',
+                  href: `${base}/prompt-settings`,
+                  control: 'checkbox',
+                  layout: 'inline',
+                  checked: true,
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'custom-prompts',
+                  label: '自定义提示词',
+                  hint: '点击「编辑提示词」打开编辑器，可添加、编辑、删除和拖拽排序自定义提示词。',
+                  href: `${base}/prompt-settings#自定义提示词`,
+                  control: 'table',
+                  layout: 'vertical',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'translate',
+          title: '翻译设置',
+          rows: [
+            {
+              items: [
+                {
+                  key: 'translate-target-language',
+                  label: '翻译目标语言',
+                  hint: '翻译操作的目标语言，可选「跟随 Zotero 语言」或指定具体语言。',
+                  href: `${base}/prompt-settings#翻译-translate`,
+                  control: 'select',
+                  layout: 'horizontal',
+                  options: ['跟随 Zotero 语言', 'English', '简体中文', '日本語'],
+                  value: '跟随 Zotero 语言',
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'auto-translate',
+                  label: '自动翻译选文',
+                  hint: '选中文字后自动触发翻译操作，无需点击工具栏按钮。',
+                  href: `${base}/prompt-settings#翻译-translate`,
+                  control: 'checkbox',
+                  layout: 'inline',
+                  checked: false,
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'auto-translate-mode',
+                  label: '参考上下文自动翻译',
+                  hint: '控制自动翻译是否参考扩展上下文：跟随设置 / 始终启用 / 始终禁用。',
+                  href: `${base}/prompt-settings#翻译-translate`,
+                  control: 'radio',
+                  layout: 'horizontal',
+                  options: ['跟随设置', '始终启用', '始终禁用'],
+                  value: '跟随设置',
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'use-translate-model',
+                  label: '使用专用翻译模型',
+                  hint: '为翻译操作使用单独的（通常更便宜的）模型，节省主模型 Token。',
+                  href: `${base}/prompt-settings#翻译-translate`,
+                  control: 'checkbox',
+                  layout: 'inline',
+                  checked: false,
+                },
+                {
+                  key: 'translate-model-select',
+                  label: '翻译模型',
+                  hint: '选择用于翻译的专用模型。留空则使用默认模型。',
+                  href: `${base}/prompt-settings#翻译-translate`,
+                  control: 'select',
+                  layout: 'horizontal',
+                  options: ['默认模型'],
+                  value: '默认模型',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'ui',
+          title: '界面设置',
+          rows: [
+            {
+              items: [
+                {
+                  key: 'stream-update-speed',
+                  label: '对话更新速度',
+                  hint: '控制流式输出渲染节奏：及时/默认/慢/节约性能。',
+                  href: `${base}/ui-settings#对话更新速度`,
+                  control: 'select',
+                  layout: 'horizontal',
+                  options: ['及时', '默认', '慢', '节约性能'],
+                  value: '默认',
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'chat-location',
+                  label: '聊天位置',
+                  hint: '侧边栏（与阅读器并排）或独立窗口。切换后需重启 Zotero 生效。',
+                  href: `${base}/ui-settings#聊天位置`,
+                  control: 'radio',
+                  layout: 'horizontal',
+                  options: ['侧边栏', '独立窗口'],
+                  value: '侧边栏',
+                  desc: '切换后将在重启 Zotero 后生效',
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'image-preview-location',
+                  label: '图片预览位置',
+                  hint: '侧边栏模式下，点击 PDF 图片后在阅读器内预览还是弹独立窗口。',
+                  href: `${base}/ui-settings`,
+                  control: 'radio',
+                  layout: 'horizontal',
+                  options: ['阅读器内', '独立窗口'],
+                  value: '阅读器内',
+                  desc: '选择在侧边栏模式下预览图片的显示方式',
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'chat-window-always-on-top',
+                  label: '置顶聊天窗口',
+                  hint: '独立窗口模式下，让对话窗口始终显示在其他窗口之前。',
+                  href: `${base}/ui-settings#置顶聊天窗口`,
+                  control: 'checkbox',
+                  layout: 'inline',
+                  checked: false,
+                },
+                {
+                  key: 'chat-open-on-startup',
+                  label: '启动时打开窗口',
+                  hint: 'Zotero 启动时自动打开 AI 对话窗口（仅独立窗口模式有效）。',
+                  href: `${base}/ui-settings#启动时打开窗口`,
+                  control: 'checkbox',
+                  layout: 'inline',
+                  checked: false,
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'context-rounds',
+                  label: '上下文保留轮数',
+                  hint: '侧边栏模式下每个文档保留的最近对话轮数，默认 8。',
+                  href: `${base}/ui-settings#上下文保留轮数`,
+                  control: 'number',
+                  layout: 'horizontal',
+                  value: '8',
+                  desc: '侧边栏模式下每个文档保留的最近对话轮数',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'advanced',
+          title: '高级设置',
+          rows: [
+            {
+              items: [
+                {
+                  key: 'formula-optimization',
+                  label: '启用公式块优化',
+                  hint: '优化 LaTeX 公式块的渲染与传输，提升公式显示稳定性。',
+                  href: `${base}/advanced-settings#公式优化`,
+                  control: 'checkbox',
+                  layout: 'inline',
+                  checked: true,
+                },
+              ],
+            },
+          ],
+        },
+      ]
+    : [
+        {
+          id: 'model',
+          title: 'Model Settings',
+          rows: [
+            {
+              items: [
+                {
+                  key: 'model-select',
+                  label: 'Model Selection',
+                  hint: 'Pick the default model for AI chats. The dropdown shows only enabled models — configure them in "Edit Models".',
+                  href: `${base}/model-settings#current-model`,
+                  control: 'select',
+                  layout: 'horizontal',
+                  options: ['GPT-4o (OpenAI)', 'Claude 3.5 (Anthropic)', 'Gemini 1.5 (Google)'],
+                },
+                {
+                  key: 'edit-models',
+                  hint: 'Open the model manager: browse 27+ built-in providers, add models, set API keys, or add custom OpenAI-compatible providers.',
+                  href: `${base}/model-settings#edit-models`,
+                  control: 'button',
+                  layout: 'inline',
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'temperature',
+                  label: 'Temperature',
+                  hint: 'Controls output randomness. 0 is deterministic, 1+ is more creative. Uncheck to disable the temperature parameter.',
+                  href: `${base}/model-settings#temperature`,
+                  control: 'slider',
+                  layout: 'vertical',
+                  value: '0.5',
+                  checkbox: true,
+                  rangeHint: '0-2',
+                },
+                {
+                  key: 'max-tokens',
+                  label: 'Max Tokens',
+                  hint: 'Max tokens per reply.',
+                  href: `${base}/model-settings#max-tokens`,
+                  control: 'number',
+                  layout: 'vertical',
+                  value: '3000',
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'default-chat-mode',
+                  label: 'Default Chat Mode',
+                  hint: 'Default behavior for new sessions: Normal (history+selection), Full Text (auto-attach), or Agent (tool calling).',
+                  href: `${base}/model-settings#default-chat-mode`,
+                  control: 'select',
+                  layout: 'horizontal',
+                  options: ['Normal', 'Full Text', 'Agent'],
+                  value: 'Normal',
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'thinking-effort',
+                  label: 'Default Thinking Effort',
+                  hint: 'Default reasoning depth for new sessions: none/low/medium/high/xhigh. Only affects models that support reasoning control.',
+                  href: `${base}/model-settings#default-thinking-effort`,
+                  control: 'select',
+                  layout: 'horizontal',
+                  options: ['none', 'low', 'medium', 'high', 'xhigh'],
+                  value: 'none',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'prompt',
+          title: 'Prompt Settings',
+          rows: [
+            {
+              items: [
+                {
+                  key: 'extend-selection-context',
+                  label: 'Extend Selection Context',
+                  hint: 'Automatically grab text before and after the selection to help the AI understand terms and abbreviations.',
+                  href: `${base}/prompt-settings#extend-selection-context`,
+                  control: 'checkbox',
+                  layout: 'inline',
+                  checked: true,
+                },
+                {
+                  key: 'extend-selection-size',
+                  label: 'Extend Selection Size',
+                  hint: 'How many words to grab on each side when extending context (1–300, default 70).',
+                  href: `${base}/prompt-settings#extend-selection-size`,
+                  control: 'number',
+                  layout: 'horizontal',
+                  value: '70',
+                  unit: 'words',
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'auto-attach-item-data',
+                  label: 'Attach Item Data',
+                  hint: 'Automatically attach document metadata (title, authors, abstract, publication) to each message.',
+                  href: `${base}/prompt-settings#auto-attach-item-data`,
+                  control: 'checkbox',
+                  layout: 'inline',
+                  checked: false,
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'auto-image-prompt',
+                  label: 'Auto-supplement Prompt for Image-only Messages',
+                  hint: 'When you send an image without text, automatically add a prompt guiding the model through visual analysis.',
+                  href: `${base}/prompt-settings`,
+                  control: 'checkbox',
+                  layout: 'inline',
+                  checked: true,
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'custom-prompts',
+                  label: 'Custom Prompts',
+                  hint: 'Click "Edit Prompts" to open the editor — add, edit, delete, and drag-reorder your prompts.',
+                  href: `${base}/prompt-settings#custom-prompts`,
+                  control: 'table',
+                  layout: 'vertical',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'translate',
+          title: 'Translation Settings',
+          rows: [
+            {
+              items: [
+                {
+                  key: 'translate-target-language',
+                  label: 'Translation Target Language',
+                  hint: 'Target language for translate actions. "Follow Zotero Language" matches the Zotero UI language.',
+                  href: `${base}/prompt-settings#translate-translate`,
+                  control: 'select',
+                  layout: 'horizontal',
+                  options: ['Follow Zotero Language', 'English', '简体中文', '日本語'],
+                  value: 'Follow Zotero Language',
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'auto-translate',
+                  label: 'Auto Translate Selected Text',
+                  hint: 'Automatically run the translate action when you select text — no toolbar click needed.',
+                  href: `${base}/prompt-settings#translate-translate`,
+                  control: 'checkbox',
+                  layout: 'inline',
+                  checked: false,
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'auto-translate-mode',
+                  label: 'Use Context in Auto-Translation',
+                  hint: 'Whether auto-translation uses extended context: Follow Settings / Always Enable / Always Disable.',
+                  href: `${base}/prompt-settings#translate-translate`,
+                  control: 'radio',
+                  layout: 'horizontal',
+                  options: ['Follow Settings', 'Always Enable', 'Always Disable'],
+                  value: 'Follow Settings',
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'use-translate-model',
+                  label: 'Use Dedicated Translation Model',
+                  hint: 'Use a separate (usually cheaper) model for translation to save main-model tokens.',
+                  href: `${base}/prompt-settings#translate-translate`,
+                  control: 'checkbox',
+                  layout: 'inline',
+                  checked: false,
+                },
+                {
+                  key: 'translate-model-select',
+                  label: 'Translation Model',
+                  hint: 'Select the dedicated model used for translation. Leave at Default to use the main model.',
+                  href: `${base}/prompt-settings#translate-translate`,
+                  control: 'select',
+                  layout: 'horizontal',
+                  options: ['Default Model'],
+                  value: 'Default Model',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'ui',
+          title: 'Interface Settings',
+          rows: [
+            {
+              items: [
+                {
+                  key: 'stream-update-speed',
+                  label: 'Chat Update Speed',
+                  hint: 'Streaming render cadence: Realtime / Default / Slow / Performance Saver.',
+                  href: `${base}/ui-settings#chat-update-speed`,
+                  control: 'select',
+                  layout: 'horizontal',
+                  options: ['Realtime', 'Default', 'Slow', 'Performance Saver'],
+                  value: 'Default',
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'chat-location',
+                  label: 'Chat Location',
+                  hint: 'Sidebar (alongside the reader) or Separate Window. Restart Zotero to apply.',
+                  href: `${base}/ui-settings#chat-location`,
+                  control: 'radio',
+                  layout: 'horizontal',
+                  options: ['Sidebar', 'Separate Window'],
+                  value: 'Sidebar',
+                  desc: 'Takes effect after restarting Zotero',
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'image-preview-location',
+                  label: 'Image Preview Location',
+                  hint: 'In sidebar mode, choose whether clicking a PDF image previews it in the reader or in a separate window.',
+                  href: `${base}/ui-settings`,
+                  control: 'radio',
+                  layout: 'horizontal',
+                  options: ['In Reader', 'Separate Window'],
+                  value: 'In Reader',
+                  desc: 'Choose where to display previewed images in sidebar mode',
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'chat-window-always-on-top',
+                  label: 'Keep chat window on top',
+                  hint: 'In Separate Window mode, keep the chat window above other windows.',
+                  href: `${base}/ui-settings#keep-chat-window-on-top`,
+                  control: 'checkbox',
+                  layout: 'inline',
+                  checked: false,
+                },
+                {
+                  key: 'chat-open-on-startup',
+                  label: 'Open window on startup',
+                  hint: 'Open the AI chat window automatically when Zotero starts (Separate Window mode only).',
+                  href: `${base}/ui-settings#open-window-on-startup`,
+                  control: 'checkbox',
+                  layout: 'inline',
+                  checked: false,
+                },
+              ],
+            },
+            {
+              items: [
+                {
+                  key: 'context-rounds',
+                  label: 'Context History Rounds',
+                  hint: 'Max conversation rounds to keep per document in sidebar mode (default 8).',
+                  href: `${base}/ui-settings#context-history-rounds`,
+                  control: 'number',
+                  layout: 'horizontal',
+                  value: '8',
+                  desc: 'Max conversation rounds to keep per document (sidebar mode)',
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'advanced',
+          title: 'Advanced Settings',
+          rows: [
+            {
+              items: [
+                {
+                  key: 'formula-optimization',
+                  label: 'Enable Formula Block Optimization',
+                  hint: 'Optimize LaTeX formula block rendering and transport for more stable display.',
+                  href: `${base}/advanced-settings#formula-optimization`,
+                  control: 'checkbox',
+                  layout: 'inline',
+                  checked: true,
+                },
+              ],
+            },
+          ],
+        },
+      ];
+---
+
+<div class="zaibar-prefs" data-lang={lang}>
+  <div class="zaibar-prefs__window">
+    {sections.map((section) => (
+      <section class="zaibar-prefs__groupbox" id={`pref-${section.id}`}>
+        <h2 class="zaibar-prefs__group-title">{section.title}</h2>
+
+        {section.rows.map((row) => (
+          <div class={`zaibar-prefs__row zaibar-prefs__row--${row.items.length}`}>
+            {row.items.map((item) => (
+              <a
+                class={`zaibar-prefs__item zaibar-prefs__item--${item.layout ?? 'horizontal'} zaibar-prefs__item--${item.control}`}
+                href={item.href}
+                data-hint={item.hint}
+              >
+                <span class="zaibar-prefs__tooltip" role="tooltip">{item.hint}</span>
+
+                {item.label && (
+                  <span class="zaibar-prefs__label">
+                    {item.checkbox && (
+                      <span class={`mock-checkbox${item.checked ? ' is-checked' : ''}`} aria-hidden="true">
+                        {item.checked && <span class="mock-checkbox__mark">✓</span>}
+                      </span>
+                    )}
+                    <span class="zaibar-prefs__label-text">{item.label}</span>
+                    {item.desc && <small class="zaibar-prefs__desc">{item.desc}</small>}
+                    {item.rangeHint && <span class="zaibar-prefs__range-hint">{item.rangeHint}</span>}
+                  </span>
+                )}
+
+                <span class="zaibar-prefs__control" aria-hidden="true">
+                  {item.control === 'select' && (
+                    <span class="mock-select">
+                      <span class="mock-select__value">{item.value ?? item.options?.[0]}</span>
+                      <span class="mock-select__caret">▾</span>
+                    </span>
+                  )}
+
+                  {item.control === 'checkbox' && (
+                    <span class="mock-checkbox-row mock-checkbox-row--inline-only" aria-hidden="true">
+                      <span class={`mock-checkbox${item.checked ? ' is-checked' : ''}`}>
+                        {item.checked && <span class="mock-checkbox__mark">✓</span>}
+                      </span>
+                    </span>
+                  )}
+
+                  {item.control === 'number' && (
+                    <span class="mock-number">
+                      <span class="mock-number__value">{item.value}</span>
+                      {item.unit && <span class="mock-number__unit">{item.unit}</span>}
+                    </span>
+                  )}
+
+                  {item.control === 'slider' && (
+                    <span class="mock-slider">
+                      <span class="mock-slider__track">
+                        <span class="mock-slider__fill" style="width: 25%"></span>
+                        <span class="mock-slider__thumb" style="left: 25%"></span>
+                      </span>
+                      <span class="mock-slider__value">{item.value}</span>
+                    </span>
+                  )}
+
+                  {item.control === 'radio' && (
+                    <span class="mock-radio-group">
+                      {item.options?.map((opt) => (
+                        <span class={`mock-radio${opt === item.value ? ' is-selected' : ''}`}>
+                          <span class="mock-radio__dot"></span>
+                          <span class="mock-radio__label">{opt}</span>
+                        </span>
+                      ))}
+                    </span>
+                  )}
+
+                  {item.control === 'button' && (
+                    <span class="mock-button">
+                      {lang === 'zh-cn' ? '编辑模型' : 'Edit Models'}
+                    </span>
+                  )}
+
+                  {item.control === 'table' && (
+                    <span class="mock-table">
+                      <span class="mock-table__head">
+                        <span class="mock-table__name">{lang === 'zh-cn' ? '名称' : 'Name'}</span>
+                        <span class="mock-table__desc">{lang === 'zh-cn' ? '说明' : 'Description'}</span>
+                      </span>
+                      <span class="mock-table__empty">
+                        {lang === 'zh-cn'
+                          ? '暂无自定义提示词，点击"编辑提示词"添加。'
+                          : 'No custom prompts. Click "Edit Prompts" to add.'}
+                      </span>
+                      <span class="mock-table__edit">{lang === 'zh-cn' ? '编辑提示词' : 'Edit Prompts'}</span>
+                    </span>
+                  )}
+                </span>
+              </a>
+            ))}
+          </div>
+        ))}
+      </section>
+    ))}
+  </div>
+</div>
+
+<style>
+  .zaibar-prefs {
+    margin: 1rem 0 2rem;
+  }
+
+  .zaibar-prefs__window {
+    border: 1px solid var(--sl-color-gray-5, rgba(0, 0, 0, 0.15));
+    border-radius: 10px;
+    background: var(--sl-color-bg, #fff);
+    padding: 1rem 1.25rem 1.25rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  }
+
+  :global([data-theme='dark']) .zaibar-prefs__window {
+    background: var(--sl-color-bg, #1a1a1a);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  .zaibar-prefs__groupbox {
+    padding: 0.5rem 0 0.75rem;
+    margin-bottom: 0.5rem;
+    background: var(--sl-color-bg, transparent);
+  }
+
+  .zaibar-prefs__group-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0.25rem 0 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--sl-color-gray-5, rgba(0, 0, 0, 0.08));
+    color: var(--sl-color-white, inherit);
+  }
+
+  /* Row: horizontal flex, 1 or 2 items side by side (mirrors hbox > vbox flex=1) */
+  .zaibar-prefs__row {
+    display: flex;
+    align-items: stretch;
+    gap: 1rem;
+    margin: 0.4rem 0;
+  }
+
+  .zaibar-prefs__row--2 .zaibar-prefs__item {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .zaibar-prefs__row--1 .zaibar-prefs__item {
+    flex: 1 1 auto;
+  }
+
+  /* Each item is its own hoverable/clickable unit with its own tooltip */
+  .zaibar-prefs__item {
+    position: relative;
+    display: flex;
+    padding: 0.5rem 0.6rem;
+    border-radius: 6px;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .zaibar-prefs__item:hover,
+  .zaibar-prefs__item:focus-visible {
+    background: var(--sl-color-gray-7, rgba(244, 63, 94, 0.06));
+    border-color: var(--sl-color-accent-low, rgba(244, 63, 94, 0.3));
+    outline: none;
+    cursor: pointer;
+  }
+
+  /* Layouts inside an item */
+  /* horizontal: label on left (flex:1), control on right — like `<label flex=1/> <select/>` */
+  .zaibar-prefs__item--horizontal {
+    align-items: center;
+  }
+  .zaibar-prefs__item--horizontal .zaibar-prefs__label {
+    flex: 1 1 0;
+    margin-right: 0.75rem;
+  }
+  .zaibar-prefs__item--horizontal .zaibar-prefs__control {
+    flex-shrink: 0;
+  }
+
+  /* vertical: label on top, control below — like Temperature / Max Tokens vbox */
+  .zaibar-prefs__item--vertical {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+  .zaibar-prefs__item--vertical .zaibar-prefs__label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .zaibar-prefs__item--vertical .zaibar-prefs__control {
+    width: 100%;
+  }
+
+  /* inline: checkbox + label on one line — checkbox on the left, label follows */
+  .zaibar-prefs__item--inline {
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .zaibar-prefs__item--inline .zaibar-prefs__control {
+    order: 1;
+    flex-shrink: 0;
+  }
+  .zaibar-prefs__item--inline .zaibar-prefs__label {
+    order: 2;
+    flex: 1 1 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .zaibar-prefs__item--inline .mock-checkbox-row {
+    padding: 0;
+  }
+
+  .zaibar-prefs__label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    font-size: 0.95rem;
+    color: var(--sl-color-white, inherit);
+  }
+
+  .zaibar-prefs__item--vertical .zaibar-prefs__label {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .zaibar-prefs__label-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .zaibar-prefs__item--inline .zaibar-prefs__label-text {
+    gap: 0.5rem;
+  }
+
+  .zaibar-prefs__range-hint {
+    font-size: 0.82rem;
+    color: var(--sl-color-gray-3);
+    margin-left: auto;
+  }
+
+  .zaibar-prefs__desc {
+    font-size: 0.78rem;
+    color: var(--sl-color-gray-3);
+    font-weight: normal;
+  }
+
+  /* Tooltip — anchored to the item, appears above */
+  .zaibar-prefs__tooltip {
+    position: absolute;
+    bottom: calc(100% + 6px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: var(--sl-color-bg-sidebar, #1f2937);
+    color: var(--sl-color-white, #fff);
+    padding: 0.55rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    line-height: 1.45;
+    width: max-content;
+    max-width: 320px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+    z-index: 50;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--sl-color-gray-5, rgba(255, 255, 255, 0.1));
+  }
+
+  .zaibar-prefs__tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: var(--sl-color-bg-sidebar, #1f2937);
+  }
+
+  .zaibar-prefs__item:hover .zaibar-prefs__tooltip,
+  .zaibar-prefs__item:focus-visible .zaibar-prefs__tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Mock controls */
+  .mock-select,
+  .mock-number,
+  .mock-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.55rem;
+    border: 1px solid var(--sl-color-gray-5, #94a3b8);
+    border-radius: 4px;
+    background: var(--sl-color-bg, #fff);
+    min-width: 140px;
+    font-size: 0.9rem;
+    color: var(--sl-color-white, inherit);
+  }
+
+  .mock-select {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .zaibar-prefs__item--vertical .mock-select {
+    width: 100%;
+  }
+
+  .mock-select__caret {
+    opacity: 0.6;
+    font-size: 0.75rem;
+  }
+
+  .mock-number {
+    min-width: 90px;
+    justify-content: flex-start;
+  }
+
+  .mock-button {
+    min-width: auto;
+    background: #f1f5f9;
+    color: #1e293b;
+    border-color: #cbd5e1;
+    justify-content: center;
+  }
+
+  :global([data-theme='dark']) .mock-button {
+    background: #3f3f46;
+    color: #f4f4f5;
+    border-color: #52525b;
+  }
+
+  :global([data-theme='dark']) .mock-table__edit {
+    background: #3f3f46;
+    color: #f4f4f5;
+    border-color: #52525b;
+  }
+
+  .mock-checkbox-row {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .mock-checkbox {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--sl-color-gray-5, #64748b);
+    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sl-color-bg, #fff);
+  }
+
+  .mock-checkbox.is-checked {
+    background: var(--sl-color-accent, #f43f5e);
+    border-color: var(--sl-color-accent, #f43f5e);
+  }
+
+  .mock-checkbox__mark {
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .mock-slider {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+  }
+
+  .mock-slider__track {
+    flex: 1;
+    height: 4px;
+    background: var(--sl-color-gray-5, #cbd5e1);
+    border-radius: 2px;
+    position: relative;
+  }
+
+  .mock-slider__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: var(--sl-color-accent, #f43f5e);
+    border-radius: 2px;
+  }
+
+  .mock-slider__thumb {
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--sl-color-bg, #fff);
+    border: 2px solid var(--sl-color-accent, #f43f5e);
+    transform: translate(-50%, -50%);
+  }
+
+  .mock-slider__value {
+    font-size: 0.85rem;
+    min-width: 32px;
+    text-align: right;
+    color: var(--sl-color-gray-3);
+  }
+
+  .mock-radio-group {
+    display: inline-flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .mock-radio {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+    color: var(--sl-color-white, inherit);
+  }
+
+  .mock-radio__dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid var(--sl-color-gray-5, #64748b);
+    display: inline-block;
+    position: relative;
+  }
+
+  .mock-radio.is-selected .mock-radio__dot {
+    border-color: var(--sl-color-accent, #f43f5e);
+  }
+
+  .mock-radio.is-selected .mock-radio__dot::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    background: var(--sl-color-accent, #f43f5e);
+  }
+
+  .mock-table {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    width: 100%;
+  }
+
+  .mock-table__row {
+    display: flex;
+    gap: 1rem;
+    padding: 0.35rem 0.5rem;
+    border-bottom: 1px solid var(--sl-color-gray-5, rgba(0, 0, 0, 0.06));
+    font-size: 0.88rem;
+  }
+
+  .mock-table__row:nth-child(even) {
+    background: var(--sl-color-gray-7, rgba(0, 0, 0, 0.03));
+  }
+
+  .mock-table__name {
+    font-weight: 600;
+    min-width: 80px;
+    color: var(--sl-color-white, inherit);
+  }
+
+  .mock-table__desc {
+    color: var(--sl-color-gray-3);
+  }
+
+  .mock-table__edit {
+    align-self: flex-end;
+    margin-top: 0.5rem;
+    display: inline-flex;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--sl-color-gray-5, #94a3b8);
+    border-radius: 4px;
+    background: var(--sl-color-gray-7, #f1f5f9);
+    font-size: 0.85rem;
+    color: var(--sl-color-white, inherit);
+  }
+
+  @media (max-width: 640px) {
+    .zaibar-prefs__row {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .zaibar-prefs__row--2 .zaibar-prefs__item {
+      flex: 1 1 auto;
+    }
+    .zaibar-prefs__tooltip {
+      max-width: 260px;
+      width: 90%;
+    }
+  }
+</style>

@@ -41,7 +41,7 @@ Click the **Edit Models** button to open the Model Manager dialog. The dialog fe
 
 - Browse 27+ built-in AI providers with search and alphabetical sorting
 - Configure API Keys for providers (multi-field for providers like Azure)
-- Browse and search 763+ models with family-aware icons
+- Browse and search 610+ models with family-aware icons
 - Add or remove models (Enter to add, dedup protection)
 - Add custom providers with OpenAI-compatible API endpoints
 - Manage multiple providers and models
@@ -71,14 +71,32 @@ Click the **Edit Models** button to open the Model Manager dialog. The dialog fe
   For detailed operations, please refer to the [Adding Model Services](/en/guides/addmodel) guide.
 </Aside>
 
-## Agent / Tool Calling
+## Default Chat Mode
 
-The **Enable Agent / Tool Calling** checkbox controls whether AI can call built-in tools while answering. It is enabled by default.
+The **Default Chat Mode** controls the behavior of new chat sessions. It unifies the previously separate "Auto Attach Full Text" and "Enable Agent" options into a single setting. Available values are:
 
-When enabled, the AI can gather context on its own, such as searching the current document, reading pages or lines, searching your Zotero library, capturing PDF pages as images, or asking clarifying questions. Each tool call appears as a collapsible card in the chat.
+| Value | Meaning | Behavior |
+|-------|---------|----------|
+| **Normal (normal)** | Use only chat history and selected text | No automatic full text, no tool calls; answers are based solely on the context you provide |
+| **Full Text (full-text)** | Auto-attach the current document's full text | Each message automatically adds the full text of the document to the context. Great for whole-paper questions, but significantly increases token usage |
+| **Agent (agent)** | Enable Agent / Tool Calling | The AI can call tools during a response to gather context: search the document, read pages, query your Zotero library, capture PDF pages as images, ask clarifying questions, etc. |
+
+The default value is `Normal`.
 
 <Aside type="tip">
-  Keep Agent enabled for research workflows where the model needs to inspect document context. Disable it if you want every response to use only the context you explicitly provide.
+  Keep `Normal` for everyday reading. Switch to `Full Text` when you want the AI to read the whole paper — but watch your token usage. Use `Agent` to let the AI actively look up context; tool calls appear as collapsible cards.
+</Aside>
+
+<Aside type="note">
+  You can still switch the current session's behavior from the chat input bar. Tool calls only take effect when the current mode is `Agent`.
+</Aside>
+
+## In-input Model Switching
+
+Besides choosing a default model in settings, you can click the model badge in the chat input bar to open an upward dropdown and quickly switch the model used by the current session. The selection syncs across all windows (sidebar, reader popup, standalone window).
+
+<Aside type="tip">
+  Switching models mid-conversation applies the new model to the next turn. Existing replies are not regenerated.
 </Aside>
 
 ## Default Thinking Effort
@@ -117,7 +135,7 @@ The temperature parameter controls the randomness and creativity of AI outputs. 
 ### Temperature Setting Recommendations
 
 <Aside type="tip">
-  **Recommended Setting**: Daily use default is **0.5**, providing good response quality with moderate flexibility.
+  The default temperature is **0.5**, balancing response quality with flexibility.
 </Aside>
 
 **Specific Scenario Recommendations:**
@@ -181,7 +199,7 @@ Sets the maximum number of tokens for AI's single response. Range is 256 to 8192
 Model: GPT-4, Claude, or Gemini
 Thinking Effort: none or low
 Temperature: 0.5
-Max Tokens: 2048
+Max Tokens: 3000
 ```
 
 **Use Case**: Deep literature reading, terminology queries, method analysis
@@ -218,7 +236,7 @@ Max Tokens: 1024
 ### Provider List Not Up-to-Date
 
 **Cause**: Provider metadata is cached locally
-**Solution**: Provider data is fetched online periodically. If you need to force an update, toggle `extensions.zaibar.debug` in Zotero's Config Editor and restart.
+**Solution**: Provider data is fetched online periodically. Restarting Zotero triggers a refresh.
 
 ### Error When Calling Model
 

@@ -22,16 +22,16 @@ Controls the streaming output speed of AI responses.
 <Card title="Speed Options" icon="rocket">
 | Option | Description | Use Case |
 |--------|-------------|----------|
-| **Realtime** | Near real-time updates, displays each token as generated | Excellent network,追求即时反馈 |
-| **Fast** | Fast updates, balancing smoothness and performance | Good network, want to see responses quickly |
+| **Realtime** | Near real-time updates, displays each token as generated | Excellent network, pursuing immediate feedback |
 | **Default** | Normal speed, balancing performance and smoothness | **Recommended**, suitable for most scenarios |
-| **Performance** | Slower updates, reducing rendering burden | Poor network or limited computer performance |
+| **Slow** | Slower updates, reducing rendering burden | Average network, or to reduce rendering overhead |
+| **Performance** | Slowest updates, minimizing rendering burden | Poor network or limited computer performance |
 </Card>
 
 ### Setting Recommendations
 
 <Aside type="tip">
-  **Recommended Setting**: Daily use recommends **Default**. If responses feel laggy, try **Performance**; if network is excellent and you want immediate feedback, choose **Fast**.
+  **Recommended Setting**: Daily use recommends **Default**. If responses feel laggy, try **Performance**; if network is excellent and you want immediate feedback, choose **Realtime**.
 </Aside>
 
 ### Adjustment Method
@@ -263,7 +263,7 @@ Context Rounds: 4
 ### High Performance Configuration
 
 ```
-Stream Update Speed: Fast
+Stream Update Speed: Realtime
 Chat Location: Choose based on preference
 Open Window on Startup: As needed
 Window Always on Top: As needed
