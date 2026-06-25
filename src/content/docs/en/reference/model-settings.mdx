@@ -71,6 +71,34 @@ Click the **Edit Models** button to open the Model Manager dialog. The dialog fe
   For detailed operations, please refer to the [Adding Model Services](/en/guides/addmodel) guide.
 </Aside>
 
+## Agent / Tool Calling
+
+The **Enable Agent / Tool Calling** checkbox controls whether AI can call built-in tools while answering. It is enabled by default.
+
+When enabled, the AI can gather context on its own, such as searching the current document, reading pages or lines, searching your Zotero library, capturing PDF pages as images, or asking clarifying questions. Each tool call appears as a collapsible card in the chat.
+
+<Aside type="tip">
+  Keep Agent enabled for research workflows where the model needs to inspect document context. Disable it if you want every response to use only the context you explicitly provide.
+</Aside>
+
+## Default Thinking Effort
+
+The **Default Thinking Effort** setting controls the reasoning depth used when a new chat session starts. Available values are:
+
+| Value | Meaning | Recommended Use |
+|-------|---------|-----------------|
+| **none** | No extra reasoning effort | Fast Q&A, translation, low-latency tasks |
+| **low** | Light reasoning | Simple explanations and summaries |
+| **medium** | Balanced reasoning | General literature analysis |
+| **high** | Deeper reasoning | Complex methods, argument analysis |
+| **xhigh** | Maximum reasoning depth | Difficult papers or highly complex questions |
+
+The default value is `none`. You can still override it for the current session from the chat input bar. Reader-toolbar translation actions automatically use `none` for speed.
+
+<Aside type="note">
+  Thinking effort only has an effect on models/providers that support reasoning controls. Unsupported models may ignore this setting.
+</Aside>
+
 ## Temperature
 
 The temperature parameter controls the randomness and creativity of AI outputs. Range is 0 to 2.
@@ -151,6 +179,7 @@ Sets the maximum number of tokens for AI's single response. Range is 256 to 8192
 
 ```
 Model: GPT-4, Claude, or Gemini
+Thinking Effort: none or low
 Temperature: 0.5
 Max Tokens: 2048
 ```
@@ -161,6 +190,7 @@ Max Tokens: 2048
 
 ```
 Model: GPT-4, Claude, or Gemini
+Thinking Effort: medium or high
 Temperature: 0.5
 Max Tokens: 4096
 ```
@@ -171,6 +201,7 @@ Max Tokens: 4096
 
 ```
 Model: GPT-4o-mini, Gemini Flash, or lightweight model
+Thinking Effort: none
 Temperature: 0.5
 Max Tokens: 1024
 ```

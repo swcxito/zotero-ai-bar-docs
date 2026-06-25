@@ -27,6 +27,15 @@ Zotero AI Bar is an AI assistant plugin integrated into Zotero reference managem
   <Card title="Custom Prompts" icon="pen">
     Create AI instructions tailored to your workflow with drag-and-drop sorting, extending plugin functionality
   </Card>
+  <Card title="Agent / Tool Calling" icon="rocket">
+    Let AI search documents, read pages, inspect your library, capture PDF screenshots, and ask follow-up questions
+  </Card>
+  <Card title="Thinking Effort Control" icon="star">
+    Choose reasoning depth per session or set a default effort level for models that support thinking
+  </Card>
+  <Card title="Token Usage Display" icon="chart">
+    View per-request input/output tokens and current context usage when model context size is known
+  </Card>
   <Card title="Dual Chat Modes" icon="laptop">
     Sidebar and standalone window modes, with sync loading and window always-on-top support
   </Card>
@@ -68,7 +77,11 @@ When reading PDF literature, select any text and the AI toolbar automatically ap
 
 ### <Icon name="comment" /> AI Chat Window
 
-Zotero AI Bar offers two chat window modes to suit different usage scenarios:
+Zotero AI Bar offers two chat window modes to suit different usage scenarios. The chat UI also includes Agent tool-call cards, thinking-effort controls, and token usage indicators for better visibility into each request:
+
+- **Agent / Tool Calling** - The AI can use document and library tools when needed instead of requiring you to manually paste every piece of context
+- **Thinking Effort** - Choose `none`, `low`, `medium`, `high`, or `xhigh` from the input bar for the current session
+- **Token Indicators** - See input/output tokens on each reply and current context usage beside the disclaimer when available
 
 **Sidebar Mode**
 - Displayed alongside the reading interface for easy reference
@@ -107,6 +120,7 @@ The plugin automatically passes various context information to AI for more accur
 - **Item Metadata** - Document title, author, abstract, publication info, etc.
 - **Full Text** - Complete text of current document (optional)
 - **Chat History** - Context from multi-round conversations
+- **No-selection Awareness** - When no text is selected, the system explicitly tells the model so it does not invent a selection
 
 → Learn more: [Context Management](./context-management)
 

@@ -48,6 +48,8 @@ import { Aside, Card, Steps, Icon } from '@astrojs/starlight/components';
   **推荐设置**：日常使用建议启用，大小设为 200 词。如果经常处理高度技术性的内容，可以增加到 300 词。
 </Aside>
 
+未选中文本时，系统提示词会明确说明当前没有选区，避免模型在普通对话中凭空引用“选中的段落”。
+
 ## 扩展选区大小
 
 设置扩展上下文时，前后各获取多少个字符。
@@ -221,6 +223,8 @@ import { Aside, Card, Steps, Icon } from '@astrojs/starlight/components';
 - **单词**：显示音标、词性、当前语境含义及常见义项
 - **缩写/首字母缩写**：展开全称并解释
 - **句子/段落**：提供流畅的学术翻译
+
+翻译操作会自动绕过思考强度，以提升响应速度。
 
 ### <Icon name="document" /> 智能复制 (Smart Copy)
 

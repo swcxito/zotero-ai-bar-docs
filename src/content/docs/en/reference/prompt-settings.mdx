@@ -48,6 +48,8 @@ When enabled, the plugin automatically retrieves content before and after the se
   **Recommended Setting**: Daily use recommends enabling with 200 words. If you frequently process highly technical content, you can increase to 300 words.
 </Aside>
 
+When no text is selected, the system prompt explicitly states that there is no current selection. This helps prevent the model from inventing a selected passage in ordinary chat.
+
 ## Extension Size
 
 Sets how many characters to retrieve before and after when extending context.
@@ -221,6 +223,8 @@ Intelligently identifies the type of selected text:
 - **Word**: Shows IPA pronunciation, part of speech, meaning in current context, and common meanings
 - **Abbreviation/Acronym**: Expands full form and explains
 - **Sentence/Paragraph**: Provides fluent academic translation
+
+Translate actions automatically bypass thinking effort to improve response speed.
 
 ### <Icon name="document" /> Smart Copy
 
