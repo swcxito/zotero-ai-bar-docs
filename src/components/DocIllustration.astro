@@ -1,0 +1,570 @@
+---
+type Kind = 'reader' | 'context' | 'chat' | 'actions' | 'model';
+type Lang = 'en' | 'zh-cn';
+
+interface Props {
+  kind: Kind;
+  lang: Lang;
+}
+
+const { kind, lang } = Astro.props;
+const zh = lang === 'zh-cn';
+
+const copy = {
+  reader: zh
+    ? {
+        title: '从选区开始阅读',
+        description: '选中文本，选择阅读操作，再在对话中继续提问。',
+        steps: ['选中文本', '选择阅读操作', '继续对话'],
+        note: '从正在阅读的 PDF 开始',
+        actions: ['解释', '翻译', '智能复制', '总结'],
+        ask: '也可以直接提问',
+      }
+    : {
+        title: 'Start with a passage',
+        description: 'Select text, choose a reading action, then follow up in chat.',
+        steps: ['Select text', 'Choose an action', 'Continue in chat'],
+        note: 'Start from a passage in a PDF',
+        actions: ['Explain', 'Translate', 'Smart Copy', 'Summarize'],
+        ask: 'Or ask a question',
+      },
+  context: zh
+    ? {
+        title: '按任务加入上下文',
+        description: '近期对话持续参与；选区、条目信息、全文和 Agent 工具按需要补充。',
+        always: '对话持续使用',
+        history: '近期交流 + 当前问题',
+        optional: '按问题补充',
+        sources: [
+          ['阅读器选区', '提问时附带选区；可扩展附近文字'],
+          ['条目信息', '在设置中启用后附加'],
+          ['文献全文', '全文模式或手动附加'],
+          ['Agent 工具', '按需搜索和读取文库'],
+        ],
+        result: '根据当前可用内容生成回答',
+      }
+    : {
+        title: 'Add context for the task',
+        description: 'Recent chat stays in context; selection, item details, full text, and Agent tools are added as needed.',
+        always: 'Always in the conversation',
+        history: 'Recent exchanges + current question',
+        optional: 'Add when needed',
+        sources: [
+          ['Reader selection', 'Included with a reader question; nearby text is optional'],
+          ['Item details', 'Attach from settings'],
+          ['Full text', 'Full Text mode or manual attach'],
+          ['Agent tools', 'Search and read the library'],
+        ],
+        result: 'The model answers from available context',
+      },
+  chat: zh
+    ? {
+        title: '两种对话布局',
+        description: '侧边栏伴随当前文献；独立窗口提供更多空间。',
+        sidebar: '侧边栏',
+        sidebarNote: '伴随一篇文献阅读，对话按阅读器标签保存',
+        separate: '独立窗口',
+        separateNote: '空间更大，可调整大小、置顶并讨论多篇文献',
+      }
+    : {
+        title: 'Two chat layouts',
+        description: 'Keep chat beside the current paper or use a separate window for more room.',
+        sidebar: 'Sidebar',
+        sidebarNote: 'Read beside one paper; history stays with its reader tab',
+        separate: 'Separate window',
+        separateNote: 'More room; resizable, stays on top, and shares history',
+      },
+  actions: zh
+    ? {
+        title: '重复任务可保存为自定义操作',
+        description: '选中文本后可调用内置或自定义操作，结果会显示在对话中。',
+        select: '选中文本',
+        builtin: '内置阅读操作',
+        custom: '自定义重复操作',
+        configure: '在设置中命名和排序',
+        result: '在对话中查看结果',
+      }
+    : {
+        title: 'Save repeated tasks as custom actions',
+        description: 'Select text, choose a built-in or custom action, and review the result in chat.',
+        select: 'Select text',
+        builtin: 'Built-in action',
+        custom: 'Custom action',
+        configure: 'Name and order it in settings',
+        result: 'Review in chat',
+      },
+  model: zh
+    ? {
+        title: '连接并选择模型',
+        description: '选择服务商，填写 API Key，添加模型，然后设为当前模型。',
+        steps: [
+          ['选择服务商', '或添加兼容端点'],
+          ['填写 API Key', '在模型服务设置中输入'],
+          ['添加模型', '从目录选择或填写模型 ID'],
+          ['设为当前', '回到设置选择模型'],
+        ],
+      }
+    : {
+        title: 'Connect and select a model',
+        description: 'Choose a provider, enter an API key, add a model, and select it for chat.',
+        steps: [
+          ['Choose a provider', 'Or add a compatible endpoint'],
+          ['Enter API key', 'Enter it in provider settings'],
+          ['Add a model', 'Choose from catalog or enter ID'],
+          ['Select it', 'Choose it in settings'],
+        ],
+      },
+};
+
+const content = copy[kind];
+---
+
+<figure class={`doc-illustration doc-illustration--${kind}`} aria-label={content.description}>
+  <figcaption>{content.title}</figcaption>
+
+  {kind === 'reader' && (
+    <div class="reader-flow">
+      <section class="stage">
+        <span class="step-number">1</span>
+        <h3>{content.steps[0]}</h3>
+        <div class="paper-lines" aria-hidden="true">
+          <span class="selected-line"></span><span class="selected-line short"></span><span></span>
+        </div>
+        <p>{content.note}</p>
+      </section>
+      <span class="flow-arrow" aria-hidden="true">→</span>
+      <section class="stage stage-accent">
+        <span class="step-number">2</span>
+        <h3>{content.steps[1]}</h3>
+        <div class="action-list">{content.actions.map((action) => <span>{action}</span>)}</div>
+        <strong class="ask-chip">{content.ask}</strong>
+      </section>
+      <span class="flow-arrow" aria-hidden="true">→</span>
+      <section class="stage">
+        <span class="step-number">3</span>
+        <h3>{content.steps[2]}</h3>
+        <div class="chat-lines" aria-hidden="true"><span></span><span></span></div>
+      </section>
+    </div>
+  )}
+
+  {kind === 'context' && (
+    <div class="context-flow">
+      <div class="context-base"><strong>{content.always}</strong><span>{content.history}</span></div>
+      <p class="context-label">{content.optional}</p>
+      <div class="source-grid">
+        {content.sources.map(([title, note], index) => (
+          <section class="source-card">
+            <span class="source-index">{index + 1}</span>
+            <div><h3>{title}</h3><p>{note}</p></div>
+          </section>
+        ))}
+      </div>
+      <div class="context-result">{content.result}</div>
+    </div>
+  )}
+
+  {kind === 'chat' && (
+    <div class="layout-grid">
+      <section class="layout-card">
+        <h3>{content.sidebar}</h3>
+        <div class="app-frame sidebar-frame" aria-hidden="true">
+          <div class="paper-panel"><span></span><span></span><span class="short"></span><span></span></div>
+          <div class="chat-panel"><span></span><span class="short"></span><span></span><span class="short"></span></div>
+        </div>
+        <p>{content.sidebarNote}</p>
+      </section>
+      <section class="layout-card">
+        <h3>{content.separate}</h3>
+        <div class="app-frame window-frame" aria-hidden="true">
+          <div class="window-top"><i></i><i></i><i></i></div>
+          <div class="window-lines"><span></span><span class="short"></span><span></span><span class="short"></span></div>
+        </div>
+        <p>{content.separateNote}</p>
+      </section>
+    </div>
+  )}
+
+  {kind === 'actions' && (
+    <div class="actions-flow">
+      <section class="stage"><span class="step-number">1</span><h3>{content.select}</h3><div class="paper-lines" aria-hidden="true"><span class="selected-line"></span><span class="selected-line short"></span></div></section>
+      <span class="flow-arrow" aria-hidden="true">→</span>
+      <div class="action-branches">
+        <section class="stage stage-accent"><span class="step-number">2</span><h3>{content.builtin}</h3></section>
+        <section class="stage stage-accent"><span class="step-number">3</span><h3>{content.custom}</h3><p>{content.configure}</p></section>
+      </div>
+      <span class="flow-arrow" aria-hidden="true">→</span>
+      <section class="stage"><span class="step-number">4</span><h3>{content.result}</h3><div class="chat-lines" aria-hidden="true"><span></span><span class="short"></span></div></section>
+    </div>
+  )}
+
+  {kind === 'model' && (
+    <div class="model-grid">
+      {content.steps.map(([title, note], index) => (
+        <section class="model-step">
+          <span class="step-number">{index + 1}</span>
+          <h3>{title}</h3>
+          <p>{note}</p>
+        </section>
+      ))}
+    </div>
+  )}
+</figure>
+
+<style>
+  .doc-illustration {
+    --ink: var(--sl-color-text);
+    --muted: var(--sl-color-gray-3);
+    --line: var(--sl-color-hairline);
+    --soft: var(--sl-color-bg-sidebar);
+    --card: var(--sl-color-bg);
+    --rose: var(--sl-color-accent);
+    --rose-soft: var(--sl-color-accent-low);
+    --rose-ink: var(--sl-color-accent-high);
+    margin: 1.75rem 0;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: var(--card);
+    color: var(--ink);
+    box-shadow: 0 14px 34px -30px rgb(15 23 42 / 45%);
+  }
+
+  figcaption {
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .reader-flow,
+  .actions-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+  }
+
+  .stage,
+  .source-card,
+  .layout-card,
+  .model-step {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: var(--soft);
+  }
+
+  .stage-accent {
+    border-color: color-mix(in srgb, var(--rose) 42%, var(--line));
+    background: var(--rose-soft);
+  }
+
+  .step-number,
+  .source-index {
+    display: inline-grid;
+    width: 1.7rem;
+    height: 1.7rem;
+    flex: none;
+    place-items: center;
+    margin-bottom: 0.5rem;
+    border-radius: 999px;
+    background: var(--rose-soft);
+    color: var(--rose-ink);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  .stage-accent .step-number {
+    background: var(--rose);
+    color: var(--sl-color-text-invert);
+  }
+
+  h3 {
+    margin: 0 0 0.6rem;
+    color: var(--ink);
+    font-size: 0.98rem;
+    line-height: 1.35;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  .flow-arrow {
+    display: none;
+    color: #94a3b8;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .paper-lines,
+  .chat-lines,
+  .window-lines {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0.75rem 0;
+  }
+
+  .paper-lines span,
+  .chat-lines span,
+  .window-lines span {
+    display: block;
+    height: 0.55rem;
+    width: 100%;
+    border-radius: 999px;
+    background: var(--line);
+  }
+
+  .paper-lines .selected-line {
+    background: color-mix(in srgb, var(--rose) 48%, var(--card));
+  }
+
+  .paper-lines .short,
+  .chat-lines .short,
+  .window-lines .short {
+    width: 70%;
+  }
+
+  .action-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 0.75rem 0;
+  }
+
+  .action-list span {
+    padding: 0.25rem 0.45rem;
+    border: 1px solid color-mix(in srgb, var(--rose) 42%, var(--line));
+    border-radius: 0.5rem;
+    background: var(--card);
+    color: var(--rose-ink);
+    font-size: 0.75rem;
+  }
+
+  .ask-chip {
+    display: block;
+    padding: 0.45rem 0.6rem;
+    border-radius: 0.55rem;
+    background: var(--rose);
+    color: var(--sl-color-text-invert);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .chat-lines span:last-child {
+    width: 82%;
+    justify-self: end;
+    background: color-mix(in srgb, var(--rose) 48%, var(--card));
+  }
+
+  .context-base,
+  .context-result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.45rem 1rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--rose) 42%, var(--line));
+    border-radius: 0.75rem;
+    background: var(--rose-soft);
+  }
+
+  .context-base strong,
+  .context-result {
+    color: var(--rose-ink);
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .context-base span {
+    color: var(--muted);
+    font-size: 0.84rem;
+  }
+
+  .context-label {
+    margin: 0.9rem 0 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .source-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+
+  .source-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.75rem;
+    background: var(--card);
+  }
+
+  .source-index {
+    margin: 0;
+    background: var(--rose-soft);
+    color: var(--rose-ink);
+  }
+
+  .source-card h3 {
+    margin-bottom: 0.2rem;
+  }
+
+  .source-card p {
+    font-size: 0.78rem;
+  }
+
+  .context-result {
+    justify-content: center;
+    margin-top: 0.75rem;
+    background: var(--rose);
+    color: var(--sl-color-text-invert);
+    text-align: center;
+  }
+
+  .layout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .layout-card h3 {
+    margin-bottom: 0.75rem;
+    font-size: 1.05rem;
+  }
+
+  .layout-card p {
+    margin-top: 0.75rem;
+  }
+
+  .app-frame {
+    display: flex;
+    min-height: 8.5rem;
+    gap: 0.4rem;
+    padding: 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 0.65rem;
+    background: var(--card);
+  }
+
+  .paper-panel,
+  .chat-panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.48rem;
+    padding: 0.55rem;
+    border-radius: 0.45rem;
+    background: var(--soft);
+  }
+
+  .chat-panel {
+    background: var(--rose-soft);
+  }
+
+  .paper-panel span,
+  .chat-panel span {
+    height: 0.42rem;
+    border-radius: 999px;
+    background: var(--line);
+  }
+
+  .chat-panel span {
+    background: color-mix(in srgb, var(--rose) 48%, var(--card));
+  }
+
+  .paper-panel .short,
+  .chat-panel .short {
+    width: 70%;
+  }
+
+  .window-frame {
+    display: block;
+    padding: 0;
+    overflow: hidden;
+    border-color: var(--rose);
+  }
+
+  .window-top {
+    display: flex;
+    gap: 0.35rem;
+    padding: 0.55rem 0.7rem;
+    background: var(--rose-soft);
+  }
+
+  .window-top i {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--rose);
+  }
+
+  .window-lines {
+    padding: 0.75rem;
+  }
+
+  .action-branches {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+
+  .model-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+
+  .model-step {
+    border-color: color-mix(in srgb, var(--rose) 42%, var(--line));
+    background: var(--rose-soft);
+  }
+
+  .model-step .step-number {
+    background: var(--rose);
+    color: var(--sl-color-text-invert);
+  }
+
+  @media (min-width: 540px) {
+    .source-grid,
+    .model-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .action-branches {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 760px) {
+    .reader-flow,
+    .actions-flow {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+
+    .flow-arrow {
+      display: block;
+    }
+
+    .source-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .layout-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .model-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

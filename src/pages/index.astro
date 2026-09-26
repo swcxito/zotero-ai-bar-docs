@@ -9,23 +9,26 @@ import MultiLang from "../components/Features/MultiLang.astro";
 import QuickStart from "../components/QuickStart.svelte";
 import RichText from "../components/Features/RichText.svelte";
 import { ChevronDown } from "@lucide/astro";
-import RoadMap from "../components/RoadMap.astro";
+import Capabilities from "../components/Capabilities.astro";
 
 const lang = "en";
 ---
 
 <html lang={lang} class="scroll-smooth motion-safe:scroll-smooth">
 <head>
+  <script>
+    import "../scripts/homeInteractions.ts";
+  </script>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Zotero AI Bar - A beautiful and handful AI toolkit for Zotero.</title>
-  <meta name="description" content="Enhance your Zotero research workflow with AI-powered context-aware assistance, multi-language support, and intelligent selection tools."/>
+  <title>Zotero AI Bar — an AI reading companion for Zotero</title>
+  <meta name="description" content="Explain, translate, and explore research papers with context-aware AI in Zotero. Supports Zotero 7 through 10. Current release channel: Beta."/>
   <meta name="keywords" content="Zotero, AI, research assistant, academic tools, citation management"/>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   
   <!-- Open Graph / Social Media -->
   <meta property="og:title" content="Zotero AI Bar"/>
-  <meta property="og:description" content="AI-powered research assistant for Zotero"/>
+  <meta property="og:description" content="A context-aware AI reading companion for Zotero. Current release channel: Beta."/>
   <meta property="og:type" content="website"/>
   
   <!-- Performance hints -->
@@ -43,24 +46,22 @@ const lang = "en";
     } catch (e) {}
   </script>
 </head>
-<body
-  class="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-300"
->
+<body class="site-home text-slate-900 transition-colors duration-300 dark:text-slate-100">
   <Navigation lang={lang}/>
   <main>
     <Hero lang={lang}/>
+    <Capabilities lang={lang}/>
     <section id="features" class="py-12 md:py-24">
       <SelectionBar lang={lang}/>
       <Context lang={lang}/>
-      <RichText client:visible lang={lang}/>
+      <RichText lang={lang}/>
       <MultiLang lang={lang}/>
     </section>
     <section id="quickstart">
-      <QuickStart client:visible lang={lang}>
+      <QuickStart lang={lang}>
         <ChevronDown/>
       </QuickStart>
     </section>
-    <RoadMap lang={lang}/>
   </main>
   <Footer lang={lang}/>
 </body>

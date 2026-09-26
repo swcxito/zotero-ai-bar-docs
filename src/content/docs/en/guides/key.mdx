@@ -1,85 +1,18 @@
 ---
-title: Get API Keys
-description: The first step to using models—get your API Keys!
+title: Connect a Model Provider
+description: Connect a model using your provider account
 ---
 
-import { Aside, Card } from "@astrojs/starlight/components";
-import { Tabs, TabItem } from '@astrojs/starlight/components';
+import DocIllustration from '../../../../components/DocIllustration.astro';
 
-## What is an API Key?
+Zotero AI Bar connects to model services you configure; it does not provide provider accounts or API credits. Providers may charge for usage, so review their current pricing and data-handling terms before connecting.
 
-For the best experience, Zotero AI Bar does not have any built-in language models. Instead, it calls external language model services (such as OpenAI, Anthropic, etc.) via the network. This means you can theoretically choose any model service you like. To use these services, you need to register on the platform providing the model and obtain a corresponding API Key.
+## Create and add an API key
 
-<Aside type="tip" title="Did you know?">
-    Zotero AI Bar itself is a free plugin, but model providers usually charge based on usage. Some model services offer a certain amount of free credit, which is enough for daily use!
-</Aside>
+Create an API key in the provider’s developer console and keep it private. In Zotero, open **Edit → Settings → AI Bar → Edit Models**, choose the provider, enter the key and any required fields, then select a model from the catalog or enter its model ID.
 
-<Card title="Built-in Providers and Representative Models" icon="magnifier">
-Here are some of the model service providers and their representative models built into Zotero AI Bar:
+<DocIllustration kind="model" lang="en" />
 
-<div class="items-center">
-| Alibaba Cloud | Volcengine | OpenAI | Anthropic | Google | DeepSeek | Z.ai |
-| --- | --- | --- | --- | --- | --- | --- |
-| Qwen | Doubao | ChatGPT | Claude | Gemini || GLM |
-</div>
-</Card>
+Provider pages and required fields can change; use the provider’s current documentation if needed. See [Add Model Services](/en/guides/addmodel) for the model manager workflow.
 
-## How to Get API Keys
-Zotero AI Bar supports various model services as long as they are compatible with the OpenAI API specification. Below are some of our built-in model services and how to obtain API Keys for them. You can click the tabs to switch provider guides:
-
-
-<Tabs>
-  <TabItem label="Alibaba Cloud">
-  1. Visit <a href="https://bailian.aliyun.com/" target="_blank" rel="noopener noreferrer">Alibaba Cloud Model Studio (Bailian)</a>, register and log in.
-2. Click on "Model Service" -> "API-KEY".
-3. Click the "Create API Key" button to generate a new API Key.
-4. Copy the generated API Key and save it securely.
-  </TabItem>
-  <TabItem label="Volcengine">
-  1. Visit <a href="https://console.volcengine.com/ark/" target="_blank" rel="noopener noreferrer">Volcengine Ark</a>, register and log in.
-2. Click on "API Key Management".
-3. Click the "Create API Key" button to generate a new API Key.
-4. Copy the generated API Key and save it securely.
-  </TabItem>
-  <TabItem label="OpenAI">
-  1. Visit <a href="https://platform.openai.com/" target="_blank" rel="noopener noreferrer">OpenAI Platform</a>, register and log in.
-2. Once logged in, navigate to the "API Keys" page.
-3. Click the "Create new secret key" button to generate a new API Key.
-4. Copy the generated API Key and save it securely.
-  </TabItem>
-  <TabItem label="Anthropic">
-  1. Visit <a href="https://platform.claude.com/" target="_blank" rel="noopener noreferrer">Claude Developer Platform</a>, register and log in.
-2. Click on "API Keys".
-3. Click the "Create Key" button to generate a new API Key.
-4. Copy the generated API Key and save it securely.
-  </TabItem>
-  <TabItem label="Google">
-  1. Visit <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">Google Cloud Console</a>, register and log in.
-2. Create a new project or select an existing one.
-3. Navigate to "APIs & Services" -> "Credentials".
-4. Click the "Create Credentials" button and select "API key".
-5. Copy the generated API Key and save it securely.
-  </TabItem>
-  <TabItem label="OpenRouter">
-  OpenRouter is a middleware service that provides access to various language models, supporting unified calling for multiple model providers such as OpenAI, Anthropic, Google, and some open-source models. You can get one API Key through OpenRouter to access multiple model services.
-1. Visit <a href="https://openrouter.ai/" target="_blank" rel="noopener noreferrer">OpenRouter</a>, register and log in.
-2. Click the "Get API Key" button to go to the "API Keys" page.
-3. Click the "Create API Key" button to generate a new API Key.
-4. Copy the generated API Key and save it securely.
-  </TabItem>
-  <TabItem label="DeepSeek">
-  1. Visit <a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">DeepSeek Open Platform</a>, register and log in.
-2. Click on the left sidebar "API Keys".
-3. Click the "Create API Key" button to generate a new API Key.
-4. Copy the generated API Key and save it securely.
-  </TabItem>
-  <TabItem label="Zai">
-  1. Visit <a href="https://z.ai/subscribe" target="_blank" rel="noopener noreferrer">Z.ai API Platform</a>, register and log in.
-2. Click the "API Key" button in the top navigation bar.
-3. Click the "Add New API Key" button to generate a new API Key.
-4. Copy the generated API Key and save it securely.
-  </TabItem>
-</Tabs>
-
-## Other Model Services
-If the model service you use is not in the list above, feel free to give feedback in our <a href="https://github.com/swcxito/zotero-ai-bar/issues" target="_blank" rel="noopener noreferrer">Issues</a>, and we will actively adapt. Currently, you can access any model service compatible with the OpenAI API through the custom model feature. Methods to obtain API Keys can usually be found in the model service's developer documentation.
+> Do not include an API key in screenshots, issue reports, or public messages. If it is exposed, revoke it in the provider console and create a replacement.

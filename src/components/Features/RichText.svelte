@@ -22,6 +22,7 @@
 
   let richTextStep = $state(0);
   let richTextRef: HTMLDivElement | undefined = $state();
+  let scrollFrame = 0;
   
   // Highlighted code
   const codeString = `import { GoogleGenerativeAI } from "@google/generative-ai";
@@ -39,20 +40,33 @@ async function run(): Promise<void> {
   
   const highlightedCode = hljs.highlight(codeString, { language: 'typescript' }).value;
 
-  const handleScroll = () => {
+  const updateStepFromScroll = () => {
+    scrollFrame = 0;
     if (!richTextRef) return;
     const rect = richTextRef.getBoundingClientRect();
+    const scrollDistance = Math.max(rect.height - window.innerHeight, 1);
     const scrollProgress = Math.min(
-      Math.max(-rect.top / (rect.height - window.innerHeight), 0),
+      Math.max(-rect.top / scrollDistance, 0),
       1,
     );
     const step = Math.min(Math.floor(scrollProgress * 5), 4);
     richTextStep = step;
   };
 
+  const handleScroll = () => {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(updateStepFromScroll);
+  };
+
   onMount(() => {
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+      if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
+    };
   });
 
   const handleStepClick = (idx: number) => {
@@ -67,6 +81,7 @@ async function run(): Promise<void> {
     const targetScrollY =
       containerTop + targetProgress * (containerHeight - viewportHeight);
 
+    richTextStep = idx;
     window.scrollTo({
       top: targetScrollY,
       behavior: "smooth",
@@ -82,11 +97,11 @@ async function run(): Promise<void> {
   ]);
 </script>
 
-<div bind:this={richTextRef} class="relative h-[200vh]">
+<div bind:this={richTextRef} class="relative h-[200vh]" data-rich-text-root data-active-step={richTextStep}>
   <div class="sticky top-0 flex h-screen items-center overflow-hidden">
     <div class="mx-auto grid w-full max-w-7xl items-end gap-16 px-4 sm:px-6 md:grid-cols-2 lg:px-8">
       <div class="space-y-8 py-12 text-left">
-        <div class="flex h-16 w-16 items-center justify-center rounded-3xl bg-amber-500 text-white shadow-xl shadow-amber-500/20">
+        <div class="flex h-16 w-16 items-center justify-center rounded-3xl bg-[var(--page-accent)] text-[var(--page-accent-ink)] shadow-xl shadow-rose-500/20">
           <Sparkles size={36} />
         </div>
         <div class="space-y-4">
@@ -102,11 +117,13 @@ async function run(): Promise<void> {
           {#each steps as item, idx}
             <button
               onclick={() => handleStepClick(idx)}
+              data-rich-text-step={idx}
               class="group -ml-2 flex w-full items-center gap-3 rounded-2xl p-2 text-left transition-all {richTextStep === idx
                 ? 'translate-x-2 bg-rose-50/50 text-rose-700 dark:bg-rose-900/10 dark:text-rose-300'
                 : 'text-slate-500 dark:text-slate-400 hover:bg-slate-50 hover:text-slate-700 dark:hover:bg-slate-800/50 dark:hover:text-slate-300'}"
             >
               <div
+                data-rich-text-step-icon
                 class="flex h-10 w-10 items-center justify-center rounded-xl transition-colors {richTextStep === idx
                   ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-300'
                   : 'bg-slate-100 text-slate-600 group-hover:text-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:group-hover:text-slate-200'}"
@@ -123,6 +140,8 @@ async function run(): Promise<void> {
         <div class="relative mb-16 min-h-100 w-full overflow-hidden rounded-[2.5rem] border border-slate-200 bg-white p-8 text-slate-900 shadow-2xl dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100">
           <!-- Step 0: Basic Formatting -->
           <div
+            data-rich-text-panel="0"
+            aria-hidden={richTextStep !== 0}
             class="chat-message absolute left-8 right-8 top-1/2 -translate-y-1/2 gap-2 transition-all duration-500 {richTextStep === 0 ? 'opacity-100' : 'pointer-events-none opacity-0'}"
           >
             <h1>{strings['features.richText.demo.h1']}</h1>
@@ -142,6 +161,8 @@ async function run(): Promise<void> {
 
           <!-- Step 1: Lists -->
           <div
+            data-rich-text-panel="1"
+            aria-hidden={richTextStep !== 1}
             class="chat-message absolute left-8 right-8 top-1/2 -translate-y-1/2 transition-all duration-500 {richTextStep === 1 ? 'text-left opacity-100' : 'pointer-events-none opacity-0'}"
           >
             <h3>{strings['features.richText.demo.listHeader']}</h3>
@@ -159,6 +180,8 @@ async function run(): Promise<void> {
 
           <!-- Step 2: Math Formulas -->
           <div
+            data-rich-text-panel="2"
+            aria-hidden={richTextStep !== 2}
             class="absolute left-8 right-8 top-1/2 -translate-y-1/2 transition-all duration-500 {richTextStep === 2 ? 'text-left opacity-100' : 'pointer-events-none opacity-0'}"
           >
             <h3 class="mb-4 text-xl font-bold">{strings['features.richText.demo.mathTitle']}</h3>
@@ -195,6 +218,8 @@ async function run(): Promise<void> {
 
           <!-- Step 3: Code -->
           <div
+            data-rich-text-panel="3"
+            aria-hidden={richTextStep !== 3}
             class="chat-message absolute left-8 right-8 top-1/2 -translate-y-1/2 transition-all duration-500 {richTextStep === 3 ? 'text-left opacity-100' : 'pointer-events-none opacity-0'}"
           >
             <h2>{strings['features.richText.demo.codeTitle']}</h2>
@@ -211,6 +236,8 @@ async function run(): Promise<void> {
 
           <!-- Step 4: Tables and Quote -->
           <div
+            data-rich-text-panel="4"
+            aria-hidden={richTextStep !== 4}
             class="chat-message absolute left-8 right-8 top-1/2 -translate-y-1/2 transition-all duration-500 {richTextStep === 4 ? 'text-left opacity-100' : 'pointer-events-none opacity-0'}"
           >
             <h2>{strings['features.richText.demo.tableTitle']}</h2>

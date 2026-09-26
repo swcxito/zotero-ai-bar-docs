@@ -1,26 +1,23 @@
 ---
 title: 下载和安装
-description: 下载和安装 Zotero AI Bar 插件
+description: 安装 Zotero AI Bar 并开始配置
 ---
 
-import { Card } from "@astrojs/starlight/components";
 import { LinkButton } from "@astrojs/starlight/components";
 
-<Card title="插件保鲜！" icon="rocket">
-  由于插件正在进一步开发，建议您定时检查更新。
-</Card>
+> **Beta：** 插件仍在持续迭代。更新前请查看下载页中的兼容性说明和版本说明。
 
-## 下载插件
-
-访问我们的下载页面，下载相应的`.xpi`文件。
+## 下载
 
 <LinkButton href="/zh-cn/downloads" icon="download" iconPlacement="start">
-  立即查看
+  查看下载
 </LinkButton>
 
-## 安装插件
+## 在 Zotero 中安装
 
-然后，按照以下步骤在 Zotero 中安装插件：
+1. 下载 **.xpi** 安装包并保持文件原样，不要解压。
+2. 在 Zotero 中打开 **工具 → 插件**，将文件拖入插件窗口；也可以从窗口菜单选择 **从文件安装插件…**。
+3. 确认 Zotero AI Bar 已启用。然后打开 **编辑 → 设置 → AI 工具栏**，添加模型服务商和模型。
 
 <video
   src="/videos/step1-zh.mp4"
@@ -32,8 +29,4 @@ import { LinkButton } from "@astrojs/starlight/components";
   class="h-auto w-full rounded-xl object-cover"
 ></video>
 
-1. 打开 Zotero 应用程序。
-2. 点击顶部菜单栏的“工具”选项->选择“插件”。
-3. 在插件管理器窗口中，点击右上角的齿轮图标->选择“从文件安装插件...”或“<u>I</u>nstall Plugin From File...”。
-4. 浏览并选择下载好的`.xpi`文件，点击“打开”按钮。
-5. 确认该插件正确显示在插件列表中且启用，关闭插件管理器窗口。
+配置方法见[添加模型服务](/zh-cn/guides/addmodel)。安装包和兼容版本见[下载页](/zh-cn/downloads)。

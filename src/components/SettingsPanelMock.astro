@@ -52,11 +52,11 @@ const sections: Section[] =
                   href: `${base}/model-settings#当前模型`,
                   control: 'select',
                   layout: 'horizontal',
-                  options: ['GPT-4o (OpenAI)', 'Claude 3.5 (Anthropic)', 'Gemini 1.5 (Google)'],
+                  options: ['模型 ID (服务商)', '其他模型 (服务商)'],
                 },
                 {
                   key: 'edit-models',
-                  hint: '打开模型管理器：浏览 27+ 内置服务商、添加模型、配置 API Key，或新增自定义 OpenAI 兼容服务商。',
+                  hint: '打开模型管理器：浏览内置服务商和模型、配置 API Key，或新增自定义 OpenAI 兼容服务商。',
                   href: `${base}/model-settings#编辑模型`,
                   control: 'button',
                   layout: 'inline',
@@ -374,11 +374,11 @@ const sections: Section[] =
                   href: `${base}/model-settings#current-model`,
                   control: 'select',
                   layout: 'horizontal',
-                  options: ['GPT-4o (OpenAI)', 'Claude 3.5 (Anthropic)', 'Gemini 1.5 (Google)'],
+                  options: ['Model ID (Provider)', 'Another model (Provider)'],
                 },
                 {
                   key: 'edit-models',
-                  hint: 'Open the model manager: browse 27+ built-in providers, add models, set API keys, or add custom OpenAI-compatible providers.',
+                  hint: 'Open the model manager to browse built-in providers and models, configure API keys, or add custom OpenAI-compatible providers.',
                   href: `${base}/model-settings#edit-models`,
                   control: 'button',
                   layout: 'inline',
@@ -851,8 +851,8 @@ const sections: Section[] =
 
   .zaibar-prefs__item:hover,
   .zaibar-prefs__item:focus-visible {
-    background: var(--sl-color-gray-7, rgba(244, 63, 94, 0.06));
-    border-color: var(--sl-color-accent-low, rgba(244, 63, 94, 0.3));
+    background: var(--sl-color-gray-7, rgba(225, 29, 72, 0.06));
+    border-color: var(--sl-color-accent-low, rgba(225, 29, 72, 0.3));
     outline: none;
     cursor: pointer;
   }
@@ -1053,8 +1053,8 @@ const sections: Section[] =
   }
 
   .mock-checkbox.is-checked {
-    background: var(--sl-color-accent, #f43f5e);
-    border-color: var(--sl-color-accent, #f43f5e);
+    background: var(--page-accent, var(--sl-color-accent, #e11d48));
+    border-color: var(--page-accent, var(--sl-color-accent, #e11d48));
   }
 
   .mock-checkbox__mark {
@@ -1084,7 +1084,7 @@ const sections: Section[] =
     left: 0;
     top: 0;
     bottom: 0;
-    background: var(--sl-color-accent, #f43f5e);
+    background: var(--page-accent, var(--sl-color-accent, #e11d48));
     border-radius: 2px;
   }
 
@@ -1095,7 +1095,7 @@ const sections: Section[] =
     height: 14px;
     border-radius: 50%;
     background: var(--sl-color-bg, #fff);
-    border: 2px solid var(--sl-color-accent, #f43f5e);
+    border: 2px solid var(--page-accent, var(--sl-color-accent, #e11d48));
     transform: translate(-50%, -50%);
   }
 
@@ -1130,7 +1130,7 @@ const sections: Section[] =
   }
 
   .mock-radio.is-selected .mock-radio__dot {
-    border-color: var(--sl-color-accent, #f43f5e);
+    border-color: var(--page-accent, var(--sl-color-accent, #e11d48));
   }
 
   .mock-radio.is-selected .mock-radio__dot::after {
@@ -1138,7 +1138,7 @@ const sections: Section[] =
     position: absolute;
     inset: 2px;
     border-radius: 50%;
-    background: var(--sl-color-accent, #f43f5e);
+    background: var(--page-accent, var(--sl-color-accent, #e11d48));
   }
 
   .mock-table {

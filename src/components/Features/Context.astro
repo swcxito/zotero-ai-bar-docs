@@ -41,17 +41,17 @@ const useImg = await getImage({
     { icon: TextQuote, detail: t('features.context.f2') as unknown as string },
     { icon: TextSelect, detail: t('features.context.f3') as unknown as string },
   ]}
-  iconColorClass="bg-blue-500"
-  bgColorClass="from-blue-500"
-  featureColorClass="text-blue-700 dark:text-blue-300"
+  iconColorClass="bg-rose-500"
+  bgColorClass="from-rose-500"
+  featureColorClass="text-rose-700 dark:text-rose-300"
   reversed={true}
   icon={ScanText}
 >
   <ImageSwitcher
-    client:visible
+    groupId="context"
     mode="image"
-    activeColor="#2563eb"
-    activeColorDark="#93c5fd"
+    activeColor="#e11d48"
+    activeColorDark="#fb7185"
     imgA={unuseImg.src}
     imgB={useImg.src}
     widthA={unuseImg.attributes.width}
@@ -62,11 +62,11 @@ const useImg = await getImage({
     txtB={t('features.context.button.withContext')}
   />
   <ImageSwitcher
-    client:visible
+    groupId="context"
     slot="footer"
     mode="toggle"
-    activeColor="#2563eb"
-    activeColorDark="#93c5fd"
+    activeColor="#e11d48"
+    activeColorDark="#fb7185"
     imgA={unuseImg.src}
     imgB={useImg.src}
     widthA={unuseImg.attributes.width}

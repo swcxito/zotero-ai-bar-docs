@@ -57,7 +57,8 @@
 <div 
   role="region" 
   aria-label="Multi-language switcher" 
-  class="flex flex-row h-112 w-full multilang-switcher-wrapper" 
+  class="flex flex-row h-112 w-full multilang-switcher-wrapper"
+  data-multi-language-switcher
   onmouseleave={handleMouseLeave}
   style="--active-color: {activeColor}; --active-color-dark: {activeColorDark}"
 >
@@ -76,6 +77,7 @@
             width={item.width}
             height={item.height}
             class="w-full h-full object-contain"
+            data-multi-language-preview
             loading={i === 0 ? "eager" : "lazy"}
             fetchpriority={i === 0 ? "high" : "auto"}
           />
@@ -89,6 +91,11 @@
     {#each items as item, i}
       <button
         onmouseenter={() => handleMouseEnter(i)}
+        data-language-option
+        data-image={item.image}
+        data-label={item.label}
+        data-width={item.width}
+        data-height={item.height}
         class="relative py-3 w-full rounded-lg text-sm font-bold transition-all duration-300 overflow-hidden border {activeIndex === i ? 'shadow-sm translate-x-1' : 'border-transparent text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-300'}"
         style:border-color={activeIndex === i ? 'var(--active-color-current)' : 'transparent'}
         style:color={activeIndex === i ? 'var(--active-color-current)' : ''}
@@ -96,7 +103,8 @@
       >
         {item.label}
         {#if activeIndex === i}
-          <div 
+          <div
+            data-active-indicator
             class="absolute left-0 top-0 bottom-0 w-1" 
             style="background-color: var(--active-color-current)"
           ></div>

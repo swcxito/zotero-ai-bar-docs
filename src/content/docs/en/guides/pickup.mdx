@@ -1,40 +1,8 @@
 ---
 title: Model Selection Guide
-description: How to choose a language model that suits your needs
+description: Choose a model for the task and provider capabilities
 ---
 
-import { Card, Aside } from "@astrojs/starlight/components";
+There is no single best model for every paper or task. Start with the languages and material you read, then match the model to the question: check language quality for explaining or translating a passage; context length for whole-paper questions, or use **Full Text** mode; tool-calling support when you need the assistant to search your library; and image input for PDF page images. Reasoning effort only applies when the model and provider support it.
 
-## Classification of Models
-
-Language models can be classified in various ways.
-
-Based on their application scenarios, common types include general-purpose models and specialized models. General-purpose models are suitable for various tasks such as text generation, translation, and Q&A; while specialized models are optimized for specific fields like law, medical, or technical document processing.
-
-Based on their scale and capabilities, models can be divided into small, medium, and large models. Large models usually have stronger understanding and generation capabilities but also require more computational resources. Comparison is as follows:
-
-<Card title="Model Scale Comparison" icon="star">
-| Model Scale | Representative Models | Pros | Cons |
-| --- | --- | --- | --- |
-| Small Models | Gemini 3 Flash Lite | Low computational resource demand, fast response speed | Limited understanding and generation capabilities |
-| Medium Models | Gemini 3 Flash | Balanced performance and resource requirements, suitable for most tasks | May not perform as well as large models on complex tasks |
-| Large Models | Gemini 3 Pro | Powerful understanding and generation capabilities, suitable for complex tasks | Requires significant computational resources, longer response times |
-
-Generally, small models often have suffixes like `turbo`, `lite`, or `flash`; medium models often have suffixes like `standard` or `plus`; and large models often have suffixes like `pro` or `max`.
-</Card>
-
-## How to Choose a Model
-
-In this plugin, we recommend:
-1. Use `medium or large general-purpose models` for daily use.
-2. If you need to process long documents in their entirety, we recommend choosing `models that support long context`. Credit consumption is high in this case; if you are price-sensitive, you may want to avoid using the largest models.
-3. We ***do not recommend*** using small models for translation tasks, as their capabilities are limited and they cannot achieve the ideal output preset by the plugin.
-4. Try it yourself! Different models may perform differently on different tasks. We recommend you try a few models yourself to see which one best suits your needs.
-
-## Model ID
-
-After choosing a model, you need to enter the corresponding Model ID in the plugin's settings interface to distinguish between different models. Usually, the Model ID can be found on the platform where you obtain your API Key, or viewed directly in their model list.
-
-<Aside>
-Model IDs from different providers may have different naming conventions, so even for the same model, it might have different IDs at different providers, but they usually include the model's name and version information. Please ensure you enter the correct Model ID so that the plugin can properly call the corresponding model service.
-</Aside>
+Catalogs, names, prices, and capabilities change. Before adding a model, check the provider’s documentation for its model ID, context limit, image and tool support, and data-handling terms. See [Add Model Services](/en/guides/addmodel) for setup.

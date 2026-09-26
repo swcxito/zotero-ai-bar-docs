@@ -72,7 +72,7 @@
   <div class="flex flex-col md:flex-row gap-4 w-full max-w-md mx-auto">
     <a 
       href={downloadUrl}
-      class="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold transition-all hover:scale-105 active:scale-95 shadow-lg shadow-rose-600/20"
+      class="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-[var(--page-accent)] hover:bg-[var(--page-accent-hover)] text-[var(--page-accent-ink)] rounded-xl font-bold transition-all hover:scale-105 active:scale-95 shadow-lg shadow-rose-600/20"
       onclick={triggerDownload}
     >
       <Download size={20} />
@@ -103,15 +103,16 @@
         {strings['thankyou.support']}
       </h2>
       <p class="text-slate-500 dark:text-slate-400">
-        如果您觉得这个插件好用，可以请作者喝杯咖啡 ☕️
+        {strings['thankyou.supportDesc']}
       </p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <!-- Buy Me A Coffee -->
       <a 
-        href={bmcUrl}
-        target="_blank"
+      href={bmcUrl}
+      target="_blank"
+      rel="noopener noreferrer"
         class="group flex items-center p-4 bg-[#FFDD00] text-black rounded-xl hover:bg-[#FFDD00]/90 transition-all hover:-translate-y-1 shadow-md"
       >
         <div class="bg-white p-2 rounded-full mr-4 text-[#FFDD00] shadow-sm">
@@ -126,8 +127,9 @@
 
       <!-- Afdian -->
       <a 
-        href={afdianUrl}
-        target="_blank"
+      href={afdianUrl}
+      target="_blank"
+      rel="noopener noreferrer"
         class="group flex items-center p-4 bg-[#946ce6] text-white rounded-xl hover:bg-[#946ce6]/90 transition-all hover:-translate-y-1 shadow-md"
       >
         <div class="bg-white p-2 rounded-full mr-4 text-[#946ce6] shadow-sm">

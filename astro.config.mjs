@@ -46,6 +46,9 @@ export default defineConfig({
           lang: "zh-CN",
         },
       },
+      components: {
+        Footer: "./src/components/StarlightFooter.astro",
+      },
       social: [
         {
           icon: "github",
@@ -93,21 +96,15 @@ export default defineConfig({
             "reference/advanced-settings",
           ],
         },
-      ],
-      head: [
         {
-          tag: "script",
-          attrs: {
-            "data-name": "BMC-Widget",
-            "data-cfasync": "false",
-            src: "https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js",
-            "data-id": "fukeke",
-            "data-description": "Support me on Buy me a coffee!",
-            "data-color": "#FF5F5F",
-            "data-position": "Right",
-            "data-x_margin": "18",
-            "data-y_margin": "18",
+          label: "Project & Integrations",
+          translations: {
+            "zh-CN": "项目与集成",
           },
+          items: [
+            "reference/working",
+            "reference/codex-integration",
+          ],
         },
       ],
       customCss: ["./src/styles/docs.css"],

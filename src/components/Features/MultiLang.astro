@@ -66,16 +66,15 @@ const jpImg = await getImage({
     {detail: t('features.multiLang.f2') as unknown as string, icon: Globe},
     {detail: t('features.multiLang.f3') as unknown as string, icon: MessageSquare},
   ]}
-  iconColorClass="bg-emerald-500"
-  bgColorClass="from-emerald-500"
-  featureColorClass="text-emerald-700 dark:text-emerald-300"
+  iconColorClass="bg-rose-500"
+  bgColorClass="from-rose-500"
+  featureColorClass="text-rose-700 dark:text-rose-300"
   reversed={true}
   icon={Languages}
 >
   <MultiLangSwitcher 
-    client:visible 
-    activeColor="#059669"
-    activeColorDark="#34d399"
+    activeColor="#e11d48"
+    activeColorDark="#fb7185"
     items={[
       { label: "English", image: enImg.src, width: enImg.attributes.width, height: enImg.attributes.height },
       { label: "简体中文", image: zhImg.src, width: zhImg.attributes.width, height: zhImg.attributes.height },

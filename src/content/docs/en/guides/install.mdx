@@ -1,26 +1,23 @@
 ---
 title: Download and Install
-description: Download and install the Zotero AI Bar plugin
+description: Install Zotero AI Bar and configure a model
 ---
 
-import { Card } from "@astrojs/starlight/components";
 import { LinkButton } from "@astrojs/starlight/components";
 
-<Card title="Keep it Fresh!" icon="rocket">
-  As the plugin is under active development, we recommend checking for updates regularly.
-</Card>
+> **Beta:** The plugin is still evolving. Check the download page for compatibility notes and release details before updating.
 
-## Download Plugin
-
-Visit our download page to download the corresponding `.xpi` file.
+## Download
 
 <LinkButton href="/en/downloads" icon="download" iconPlacement="start">
-  Check it out
+  View downloads
 </LinkButton>
 
-## Install Plugin
+## Install in Zotero
 
-Then, follow these steps to install the plugin in Zotero:
+1. Download the **.xpi** package and keep it intact; do not unzip it.
+2. In Zotero, open **Tools → Plugins** and drag the file into the window. You can also choose **Install Plugin From File…** from the window menu.
+3. Confirm Zotero AI Bar is enabled. Then open **Edit → Settings → AI Bar** to add a provider and model.
 
 <video
   src="/videos/step1-en.mp4"
@@ -32,8 +29,4 @@ Then, follow these steps to install the plugin in Zotero:
   class="h-auto w-full rounded-xl object-cover"
 ></video>
 
-1. Open the Zotero application.
-2. Click on "Tools" in the top menu bar -> select "Add-ons".
-3. In the Add-ons Manager window, click the gear icon in the top right corner -> select "Install Plugin From File...".
-4. Browse and select the downloaded `.xpi` file, then click "Open".
-5. Confirm that the plugin is correctly displayed in the add-ons list and is enabled, then close the Add-ons Manager window.
+See [Add Model Services](/en/guides/addmodel) for setup and the [download page](/en/downloads) for compatible releases.

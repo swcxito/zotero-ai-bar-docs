@@ -1,0 +1,64 @@
+---
+import {
+  BookOpenCheck,
+  FileText,
+  Languages,
+  MessageCircleQuestionMark,
+  ScanText,
+  Sparkles,
+} from "@lucide/astro";
+import { useTranslations } from "../i18n/utils";
+import type { SupportedLanguage } from "../i18n/ui";
+
+interface Props {
+  lang: SupportedLanguage;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const codexHref = lang === "en" ? "/en/reference/codex-integration" : "/zh-cn/reference/codex-integration";
+const cards = [
+  { icon: BookOpenCheck, title: t("capabilities.modes.title"), body: t("capabilities.modes.body") },
+  { icon: ScanText, title: t("capabilities.agent.title"), body: t("capabilities.agent.body") },
+  { icon: Languages, title: t("capabilities.models.title"), body: t("capabilities.models.body") },
+  { icon: MessageCircleQuestionMark, title: t("capabilities.prompts.title"), body: t("capabilities.prompts.body") },
+  { icon: Sparkles, title: t("capabilities.responses.title"), body: t("capabilities.responses.body") },
+  { icon: FileText, title: t("capabilities.windows.title"), body: t("capabilities.windows.body") },
+];
+---
+
+<section id="capabilities" class="capabilities-band px-4 py-18 sm:px-6 md:py-24 lg:px-8">
+  <div class="mx-auto max-w-7xl">
+    <header class="mb-10 max-w-3xl md:mb-14">
+      <p class="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-rose-800 dark:text-rose-300">{t("capabilities.eyebrow")}</p>
+      <h2 class="font-serif text-3xl font-medium leading-tight tracking-tight text-slate-950 dark:text-white sm:text-4xl md:text-5xl">{t("capabilities.title")}</h2>
+      <p class="mt-5 max-w-2xl text-base leading-8 text-slate-600 dark:text-slate-300 md:text-lg">{t("capabilities.description")}</p>
+    </header>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {cards.map(({ icon: Icon, title, body }) => (
+        <article class="capability-card rounded-2xl border border-slate-200 bg-white/85 p-6 dark:border-slate-800 dark:bg-slate-900/75 md:p-7">
+          <div class="mb-6 flex size-10 items-center justify-center rounded-full bg-rose-50 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300">
+            <Icon size={19} />
+          </div>
+          <h3 class="mb-3 text-lg font-semibold tracking-tight text-slate-950 dark:text-white">{title}</h3>
+          <p class="text-sm leading-7 text-slate-600 dark:text-slate-300">{body}</p>
+        </article>
+      ))}
+    </div>
+
+    <aside class="mt-6 grid gap-5 rounded-2xl border border-rose-200 bg-rose-50/70 p-6 dark:border-rose-900/60 dark:bg-rose-950/25 md:grid-cols-[1fr_auto] md:items-center md:p-8">
+      <div class="space-y-3">
+        <span class="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-xs font-semibold text-rose-800 dark:bg-slate-900/80 dark:text-rose-300">
+          <span class="size-1.5 rounded-full bg-rose-600"></span>
+          {t("capabilities.codex.badge")}
+        </span>
+        <h3 class="font-serif text-2xl font-medium tracking-tight text-slate-950 dark:text-white md:text-3xl">{t("capabilities.codex.title")}</h3>
+        <p class="max-w-3xl text-sm leading-7 text-slate-700 dark:text-slate-300">{t("capabilities.codex.body")}</p>
+      </div>
+      <a href={codexHref} class="inline-flex min-h-11 items-center justify-center rounded-full border border-rose-300 bg-white px-5 py-2.5 text-sm font-semibold text-rose-900 transition hover:border-rose-500 hover:bg-rose-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-700 dark:border-rose-800 dark:bg-slate-900 dark:text-rose-100 dark:hover:bg-rose-950/70">
+        {t("capabilities.codex.link")}
+      </a>
+    </aside>
+  </div>
+</section>

@@ -2,107 +2,207 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@layer base {
-    body {
-        @apply bg-slate-50 text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100;
-    }
+:root {
+  color-scheme: light;
+  --page-paper: #f8f7f3;
+  --page-paper-muted: #efeee8;
+  --page-ink: #1d2529;
+  --page-muted: #5b6669;
+  --page-rule: #deddd6;
+  --page-accent: #e11d48;
+  --page-accent-hover: #be123c;
+  --page-accent-ink: #ffffff;
+  --page-accent-soft: #ffe4e6;
+  --page-accent-soft-ink: #9f1239;
 }
 
-@layer components {
-    .glass {
-        @apply bg-slate-50/70 backdrop-blur-md transition-colors duration-300 dark:bg-slate-950/70;
-    }
+.dark {
+  color-scheme: dark;
+  --page-paper: #0e1115;
+  --page-paper-muted: #15191e;
+  --page-ink: #f4f1eb;
+  --page-muted: #aab2b7;
+  --page-rule: #2b3036;
+  --page-accent: #fb7185;
+  --page-accent-hover: #fda4af;
+  --page-accent-ink: #18181b;
+  --page-accent-soft: #4c1827;
+  --page-accent-soft-ink: #fda4af;
+}
 
-    .chat-message p {
-        margin-bottom: 0.75rem;
-        text-align: justify;
-    }
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-    .chat-message p:last-child {
-        margin-bottom: 0;
-    }
+  body {
+    @apply m-0;
+    color: var(--page-ink);
+    background: var(--page-paper);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-rendering: optimizeLegibility;
+  }
 
-    .chat-message ul {
-        @apply list-disc ml-5 mb-3 marker:text-rose-500 dark:marker:text-rose-400;
-    }
+  ::selection {
+    color: var(--page-accent-soft-ink);
+    background: var(--page-accent-soft);
+  }
+}
 
-    .chat-message ol {
-        @apply list-decimal ml-5 mb-3 marker:text-rose-500 dark:marker:text-rose-400;
-    }
+.site-home {
+  background: var(--page-paper);
+}
 
-    .chat-message blockquote {
-        @apply border-l-4 border-rose-400 dark:border-rose-600 pl-4 py-1 my-3 text-gray-600 dark:text-gray-300 bg-rose-50/30 dark:bg-rose-900/10 rounded-r-lg italic;
-    }
+.site-hero {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 88% 20%, rgba(225, 29, 72, 0.08), transparent 35%),
+    linear-gradient(180deg, var(--page-paper), #fbfaf7 70%, var(--page-paper));
+}
 
-    .chat-message li {
-        margin-bottom: 0.25rem;
-    }
+.dark .site-hero {
+  background:
+    radial-gradient(ellipse at 88% 20%, rgba(251, 113, 133, 0.14), transparent 36%),
+    linear-gradient(180deg, #101317, #13171c 70%, #0e1115);
+}
 
-    .chat-message a {
-        color: #f43f5e;
-        text-decoration: underline;
-        text-underline-offset: 2px;
-    }
+.capabilities-band,
+.feature-band-muted {
+  background: var(--page-paper-muted);
+}
 
-    .chat-message h1 {
-        @apply text-2xl;
-        font-weight: 700;
-        margin-top: 1rem;
-        margin-bottom: 0.5rem;
-    }
+.feature-band {
+  background: #fbfaf7;
+}
 
-    .chat-message h2 {
-        @apply text-xl;
-        font-weight: 700;
-        margin-top: 1rem;
-        margin-bottom: 0.5rem;
-    }
+.dark .feature-band {
+  background: #101317;
+}
 
-    .chat-message h3 {
-        @apply text-lg;
-        /* 17px */
-        font-weight: 700;
-        margin-top: 1rem;
-        margin-bottom: 0.5rem;
-    }
+.capability-card {
+  box-shadow: 0 1px 2px rgba(29, 37, 41, 0.035);
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
 
-    .chat-message h4 {
-        @apply text-base;
-        font-weight: 700;
-        margin-top: 1rem;
-        margin-bottom: 0.5rem;
-    }
+.capability-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--page-accent) 30%, var(--page-rule));
+  box-shadow: 0 18px 40px -30px color-mix(in srgb, var(--page-accent) 24%, transparent);
+}
 
-    .chat-message table {
-        @apply w-full border-separate border-spacing-0 rounded-xl border border-rose-200 dark:border-rose-900/50 my-6 overflow-hidden text-sm;
-    }
+.dark .capability-card:hover {
+  border-color: color-mix(in srgb, var(--page-accent) 36%, var(--page-rule));
+  box-shadow: 0 18px 40px -30px rgba(0, 0, 0, 0.8);
+}
 
-    .chat-message th {
-        @apply bg-rose-50 dark:bg-rose-950/30 text-rose-900 dark:text-rose-100 font-semibold text-left px-4 py-3 border-b border-rose-200 dark:border-rose-900/50;
-    }
+.chat-message p {
+  margin-bottom: 0.75rem;
+  text-align: left;
+}
 
-    .chat-message td {
-        @apply px-4 py-3 text-gray-700 dark:text-gray-300 border-b border-rose-100 dark:border-rose-900/30;
-    }
+.chat-message p:last-child {
+  margin-bottom: 0;
+}
 
-    .chat-message tr:last-child td {
-        @apply border-b-0;
-    }
+.chat-message ul {
+  @apply mb-3 ml-5 list-disc marker:text-rose-700 dark:marker:text-rose-300;
+}
 
-    .chat-message tr:nth-child(even) {
-        @apply bg-rose-50/50 dark:bg-rose-900/10;
-    }
+.chat-message ol {
+  @apply mb-3 ml-5 list-decimal marker:text-rose-700 dark:marker:text-rose-300;
+}
 
-    /* Code & Pre */
-    .chat-message code:not(pre code) {
-        @apply px-1.5 py-0.5 rounded-md bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 text-[0.9em] font-medium font-mono;
-    }
+.chat-message blockquote {
+  @apply my-3 rounded-r-lg border-l-4 border-rose-400 bg-rose-50/40 py-1 pl-4 italic text-slate-600 dark:border-rose-700 dark:bg-rose-950/20 dark:text-slate-300;
+}
 
-    .chat-message pre {
-        @apply my-4 mx-2 rounded-xl p-4 overflow-x-auto shadow-sm shadow-rose-200 dark:shadow-rose-950 dark:bg-zinc-800 bg-zinc-50;
-    }
+.chat-message li {
+  margin-bottom: 0.25rem;
+}
 
-    .chat-message pre code {
-        @apply bg-transparent p-0 text-inherit;
-    }
+.chat-message a {
+  color: var(--page-accent-hover);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dark .chat-message a {
+  color: var(--page-accent-hover);
+}
+
+.chat-message h1,
+.chat-message h2,
+.chat-message h3,
+.chat-message h4 {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.chat-message h1 {
+  @apply text-2xl;
+}
+
+.chat-message h2 {
+  @apply text-xl;
+}
+
+.chat-message h3 {
+  @apply text-lg;
+}
+
+.chat-message h4 {
+  @apply text-base;
+}
+
+.chat-message table {
+  @apply my-6 w-full overflow-hidden rounded-xl border border-slate-200 text-sm dark:border-slate-700;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.chat-message th {
+  @apply border-b border-slate-200 bg-rose-50 text-left font-semibold text-rose-950 dark:border-slate-700 dark:bg-rose-950/40 dark:text-rose-100;
+  padding: 0.75rem 1rem;
+}
+
+.chat-message td {
+  @apply border-b border-slate-100 text-slate-700 dark:border-slate-800 dark:text-slate-300;
+  padding: 0.75rem 1rem;
+}
+
+.chat-message tr:last-child td {
+  border-bottom: 0;
+}
+
+.chat-message tr:nth-child(even) td {
+  @apply bg-slate-50 dark:bg-slate-900/60;
+}
+
+.chat-message code:not(pre code) {
+  @apply rounded bg-rose-50 px-1.5 py-0.5 font-mono text-[0.9em] font-medium text-rose-800 dark:bg-rose-950/50 dark:text-rose-300;
+}
+
+.chat-message pre {
+  @apply my-4 overflow-x-auto rounded-xl bg-slate-50 p-4 shadow-sm dark:bg-slate-800;
+}
+
+.chat-message pre code {
+  @apply bg-transparent p-0 text-inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }

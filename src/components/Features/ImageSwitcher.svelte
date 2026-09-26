@@ -7,7 +7,7 @@
     activeColor = '#2563eb', 
     activeColorDark = '#93c5fd', 
     imgA, imgB, widthA, heightA, widthB, heightB, txtA, txtB, 
-    mode = 'both', autoPlay = true, interval = 5000 
+    mode = 'both', autoPlay = true, interval = 5000, groupId = 'default'
   } = $props();
   
   let intervalId;
@@ -18,7 +18,8 @@
   }
 
   function startAutoPlay() {
-    if (autoPlay && !isPaused) {
+    if (autoPlay && !isPaused && (mode === 'image' || mode === 'both')) {
+      stopAutoPlay();
       intervalId = setInterval(() => {
         toggle();
       }, interval);
@@ -53,7 +54,7 @@
   }
 
   onMount(() => {
-    if (autoPlay) {
+    if (autoPlay && (mode === 'image' || mode === 'both')) {
       startAutoPlay();
     }
   });
@@ -63,7 +64,18 @@
   });
 </script>
 
-<div class="image-switcher-wrapper" style="--active-color: {activeColor}; --active-color-dark: {activeColorDark}">
+<div
+  class="image-switcher-wrapper"
+  data-image-switcher
+  data-switcher-mode={mode}
+  data-switcher-group={groupId}
+  data-image-a={imgA}
+  data-image-b={imgB}
+  data-text-a={txtA}
+  data-text-b={txtB}
+  data-auto-play={autoPlay}
+  style="--active-color: {activeColor}; --active-color-dark: {activeColorDark}"
+>
 {#if mode === 'image' || mode === 'both'}
 <div 
   role="region"
@@ -116,13 +128,16 @@
       class="relative w-14 h-7 rounded-full transition-colors duration-300 focus:outline-none shrink-0 {imageState.isActive ? '' : 'bg-slate-300 dark:bg-slate-700'}"
       style={imageState.isActive ? 'background-color: var(--active-color-current)' : ''}
       aria-label="Toggle images"
+      aria-checked={imageState.isActive}
+      role="switch"
+      data-switcher-toggle
     >
       <div
         class="absolute top-1 left-1 w-5 h-5 bg-white rounded-full shadow-md transform transition-transform duration-300 {imageState.isActive ? 'translate-x-7' : ''}"
       ></div>
     </button>
 
-    <div class="relative min-w-30 h-7 text-left">
+    <div class="relative min-w-30 h-7 text-left" data-switcher-label>
       {#if !imageState.isActive}
         <span
           class="absolute inset-y-0 left-0 flex items-center whitespace-nowrap text-lg font-bold text-slate-600 dark:text-slate-400"

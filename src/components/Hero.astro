@@ -1,7 +1,8 @@
 ---
-import {Sparkles, PlayCircle, FileText, Download, Heart, Coffee, Github} from "@lucide/astro";
-import { useTranslations } from '../i18n/utils';
-import type { SupportedLanguage } from '../i18n/ui';
+import { Download, FileText, PlayCircle, Sparkles } from "@lucide/astro";
+import { useTranslations } from "../i18n/utils";
+import { getVideoSuffix } from "../i18n/utils";
+import type { SupportedLanguage } from "../i18n/ui";
 
 interface Props {
   lang: SupportedLanguage;
@@ -9,93 +10,76 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const docsHref = lang === "en" ? "/en/guides/install" : "/zh-cn/guides/install";
+const downloadsHref = lang === "en" ? "/en/downloads" : "/zh-cn/downloads";
 ---
 
-<section class="pt-20 md:pt-24 pb-16 md:pb-20 px-3 md:px-4 relative overflow-hidden text-center">
-  <div
-    class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-125 bg-rose-400/10 blur-[120px] rounded-full -z-10"></div>
+<section class="site-hero px-4 pb-16 pt-28 sm:px-6 md:pb-24 md:pt-36 lg:px-8">
+  <div class="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16">
+    <div class="relative z-10 space-y-7 md:space-y-9">
+      <div class="inline-flex items-center gap-2 rounded-full border border-rose-200 bg-white/80 px-3.5 py-2 text-xs font-semibold tracking-wide text-rose-800 shadow-sm dark:border-rose-900/60 dark:bg-slate-900/75 dark:text-rose-300 sm:text-sm">
+        <span class="size-2 rounded-full bg-[var(--page-accent)]"></span>
+        <span>{t("hero.badge")}</span>
+      </div>
 
-  <div class="max-w-5xl mx-auto space-y-8 md:space-y-12">
-    <div
-      class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 text-xs md:text-sm font-bold border border-rose-100 dark:border-rose-800 shadow-sm">
-      <Sparkles size={14}/>
-      <span>{t('hero.badge')}</span>
+      <div class="space-y-5">
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">{t("nav.title")}</p>
+        <h1 class="max-w-3xl font-serif text-5xl font-medium leading-[1.04] tracking-tight text-slate-950 dark:text-white sm:text-6xl">
+          {t("hero.subtitle")}
+        </h1>
+        <p class="max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300 md:text-xl md:leading-9">
+          {t("hero.description")}
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <a href={downloadsHref} class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--page-accent)] px-6 py-3 font-semibold text-[var(--page-accent-ink)] shadow-md shadow-rose-900/15 transition hover:-translate-y-0.5 hover:bg-[var(--page-accent-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-700">
+          <Download size={18} />
+          {t("hero.button.download")}
+        </a>
+        <a href="#quickstart" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-slate-300 bg-white/80 px-6 py-3 font-semibold text-slate-800 transition hover:border-rose-300 hover:text-rose-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-700 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-100 dark:hover:border-rose-800 dark:hover:text-rose-300">
+          <PlayCircle size={18} />
+          {t("hero.button.quickstart")}
+        </a>
+        <a href={docsHref} class="inline-flex min-h-12 items-center justify-center gap-2 px-3 py-3 font-semibold text-slate-600 transition hover:text-rose-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-700 dark:text-slate-300 dark:hover:text-rose-300">
+          <FileText size={18} />
+          {t("hero.button.docs")}
+        </a>
+      </div>
+
+      <p class="flex items-center gap-2 text-sm text-slate-500 dark:text-slate-400">
+        <Sparkles size={15} class="text-rose-700 dark:text-rose-300" />
+        <span>{lang === "en" ? "Bring your own model provider. You stay in control of your API keys." : "连接你选择的模型服务商，API Key 由你自己管理。"}</span>
+      </p>
     </div>
 
-    <div class="space-y-4 md:space-y-6">
-      <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-black tracking-tight leading-none">
-            <span class="bg-clip-text text-transparent bg-linear-to-r from-rose-600 to-rose-400">
-              {t('hero.title')}
-            </span>
-      </h1>
-
-      <div class="space-y-3 md:space-y-4">
-        <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          {t('hero.subtitle')}
-        </h2>
-        <div class="space-y-2">
-          <p class="text-base md:text-lg lg:text-xl text-slate-600 dark:text-slate-300 font-medium px-2 md:px-0">
-            {t('hero.description')}
-          </p>
+    <figure class="hero-demo relative mx-auto w-full max-w-3xl lg:max-w-none">
+      <div class="absolute inset-x-0 -inset-y-5 -z-10 rounded-[2.5rem] bg-rose-100/70 blur-2xl dark:bg-rose-950/30 sm:-inset-5"></div>
+      <div class="overflow-hidden rounded-[1.6rem] border border-slate-200/90 bg-white p-2 shadow-[0_28px_90px_-36px_rgba(48,37,35,0.35)] dark:border-slate-700 dark:bg-slate-900 sm:rounded-[2rem] sm:p-3">
+        <div class="flex items-center justify-between gap-4 border-b border-slate-100 px-3 pb-3 pt-1 dark:border-slate-800 sm:px-4 sm:pb-4">
+          <div class="flex items-center gap-2" aria-hidden="true">
+            <span class="size-2.5 rounded-full bg-rose-300"></span>
+            <span class="size-2.5 rounded-full bg-amber-300"></span>
+            <span class="size-2.5 rounded-full bg-emerald-300"></span>
+          </div>
+          <span class="text-xs font-medium text-slate-500 dark:text-slate-400">{lang === "en" ? "Zotero reader · AI Bar" : "Zotero 阅读器 · AI 工具栏"}</span>
+          <span class="w-10"></span>
         </div>
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          src={`/videos/barDemo${getVideoSuffix(lang)}.mp4`}
+          class="block aspect-[16/10] w-full rounded-b-2xl bg-[#e9e5df] object-cover dark:bg-slate-950"
+          aria-label={lang === "en" ? "Zotero AI Bar reader toolbar demo" : "Zotero AI Bar 阅读器工具栏演示"}
+        ></video>
       </div>
-    </div>
-
-    <div class="flex flex-col gap-4 md:gap-6 pt-2 md:pt-4 max-w-4xl mx-auto">
-      <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 md:gap-4 w-full">
-        <a
-          href="#quickstart"
-          class="w-full sm:w-auto min-h-[44px] px-6 md:px-8 py-3 md:py-5 bg-white dark:bg-slate-800 text-slate-900 dark:text-white border-2 border-slate-200 dark:border-slate-700 rounded-2xl font-bold text-base md:text-lg flex items-center justify-center gap-2 md:gap-3 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all hover:-translate-y-1 shadow-sm active:scale-95"
-        >
-          <PlayCircle size={20} class="md:w-[22px] md:h-[22px]"/>
-          {t('hero.button.quickstart')}
-        </a>
-
-        <a
-          href={lang.toLowerCase() === 'en' ? '/en/guides/install' : '/zh-cn/guides/install'}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="w-full sm:w-auto min-h-[44px] px-6 md:px-8 py-3 md:py-5 bg-white dark:bg-slate-800 text-slate-900 dark:text-white border-2 border-slate-200 dark:border-slate-700 rounded-2xl font-bold text-base md:text-lg flex items-center justify-center gap-2 md:gap-3 hover:bg-slate-50 dark:hover:bg-slate-700 transition-all hover:-translate-y-1 shadow-sm active:scale-95"
-        >
-          <FileText size={20} class="md:w-[22px] md:h-[22px]"/>
-          {t('hero.button.docs')}
-        </a>
-      </div>
-
-      <div class="flex justify-center w-full px-2 md:px-0">
-        <a
-          href={`/${lang.toLowerCase()}/downloads`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group flex items-center justify-center gap-2 md:gap-3 px-4 md:px-6 py-3 md:py-5 bg-rose-600 hover:bg-rose-700 text-white rounded-2xl font-bold text-base md:text-lg shadow-xl shadow-rose-600/30 transition-all duration-300 hover:-translate-y-1 active:scale-95 w-full sm:max-w-sm"
-        >
-          <Download size={22} class="md:w-6 md:h-6 transition-transform group-hover:scale-110"/>
-          <span>{t('hero.button.download')}</span>
-        </a>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-2 md:gap-4 pt-2 md:pt-4">
-        <a href="https://afdian.com/a/fukeke" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-4 md:px-6 py-2.5 min-h-[44px] bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300 border border-purple-100 dark:border-purple-800 rounded-xl font-bold hover:bg-purple-100 dark:hover:bg-purple-900/40 transition-all shadow-sm">
-          <Heart size={16} class="md:w-[18px] md:h-[18px]"/>
-          <span class="text-sm md:text-base">{t('hero.button.sponsor.afdian')}</span>
-        </a>
-        <a href="https://www.buymeacoffee.com/fukeke" target="_blank" rel="noopener noreferrer"
-           class="inline-flex items-center gap-2 px-4 md:px-6 py-2.5 min-h-[44px] bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300 border border-amber-100 dark:border-amber-800 rounded-xl font-bold hover:bg-amber-100 dark:hover:bg-amber-900/40 transition-all shadow-sm">
-          <Coffee size={16} class="md:w-[18px] md:h-[18px]"/>
-          <span class="text-sm md:text-base">{t('hero.button.sponsor.coffee')}</span>
-        </a>
-      </div>
-    </div>
-
-    <div class="pt-6 md:pt-10 flex flex-col items-center gap-2">
-      <a href="https://github.com/swcxito/zotero-ai-bar" target="_blank" rel="noopener noreferrer"
-         class="group flex items-center gap-2 md:gap-3 text-base md:text-xl font-mono text-slate-500 hover:text-rose-500 transition-all">
-        <Github size={20} class="md:w-6 md:h-6 group-hover:rotate-12 transition-transform"/>
-        <span
-          class="underline underline-offset-4 md:underline-offset-8 decoration-slate-200 dark:decoration-slate-700 group-hover:decoration-rose-500/50 font-bold tracking-tight">swcxito/zotero-ai-bar</span>
-      </a>
-      <span class="text-[10px] uppercase tracking-[0.2em] md:tracking-[0.3em] text-slate-500 dark:text-slate-400 font-black">AGPL-3.0 LICENSE</span>
-    </div>
+      <figcaption class="mt-4 flex flex-wrap items-center justify-between gap-2 px-1 text-xs font-medium tracking-wide text-slate-500 dark:text-slate-400 sm:text-sm">
+        <span>{lang === "en" ? "A real in-reader workflow" : "真实阅读器操作录屏"}</span>
+        <span>{lang === "en" ? "Select · ask · keep reading" : "选中 · 提问 · 继续阅读"}</span>
+      </figcaption>
+    </figure>
   </div>
 </section>

@@ -13,16 +13,15 @@ const successLink = lang === 'en' ? '/success' : `/${lang}/success`;
 
 <main class="grow">
   <!-- Header Section -->
-  <section class="pt-32 pb-16 px-4 relative overflow-hidden text-center">
-    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-125 bg-rose-400/10 blur-[120px] rounded-full -z-10"></div>
+  <section class="px-4 pb-12 pt-32 text-center md:pb-16">
     
     <div class="max-w-4xl mx-auto space-y-6">
-      <h1 class="text-4xl md:text-6xl font-black tracking-tight leading-none">
-        <span class="bg-clip-text text-transparent bg-linear-to-r from-rose-600 to-rose-400">
+      <h1 class="font-serif text-4xl font-medium leading-tight tracking-tight text-slate-950 dark:text-white md:text-6xl">
+        <span>
           {t('downloads.title')}
         </span>
       </h1>
-      <p class="text-xl md:text-2xl text-slate-600 dark:text-slate-300 font-medium">
+      <p class="mx-auto max-w-2xl text-base leading-8 text-slate-600 dark:text-slate-300 md:text-xl">
         {t('downloads.subtitle')}
       </p>
     </div>
@@ -31,7 +30,7 @@ const successLink = lang === 'en' ? '/success' : `/${lang}/success`;
   <!-- Main Download Card -->
   <section class="px-4 pb-24">
     <div class="max-w-3xl mx-auto">
-      <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 md:p-12 border border-slate-200 dark:border-slate-700 shadow-2xl relative overflow-hidden group hover:border-rose-200 dark:hover:border-rose-900/50 transition-all duration-300">
+      <div class="relative overflow-hidden rounded-[1.75rem] border border-slate-200 bg-white p-7 shadow-[0_25px_70px_-42px_rgba(38,34,30,0.45)] transition duration-300 hover:border-rose-300 dark:border-slate-700 dark:bg-slate-900 dark:hover:border-rose-900 md:p-12">
         <div class="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
           <Download size={120} />
         </div>
@@ -42,38 +41,39 @@ const successLink = lang === 'en' ? '/success' : `/${lang}/success`;
           </div>
           
           <div class="space-y-4">
-            <h2 class="text-3xl font-bold tracking-tight">{t('downloads.latestRelease')}</h2>
+            <h2 class="font-serif text-3xl font-medium tracking-tight">{t('downloads.latestRelease')}</h2>
             <div class="flex flex-wrap justify-center gap-3">
-              <span class="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-sm font-medium text-slate-600 dark:text-slate-300 flex items-center gap-1.5 transition-all duration-300">
+              <span class="flex items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1.5 text-sm font-semibold text-rose-900 dark:bg-rose-950/50 dark:text-rose-100">
                 <Zap size={14} class="text-amber-500"/> {t('downloads.compatible')}
               </span>
             </div>
+            <p class="mx-auto max-w-xl text-sm leading-7 text-slate-600 dark:text-slate-300">{t('downloads.betaNote')}</p>
           </div>
 
           <a
             href={successLink}
-            class="flex items-center gap-3 px-8 py-4 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold text-xl shadow-lg shadow-rose-600/30 transition-all hover:scale-105 active:scale-95 w-full md:w-auto justify-center"
+            class="flex min-h-12 w-full items-center justify-center gap-3 rounded-full bg-[var(--page-accent)] px-8 py-4 text-lg font-semibold text-[var(--page-accent-ink)] shadow-lg shadow-rose-900/15 transition hover:-translate-y-0.5 hover:bg-[var(--page-accent-hover)] active:scale-[0.99] md:w-auto"
           >
             <Download size={24} />
             <span>{t('downloads.downloadBtn')}</span>
           </a>
           
           <p class="text-slate-500 dark:text-slate-400 text-sm">
-            {t('downloads.viewAll')} <a href="https://github.com/swcxito/zotero-ai-bar/releases" target="_blank" class="text-rose-600 dark:text-rose-400 font-bold hover:underline">{t('downloads.allReleases')}</a> {t('downloads.onGithub')}
+            {t('downloads.viewAll')} <a href="https://github.com/swcxito/zotero-ai-bar/releases" target="_blank" rel="noopener noreferrer" class="font-semibold text-rose-800 underline decoration-rose-300 underline-offset-4 hover:decoration-rose-700 dark:text-rose-300">{t('downloads.allReleases')}</a> {t('downloads.onGithub')}
           </p>
         </div>
       </div>
       
       <!-- Installation Steps -->
-      <div class="mt-20 space-y-10">
+      <div class="mt-16 space-y-8 md:mt-20 md:space-y-10">
         <div class="text-center space-y-4">
-          <h3 class="text-2xl md:text-3xl font-bold">{t('downloads.installGuide')}</h3>
+          <h3 class="font-serif text-2xl font-medium md:text-3xl">{t('downloads.installGuide')}</h3>
           <p class="text-slate-500 dark:text-slate-400 max-w-2xl mx-auto">{t('downloads.installDesc')}</p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-6">
           <!-- Step 1 -->
-          <div class="relative p-6 bg-white dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-300">
+          <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white/80 p-6 transition dark:border-slate-800 dark:bg-slate-900/70">
             <div class="absolute -right-4 -top-4 text-slate-100 dark:text-slate-800/50 font-black text-8xl z-0 pointer-events-none select-none transition-all duration-300">1</div>
             <div class="relative z-10">
               <h4 class="font-bold text-lg mb-2 text-rose-600 dark:text-rose-400">{t('downloads.step1Title')}</h4>
@@ -84,7 +84,7 @@ const successLink = lang === 'en' ? '/success' : `/${lang}/success`;
           </div>
           
           <!-- Step 2 -->
-          <div class="relative p-6 bg-white dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-300">
+          <div class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white/80 p-6 transition dark:border-slate-800 dark:bg-slate-900/70">
             <div class="absolute -right-4 -top-4 text-slate-100 dark:text-slate-800/50 font-black text-8xl z-0 pointer-events-none select-none transition-all duration-300">2</div>
             <div class="relative z-10">
               <h4 class="font-bold text-lg mb-2 text-rose-600 dark:text-rose-400">{t('downloads.step2Title')}</h4>
@@ -95,12 +95,12 @@ const successLink = lang === 'en' ? '/success' : `/${lang}/success`;
           </div>
           
           <!-- Step 3 -->
-          <a href={t('downloads.step3Link')} class="relative p-6 bg-white dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transition-all duration-300">
+          <a href={t('downloads.step3Link')} class="relative overflow-hidden rounded-2xl border border-slate-200 bg-white/80 p-6 transition hover:border-rose-300 dark:border-slate-800 dark:bg-slate-900/70 dark:hover:border-rose-900">
             <div class="absolute -right-4 -top-4 text-slate-100 dark:text-slate-800/50 font-black text-8xl z-0 pointer-events-none select-none transition-all duration-300">3</div>
             <div class="relative z-10">
               <h4 class="font-bold text-lg mb-2 text-rose-600 dark:text-rose-400">{t('downloads.step3Title')}</h4>
               <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-                {t('downloads.step3Desc')} <span class="text-rose-600 dark:text-red-400 font-bold">·</span>
+                {t('downloads.step3Desc')} <span class="text-rose-600 dark:text-rose-400 font-bold">·</span>
               </p>
             </div>
           </a>

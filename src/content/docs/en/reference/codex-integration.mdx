@@ -1,0 +1,41 @@
+---
+title: Codex Subscription Integration (Experimental)
+description: Requirements, sign-in, and access boundaries for the beta Codex integration.
+---
+
+The beta can connect Zotero AI Bar to a Codex runtime already installed on your computer. It is an optional, experimental integration and is separate from API-key providers.
+
+> **Experimental:** Runtime compatibility is restricted to versions that have passed the project's tool-permission audit. The supported version list can change; check the plugin release notes. The integration currently supports macOS and Windows.
+
+## Requirements
+
+- Install a compatible Codex desktop runtime or CLI and sign in with an eligible ChatGPT account.
+- Use a runtime version explicitly enabled by the current plugin build. An installed but unverified runtime is rejected.
+- Configure Zotero's network proxy if required by your environment. The child process follows Zotero's proxy settings; incompatible per-destination proxy rules are reported instead of silently bypassed.
+
+The plugin does not bundle a runtime or automatically download one. It may provide links to the Codex app or CLI, and a runtime path can be selected manually if detection does not find it.
+
+## Connect
+
+1. In Zotero, open **Edit → Settings → AI Bar**.
+2. Open the model/provider settings and choose **Connect ChatGPT** near the provider controls.
+3. Complete sign-in in the browser. Zotero AI Bar shows the Codex subscription card after the runtime confirms the account.
+4. Select a model from the card or chat input, then use the chat as usual. Choose Agent mode when the assistant should call Zotero tools.
+
+If you already use Codex on this computer, the plugin tries to reuse that sign-in. Otherwise, it can keep a separate sign-in under the Zotero profile. Codex manages its own credentials; Zotero AI Bar does not parse or copy tokens.
+
+## What the integration can access
+
+- The plugin opens the installed runtime's app-server process and communicates over standard input and output.
+- Only the Zotero tools registered by the plugin are made available. Existing MCP servers are disabled for these sessions.
+- Shell, general command execution, apps, browser access, and arbitrary local-file access stay disabled.
+- Document access continues through Zotero's item and reader APIs. In Agent mode, supported tools can search library records, read available document text, or capture an open PDF page.
+- The integration does not automatically switch to API-key billing if Codex sign-in or a request fails.
+
+Codex still processes requests under the account and service terms that apply to the signed-in user. Review those terms and avoid sending material you are not permitted to share.
+
+## Disconnect and troubleshooting
+
+Removing the Codex card disconnects Zotero AI Bar; it does not sign you out of the Codex desktop app or CLI. If detection fails, use the runtime picker in settings. If a runtime is rejected, update to a version listed as supported by the plugin instead of bypassing the check.
+
+For common setup steps, see [Beta Status & Feedback](/en/reference/working). Report integration issues through [GitHub Issues](https://github.com/swcxito/zotero-ai-bar/issues) without including credentials or private document content.

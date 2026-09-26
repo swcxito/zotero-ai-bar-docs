@@ -41,7 +41,7 @@
   }
 </script>
 
-<section id="tutorial" class="py-12 md:py-24">
+<section id="tutorial" class="py-12 md:py-24" data-quickstart>
   <div class="mx-auto max-w-4xl px-3 md:px-4">
     <div class="mb-10 md:mb-16 text-center">
       <h2 class="mb-3 md:mb-4 text-2xl md:text-3xl lg:text-4xl font-black text-slate-900 dark:text-white">
@@ -53,7 +53,7 @@
       <div class="mt-6 md:mt-8 text-center">
         <a
           href={`/${lang}/guides/install`}
-          class="inline-block min-h-[44px] rounded-full bg-rose-600 px-6 md:px-8 py-2.5 md:py-3 font-bold text-white transition-all duration-300 hover:bg-rose-700"
+          class="inline-block min-h-[44px] rounded-full bg-[var(--page-accent)] px-6 md:px-8 py-2.5 md:py-3 font-bold text-[var(--page-accent-ink)] transition-all duration-300 hover:bg-[var(--page-accent-hover)]"
         >
           {t('quickstart.viewDocs')}
         </a>
@@ -63,6 +63,7 @@
     <div class="space-y-3 md:space-y-4">
       {#each steps as item (item.step)}
         <div
+          data-step-card={item.step}
           class="group overflow-hidden rounded-2xl md:rounded-3xl border bg-white transition-all duration-300 dark:bg-slate-900 {activeStep ===
           item.step
             ? 'border-rose-200 shadow-xl shadow-rose-500/5 dark:border-rose-900/50'
@@ -70,12 +71,15 @@
         >
           <button
             onclick={() => toggleStep(item.step)}
+            data-step-toggle={item.step}
+            aria-expanded={activeStep === item.step}
             class="flex w-full items-center gap-3 md:gap-6 p-4 md:p-6 text-left min-h-[72px]"
           >
             <div
+              data-step-number
               class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-base md:text-lg font-black transition-all duration-300 md:h-12 md:w-12 md:text-xl {activeStep ===
               item.step
-                ? 'bg-rose-600 text-white shadow-lg shadow-rose-600/20'
+                ? 'bg-[var(--page-accent)] text-[var(--page-accent-ink)] shadow-lg shadow-rose-600/20'
                 : 'bg-slate-100 text-slate-500 group-hover:bg-rose-50 group-hover:text-rose-600 dark:bg-slate-800 dark:text-slate-300 dark:group-hover:bg-rose-900/20 dark:group-hover:text-rose-300'}">
               {item.step}
             </div>
@@ -85,6 +89,7 @@
               {item.text}
             </div>
             <div
+              data-step-arrow
               class="h-5 w-5 md:h-6 md:w-6 text-slate-600 dark:text-slate-400 transition-transform duration-300 {activeStep ===
               item.step
                 ? 'rotate-180 text-rose-600'
@@ -97,6 +102,7 @@
           </button>
 
           <div
+            data-step-content={item.step}
             class="grid transition-all duration-500 ease-in-out"
             style="grid-template-rows: {activeStep === item.step ? '1fr' : '0fr'}; opacity: {activeStep === item.step ? '1' : '0'};"
           >

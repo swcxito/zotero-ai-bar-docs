@@ -1,6 +1,7 @@
 ---
-import { useTranslations, type SupportedLanguage } from '../i18n/utils';
+import { useTranslations, type SupportedLanguage } from "../i18n/utils";
 import logo from "../assets/favicon.svg";
+import SponsorFloat from "./SponsorFloat.astro";
 
 interface Props {
   lang: SupportedLanguage;
@@ -8,29 +9,37 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = useTranslations(lang);
+const installHref = lang === "en" ? "/en/guides/install" : "/zh-cn/guides/install";
+const downloadsHref = lang === "en" ? "/en/downloads" : "/zh-cn/downloads";
 ---
 
-<footer class="bg-slate-900 text-slate-300 py-12 md:py-18">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex flex-col md:flex-row justify-between items-center gap-8 md:gap-12 text-center md:text-left">
-      <div class="flex items-center gap-3 md:gap-4">
-        <img src={logo.src} alt="Logo" class="w-12 h-12 md:w-14 md:h-14 rounded-2xl shadow-2xl shadow-rose-600/30" />
-        <div class="flex flex-col">
-          <span class="text-white font-black text-xl md:text-2xl tracking-tight leading-none">{t('nav.title')}</span>
-          <span class="text-xs font-bold uppercase tracking-widest text-slate-400 mt-0.5 md:mt-1">{t('footer.toolkit')}</span>
-        </div>
-      </div>
+<footer class="site-footer border-t border-slate-800 bg-slate-950 px-4 py-12 text-slate-300 sm:px-6 md:py-14 lg:px-8">
+  <div class="mx-auto grid max-w-7xl gap-10 md:grid-cols-[1.2fr_1fr_auto] md:items-start">
+    <a href={lang === "en" ? "/" : `/${lang}/`} class="flex w-fit items-center gap-3 rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-400">
+      <img src={logo.src} alt="" class="size-10" />
+      <span class="space-y-1">
+        <span class="block text-base font-semibold tracking-tight text-white">{t("nav.title")}</span>
+        <span class="block text-xs text-slate-400">{t("footer.toolkit")}</span>
+      </span>
+    </a>
 
-      <div class="flex flex-wrap justify-center gap-6 md:gap-10 text-sm font-black tracking-widest">
-        <a href="https://github.com/swcxito/zotero-ai-bar" class="hover:text-white transition-colors min-h-[44px] flex items-center">{typeof t('nav.github') === 'string' ? (t('nav.github') as string).toUpperCase() : 'GITHUB'}</a>
-        <a href="https://github.com/swcxito/zotero-ai-bar/releases" class="hover:text-white transition-colors min-h-[44px] flex items-center">RELEASES</a>
-        <a href="https://github.com/swcxito/zotero-ai-bar/issues" class="hover:text-white transition-colors min-h-[44px] flex items-center">SUPPORT</a>
-      </div>
+    <nav aria-label={lang === "en" ? "Footer" : "页脚"} class="flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium">
+      <a href={installHref} class="min-h-8 transition hover:text-white">{t("nav.docs")}</a>
+      <a href={downloadsHref} class="min-h-8 transition hover:text-white">{t("nav.downloads")}</a>
+      <a href="https://github.com/swcxito/zotero-ai-bar/releases" target="_blank" rel="noopener noreferrer" class="min-h-8 transition hover:text-white">{t("footer.releases")}</a>
+      <a href="https://github.com/swcxito/zotero-ai-bar/issues" target="_blank" rel="noopener noreferrer" class="min-h-8 transition hover:text-white">{t("footer.support")}</a>
+    </nav>
 
-      <div class="text-xs md:text-sm text-center md:text-right space-y-1">
-        <p class="font-bold">© {new Date().getFullYear()} SWCXITO. {t('footer.license')}</p>
-        <p class="text-slate-400">{t('footer.madeWith')}</p>
-      </div>
+    <div class="flex flex-wrap gap-3 text-sm font-medium">
+      <a href="https://afdian.com/a/fukeke" target="_blank" rel="noopener noreferrer" class="rounded-full border border-slate-700 px-4 py-2 transition hover:border-rose-500 hover:text-white">{t("hero.button.sponsor.afdian")}</a>
+      <a href="https://www.buymeacoffee.com/fukeke" target="_blank" rel="noopener noreferrer" class="rounded-full border border-slate-700 px-4 py-2 transition hover:border-rose-500 hover:text-white">{t("hero.button.sponsor.coffee")}</a>
     </div>
   </div>
+
+  <div class="mx-auto mt-10 flex max-w-7xl flex-col gap-2 border-t border-slate-800 pt-5 text-xs leading-6 text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+    <p>© {new Date().getFullYear()} SWCXITO. {t("footer.license")}</p>
+    <p>{t("footer.madeWith")}</p>
+  </div>
 </footer>
+
+<SponsorFloat />

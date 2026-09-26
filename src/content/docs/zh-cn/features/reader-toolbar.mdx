@@ -1,206 +1,28 @@
 ---
 title: 阅读器工具栏
-description: 选中文本后的 AI 快捷操作工具栏
+description: 在文献阅读中快速处理选中文本
 ---
 
-import { Aside, Card, Steps, Icon } from '@astrojs/starlight/components';
+import DocIllustration from '../../../../components/DocIllustration.astro';
 
-<sub style="color: var(--sl-color-gray-3);">该章节由人工智能生成</sub>
+## 选中文本后
 
-## 工具栏介绍
+在 PDF 阅读器中选中文字，工具栏会提供解释、翻译、智能复制和总结等操作。它们面向当前选区，适合处理眼前的阅读问题；如果工具栏没有出现，请先确认已配置可用模型。
 
-在阅读 PDF 文献时，选中任意文本后，会自动弹出 AI 工具栏，提供快捷的 AI 功能入口。工具栏紧贴选中文本，操作便捷，不打断阅读流畅性。
+<DocIllustration kind="reader" lang="zh-cn" />
 
-<Aside type="tip">
-  工具栏会在选中文字后自动出现，如果未出现，请检查是否已配置 AI 模型。
-</Aside>
+解释适合厘清术语或段落含义，翻译用于处理单词、缩写和段落，智能复制可整理从 PDF 复制出的文本，总结则提炼选区要点。具体结果取决于所选内容和当前模型。
 
-## 快捷操作按钮
+## 继续提问
 
-### <Icon name="open-book" /> 解释 (Explain)
-
-根据选中文本的内容类型，自动选择合适的解释策略：
-
-**概念/术语**
-- 清晰定义 "这是什么"
-- 用通俗语言解释，无需领域知识也能理解
-- 举例说明常见用法
-
-**结论/论断**
-- 解释推理逻辑，逐步分析
-- 说明结论是如何得出的
-- 补充必要的背景知识
-
-**一般文本**
-- 释义核心含义
-- 分析潜在影响
-- 澄清复杂表达
-
-<Card title="解释功能示例" icon="open-book">
-**选中术语：** "photosynthesis"
-
-**AI 回复示例：**
-```markdown
-## Photosynthesis（光合作用）
-
-**定义**：绿色植物和其他一些生物利用光能将二氧化碳和水转化为有机物质并释放氧气的过程。
-
-**关键要素**：
-- **光反应**：发生在类囊体膜上，产生 ATP 和 NADPH
-- **暗反应**（卡尔文循环）：发生在叶绿体基质中，固定 CO₂
-
-**重要性**：
-- 地球上几乎所有生命能量的最终来源
-- 维持大气中氧气和二氧化碳的平衡
-```
-</Card>
-
-### <Icon name="translate" /> 翻译 (Translate)
-
-智能识别选中文本的类型，提供针对性的翻译：
-
-**单词翻译**
-- 显示国际音标 (IPA)
-- 当前语境下的精确含义
-- 其他常见词性和含义
-
-**缩写识别**
-- 自动识别学术缩写（如 NASA、AI、RNA）
-- 展开英文全称
-- 提供中文翻译和简要解释
-
-**段落翻译**
-- 流畅的学术风格翻译
-- 保留原文的段落结构
-- 适合直接引用
-
-<Card title="翻译功能示例" icon="translate">
-**单词翻译示例：**
-
-**Context:** Work adopted a <selected>single</selected> green micro-LED.
-
-**Output:**
-```
-**single**
-`/ˈsɪŋɡ(ə)l/`
-**adj. 单一的,单个的**
------
-adj. 独自的;单身的
-n. 单曲
-```
-
-**缩写翻译示例：**
-
-**Context:** Research by <selected>NASA</selected> shows...
-
-**Output:**
-```
-**NASA**
-`National Aeronautics and Space Administration`
-abbr. 美国国家航空航天局
-负责民用太空计划、航空研究和太空研究的机构
-```
-</Card>
-
-### <Icon name="document" /> 智能复制 (Smart Copy)
-
-清理和格式化选中文本，专为从 PDF 复制内容优化：
-
-**清理文档噪声**
-- 删除页眉页脚（如 "Journal of Physics | Volume 23"）
-- 移除页码标记（如 "- 23 -"、"Page 42"）
-- 修复分栏导致的断词问题
-- 移除水印和元数据
-
-**公式格式化**
-- 识别希腊字母（α, β, γ, Δ, Σ 等）
-- 转换为标准 LaTeX 语法，支持公式块优化
-- 正确处理上下标（x₁, x²）
-- 支持运算符（±, ×, ÷, ≈, ≠, ≤, ≥ 等）
-- 自动 LaTeX 语法纠错，修复常见格式问题
-
-**语言保持**
-- 保持原文语言，不做翻译
-- 保留学术术语的原貌
-- 维持原文的学术风格
-
-<Card title="智能复制示例" icon="document">
-**输入（PDF 原文）：**
-```
---- Page 42 ---
-The relationship between energy and mass is given by Einstein's
-famous equation E=mc². This fundamental principle
-————————————————————
-Journal of Physics | Volume 23
-————————————————————
-shows that energy E and mass m are interchangeable.
-```
-
-**输出（智能复制后）：**
-```
-The relationship between energy and mass is given by Einstein's famous equation $ E = mc^2 $. This fundamental principle shows that energy $ E $ and mass $ m $ are interchangeable.
-```
-</Card>
-
-### <Icon name="pen" /> 总结 (Summarize)
-
-在 **更多** (⋮) 菜单中，可以访问总结功能：
-
-- 简洁总结选中文本的核心要点
-- 提取关键信息
-- 适合快速了解段落大意
-
-## 自定义提问
-
-工具栏还提供一个输入框，您可以针对选中的文本进行自定义提问：
-
-<Steps>
-1. 在输入框中输入您的问题
-2. 按 **Enter** 发送（Shift+Enter 换行）
-3. AI 将结合选中的文本内容回答您的问题
-</Steps>
-
-<Aside type="tip">
-  自定义提问会自动包含您选中的文本作为上下文，无需在问题中重复粘贴。您可以直接问"这个结论的依据是什么？"或"请详细解释这个方法"。
-</Aside>
-
-**示例问题：**
-- "这个方法的主要局限性是什么？"
-- "请用简单的语言解释这个理论"
-- "这个研究与之前的研究有什么不同？"
-- "请列出这个实验的关键步骤"
+选中内容后，也可以在工具栏输入问题。选区会随问题一并提供给 AI，无需再次粘贴；问题用自己的话描述即可。需要连续讨论时，可在对话窗口继续追问。
 
 ## 更多操作
 
-点击 **更多**（⋮）按钮，可以访问：
+工具栏的「更多」菜单还会列出内置总结和你在设置中创建的自定义操作。自定义操作的名称和顺序可在提示词设置中调整。
 
-- 内置的 **总结** 功能
-- 您自定义的提示词列表
+## 快捷键与设置
 
-自定义提示词会按照您在设置中的排序显示在此处。使用**拖拽排序**提示词编辑器，自由调整排列顺序。
+在输入框中按 **Enter** 发送，按 **Shift + Enter** 换行；按 **Esc** 关闭工具栏。若术语缺少语境，可在设置中启用「扩展选区内容」；默认会补充选区前后的少量文本。
 
-## 快捷键
-
-| 快捷键 | 功能 |
-|--------|------|
-| **Enter** | 发送消息（在输入框中） |
-| **Shift + Enter** | 在输入框中换行 |
-| **Esc** | 关闭 AI 工具栏 |
-
-## 使用技巧
-
-<Aside type="tip" title="提高 AI 回复质量的建议">
-1. **精确选中** - 选择最相关的句子或段落，避免选中过多无关内容
-2. **善用上下文** - 如果选中的是专业术语，建议多选一些上下文帮助 AI 理解
-3. **明确提问** - 在自定义提问时，具体的问题通常能得到更好的回答
-4. **结合对话** - 对同一个主题进行多轮追问，深入理解文献
-</Aside>
-
-## 配置选项
-
-在设置中可以调整以下与工具栏相关的选项：
-
-- **扩展选区内容** - 自动获取选中文本前后的内容作为上下文
-- **扩展选区大小** - 设置前后各获取多少字符（默认 70 字符）
-
-→ 详细设置请参考：[提示词设置](/zh-cn/reference/prompt-settings)
+→ 参阅[提示词设置](/zh-cn/reference/prompt-settings)了解选区和自定义操作。
