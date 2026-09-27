@@ -1,0 +1,6 @@
+---
+import SiteTitle from '@astrojs/starlight/components/SiteTitle.astro';
+import BetaBadge from './BetaBadge.astro';
+---
+<div class="docs-brand"><SiteTitle {...Astro.props} /><BetaBadge /></div>
+<style>.docs-brand { display: flex; align-items: center; gap: .4rem; min-width: 0; }</style>

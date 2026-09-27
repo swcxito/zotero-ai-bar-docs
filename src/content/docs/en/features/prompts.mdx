@@ -3,17 +3,18 @@ title: Prompts and Custom Actions
 description: Use built-in reading actions or add your own
 ---
 
-import DocIllustration from '../../../../components/DocIllustration.astro';
+import DocScreenshot from '../../../../components/DocScreenshot.astro';
 
 ## Built-in actions
 
 The reader toolbar includes actions to explain a selection, translate text, clean content copied from a PDF, and summarize a passage. You can also ask a question about the selection. Results depend on the selected text and model; check important details against the source.
 
-<DocIllustration kind="actions" lang="en" />
 
 ## Create a custom action
 
 If you repeat the same kind of analysis, add a custom action under **Edit → Settings → AI Bar → Prompt**. Give it a name and instructions, then save. It will appear in the reader toolbar’s **More** menu.
+
+<DocScreenshot src="/screenshots/prompt-editor-zh.jpg" alt="Give the action a name, description and instructions, then save it for reuse. This example has not been saved. Screenshot of the Chinese interface." caption="Give the action a name, description and instructions, then save it for reuse. This example has not been saved. Screenshot of the Chinese interface." />
 
 A custom action can include the selected-text variable so it runs on the current selection. You can edit, remove, and reorder actions in settings. Keep only the instructions you expect to reuse rather than building a long template for every task.
 

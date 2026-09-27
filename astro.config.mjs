@@ -47,6 +47,7 @@ export default defineConfig({
         },
       },
       components: {
+        SiteTitle: "./src/components/DocsSiteTitle.astro",
         Footer: "./src/components/StarlightFooter.astro",
       },
       social: [

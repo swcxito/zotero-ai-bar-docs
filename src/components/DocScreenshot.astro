@@ -1,0 +1,26 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption: string;
+  portrait?: boolean;
+  width?: number;
+  height?: number;
+}
+const { src, alt, caption, portrait = false } = Astro.props;
+const width = Astro.props.width ?? (portrait ? 1000 : 1600);
+const height = Astro.props.height ?? (portrait ? 1496 : src.includes("prompt-editor") ? 1156 : 1256);
+---
+<figure class:list={["not-content", "doc-screenshot", { portrait }]}>
+  <a href={src} target="_blank" rel="noopener" aria-label={alt}>
+    <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+  </a>
+  <figcaption>{caption}</figcaption>
+</figure>
+<style>
+  .doc-screenshot { margin: 1.75rem 0; }
+  .doc-screenshot a { display: block; border: 1px solid var(--sl-color-hairline); border-radius: .8rem; overflow: hidden; }
+  .doc-screenshot img { display: block; width: 100%; height: auto; margin: 0; }
+  .doc-screenshot.portrait { max-width: 25rem; margin-inline: auto; }
+  .doc-screenshot figcaption { margin-top: .65rem; color: var(--sl-color-gray-2); font-size: .85rem; line-height: 1.6; }
+</style>

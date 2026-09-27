@@ -3,11 +3,24 @@ title: 模型设置
 description: 选择模型并调整对话参数
 ---
 
+import DocScreenshot from '../../../../components/DocScreenshot.astro';
+
 在 Zotero 打开 **编辑 → 设置 → AI 工具栏**，即可选择当前模型或调整默认对话行为。添加服务商和模型的步骤见[添加模型服务](/zh-cn/guides/addmodel)。
+
+
+<DocScreenshot src="/screenshots/settings-zh.jpg" alt="模型设置入口：当前模型、生成参数、默认对话模式与思考强度。图中数值仅为示例。" caption="模型设置入口：当前模型、生成参数、默认对话模式与思考强度。图中数值仅为示例。" />
 
 ## 选择模型
 
 从「模型选择」菜单中选取已配置的模型，修改后立即用于后续请求。点击「编辑模型」可添加服务商、填写凭据和管理模型。
+
+### 使用 ChatGPT 订阅
+
+除 API Key 服务商外，也支持通过 Codex 使用 **ChatGPT 订阅**。在「编辑模型」中点击 **连接 ChatGPT**，按提示登录具备 Codex 使用权限的账号，再选择已连接的模型。需要先在电脑上安装插件支持的 Codex 运行时；具体步骤见 [ChatGPT 订阅接入](/zh-cn/reference/codex-integration)。
+
+可用模型与额度取决于账号方案。ChatGPT 订阅登录与 API Key 计费分别管理，详见 [OpenAI 登录说明](https://developers.openai.com/codex/auth)。
+
+<DocScreenshot src="/screenshots/chatgpt-connect-zh.png" alt="连接 ChatGPT 后的模型管理器：订阅方案与可用模型列表。邮箱和 API Key 已遮盖。" caption="连接成功后，模型管理器会显示订阅方案和可用模型。邮箱和 API Key 已遮盖。" width={1600} height={1200} />
 
 ## 默认对话模式
 

@@ -3,17 +3,18 @@ title: 提示词功能
 description: 使用内置阅读操作，或创建自己的自定义操作
 ---
 
-import DocIllustration from '../../../../components/DocIllustration.astro';
+import DocScreenshot from '../../../../components/DocScreenshot.astro';
 
 ## 内置操作
 
 阅读器工具栏提供几种常用操作：解释选区、翻译文字、整理从 PDF 复制的内容，以及总结选区。工具栏也支持围绕选区直接提问。不同操作会结合当前选区和模型生成结果；请核对重要信息与原文。
 
-<DocIllustration kind="actions" lang="zh-cn" />
 
 ## 创建自定义操作
 
 如果你经常重复相同的分析任务，可以在 **编辑 → 设置 → AI 工具栏 → 提示词** 中创建自定义操作。填写名称和内容后保存，之后即可从阅读器工具栏的「更多」菜单调用。
+
+<DocScreenshot src="/screenshots/prompt-editor-zh.jpg" alt="填写名称、说明和提示词内容，再保存为可复用操作。图中为未保存的示例。" caption="填写名称、说明和提示词内容，再保存为可复用操作。图中为未保存的示例。" />
 
 自定义内容可使用选区变量，让操作针对当前选中的文字。你可以在设置中编辑、删除和调整操作顺序；无需为每种任务预设冗长模板，保留真正会重复使用的指令即可。
 
