@@ -30,6 +30,12 @@ A conversation includes recent chat history. Reader-toolbar questions also inclu
 
 Attaching full text can use substantially more of a model’s context. Use it for questions that depend on the paper as a whole; for a focused question, start from a passage instead.
 
+## Empty conversations and poetry
+
+New conversations show a greeting. When Zotero uses a Chinese locale, empty conversations in the global assistant, article chats, and translation views show a poem and attribution. Click the poem to refresh it, or use the retry control if the first load fails. The empty view disappears when the conversation starts.
+
+The global assistant uses the Jinrishici v2 primary service, attempted at most five times per plugin session across all global-assistant conversations, including initial loads and manual refreshes. Article chats and translation views use the legacy Jinrishici v1 fallback service directly, without consuming that quota. The global assistant also uses the fallback after reaching the limit or a failed primary request. If the legacy service fails, the plugin tries Hitokoto; if all fail, it keeps the previous poem. Poetry comes from external services and does not use your configured chat model.
+
 ## Clear a conversation
 
 The clear control in sidebar mode applies to the current document’s conversation. In the separate window, it clears the window’s conversation history. Copy anything you need to keep before clearing.
