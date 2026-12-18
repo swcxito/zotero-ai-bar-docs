@@ -2,6 +2,7 @@
 
 [![Website](https://img.shields.io/badge/Website-zotero.fukeke.com-e11d48?style=flat-square)](https://zotero.fukeke.com)
 [![Plugin Repo](https://img.shields.io/badge/Plugin-swcxito%2Fzotero--ai--bar-181717?style=flat-square&logo=github)](https://github.com/swcxito/zotero-ai-bar)
+[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey?style=flat-square)](LICENSE)
 
 [Zotero AI Bar](https://github.com/swcxito/zotero-ai-bar) 的中英文官网与使用文档源码，线上地址：<https://zotero.fukeke.com>。
