@@ -14,9 +14,10 @@ import DocScreenshot from '../../../../components/DocScreenshot.astro';
 
 从「模型选择」菜单中选取已配置的模型，修改后立即用于后续请求。点击「编辑模型」可添加服务商、填写凭据和管理模型。
 
-### 使用 ChatGPT 订阅
+### 使用 ChatGPT 或 Claude 订阅
 
-除 API Key 服务商外，也支持通过 Codex 使用 **ChatGPT 订阅**。在「编辑模型」中点击 **连接 ChatGPT**，按提示登录具备 Codex 使用权限的账号，再选择已连接的模型。需要先在电脑上安装插件支持的 Codex 运行时；具体步骤见 [ChatGPT 订阅接入](/zh-cn/reference/codex-integration)。
+- 使用 **ChatGPT** 时，在「编辑模型」点击「连接 ChatGPT」。插件会先检查本机的 Codex 登录。参见 [ChatGPT 订阅接入](/zh-cn/reference/codex-integration)。
+- 测试版也支持 **Claude Code**。在「连接 ChatGPT」旁的下拉菜单选择「连接 Claude Code」。参见 [Claude Code 订阅接入](/zh-cn/reference/claude-code-integration)。
 
 可用模型与额度取决于账号方案。ChatGPT 订阅登录与 API Key 计费分别管理，详见 [OpenAI 登录说明](https://developers.openai.com/codex/auth)。
 

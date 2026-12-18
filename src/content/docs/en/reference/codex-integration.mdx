@@ -3,32 +3,35 @@ title: ChatGPT Subscription Integration
 description: Requirements, sign-in, and access boundaries for ChatGPT subscription integration.
 ---
 
-Zotero AI Bar supports ChatGPT subscriptions through a Codex runtime already installed on your computer. This option is separate from API-key providers.
+Zotero AI Bar uses a local Codex runtime to connect to a ChatGPT subscription. The controls below apply to [v1.6.11](https://github.com/swcxito/zotero-ai-bar/releases/tag/v1.6.11).
 
-Runtime compatibility is restricted to versions that have passed the project's tool-permission audit. The supported version list can change; check the plugin release notes. The integration currently supports macOS and Windows.
+## Install Codex
 
-## Requirements
+This integration supports macOS and Windows. It requires a ChatGPT account with Codex access and a Codex runtime at or above `0.154.0-alpha.6.2` that passes the plugin's feature checks.
 
-- Install a compatible Codex desktop runtime or CLI and sign in with an eligible ChatGPT account.
-- Use a runtime version explicitly enabled by the current plugin build. An installed but unverified runtime is rejected.
-- Configure Zotero's network proxy if required by your environment. The child process follows Zotero's proxy settings; incompatible per-destination proxy rules are reported instead of silently bypassed.
+- If you have the Codex desktop app or CLI, you can connect directly. On macOS, AI Bar also checks for a runtime bundled with the ChatGPT desktop app.
+- To install from AI Bar, select **Connect ChatGPT** in **Edit Models**, expand **Runtime settings** on the card, and choose **Install CLI**. This uses npm and requires Node.js and npm. You can also follow the [official Codex installation guide](https://learn.chatgpt.com/docs/codex/cli).
 
-The plugin does not bundle a runtime or automatically download one. It may provide links to the Codex app or CLI, and a runtime path can be selected manually if detection does not find it.
+AI Bar checks desktop runtimes, the system CLI, and the manually chosen executable in that order. The desktop app can be closed.
 
 ## Connect
 
-1. In Zotero, open **Edit → Settings → AI Bar**.
-2. Open the model/provider settings and choose **Connect ChatGPT** near the provider controls.
-3. Complete sign-in in the browser. Zotero AI Bar shows the Codex subscription card after the runtime confirms the account.
-4. Select a model from the card or chat input, then use the chat as usual. Choose Agent mode when the assistant should call Zotero tools.
+1. In Zotero, go to **Settings → AI Bar → Edit Models** and select **Connect ChatGPT**. The card opens and automatically checks for a runtime and sign-in.
+2. AI Bar tries to reuse your local Codex sign-in. If it finds no existing sign-in, follow the prompt to authorize in your browser.
+3. If detection cannot find the runtime, expand **Runtime settings** and select **Choose executable**. After choosing or installing the CLI, select **Check login**.
+4. Once connected, check the models you want to enable on the card, then choose one from the chat model menu.
 
-If you already use Codex on this computer, the plugin tries to reuse that sign-in. Otherwise, it can keep a separate sign-in under the Zotero profile. Codex manages its own credentials; Zotero AI Bar does not parse or copy tokens.
+Codex manages credentials for a separate AI Bar sign-in under the Zotero profile.
+
+## Use ChatGPT apps in Agent mode
+
+**ChatGPT apps (Agent mode)** starts collapsed and loads the app list when expanded. Check the connected apps available to your account. Changes apply from the next Agent turn. After connecting a new app in ChatGPT, select **Refresh apps**. App availability depends on your account and Codex runtime.
 
 ## What the integration can access
 
 - The plugin opens the installed runtime's app-server process and communicates over standard input and output.
-- Only the Zotero tools registered by the plugin are made available. Existing MCP servers are disabled for these sessions.
-- Shell, general command execution, apps, browser access, and arbitrary local-file access stay disabled.
+- Agent mode can use the Zotero tools registered by the plugin and the ChatGPT apps checked on the card. Other MCP servers configured in Codex remain disabled.
+- Shell, general command execution, browser access, and arbitrary local-file access stay disabled.
 - Document access continues through Zotero's item and reader APIs. In Agent mode, supported tools can search library records, read available document text, or capture an open PDF page.
 - The integration does not automatically switch to API-key billing if Codex sign-in or a request fails.
 
@@ -36,6 +39,8 @@ Codex still processes requests under the account and service terms that apply to
 
 ## Disconnect and troubleshooting
 
-Removing the Codex card disconnects Zotero AI Bar; it does not sign you out of the Codex desktop app or CLI. If detection fails, use the runtime picker in settings. If a runtime is rejected, update to a version listed as supported by the plugin instead of bypassing the check.
+- Before connecting or while waiting for browser authorization, select **Cancel connection** to the right of **Runtime settings** to stop the check and hide the card.
+- Once connected, select **Disconnect** in the same place. A reused desktop or CLI sign-in stays active. A separate AI Bar sign-in is signed out.
+- If the program is missing, confirm the CLI is installed or use **Choose executable**. If its version is incompatible, check the minimum version and the diagnostic message on the card. If your network requires a proxy, configure it in Zotero and retry.
 
 For common setup steps, see [Releases & Feedback](/en/reference/working). Report integration issues through [GitHub Issues](https://github.com/swcxito/zotero-ai-bar/issues) without including credentials or private document content.

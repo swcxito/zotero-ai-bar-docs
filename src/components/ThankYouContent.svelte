@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { plugin } from '../data/plugin';
   import { ui } from '../i18n/ui'; // check path: ../i18n/ui.ts
   import { Download, ExternalLink, Coffee, Heart, Home, Zap } from 'lucide-svelte';
 
@@ -7,7 +8,7 @@
   // @ts-ignore
   const strings = $derived(ui[lang] || ui['en']);
 
-  const downloadUrl = "https://github.com/swcxito/zotero-ai-bar/releases/latest/download/zotero-ai-bar.xpi";
+  const downloadUrl = plugin.downloadUrl;
   const mirrorUrl = "https://github.com/swcxito/zotero-ai-bar/releases";
   const homeUrl = lang === 'en' ? '/' : `/${lang}/`;
   const afdianUrl = "https://afdian.com/a/swcxito";

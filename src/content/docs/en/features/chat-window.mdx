@@ -12,17 +12,26 @@ Zotero AI Bar offers chat in the reader sidebar or a separate window. Use the si
 
 <DocScreenshot src="/screenshots/chat-window-zh.jpg" alt="Separate window: use the header to open history, start a chat or dock the window; type below. Screenshot of the Chinese interface." caption="Separate window: use the header to open history, start a chat or dock the window; type below. Screenshot of the Chinese interface." portrait />
 
+## Article Q&A and Global Assistant
+
+- **Article Q&A** follows the document open in the current reader tab. Use it for the paper in front of you, with Normal, Full Text, or Agent mode. In Agent mode, you can ask it to read a specific page of the open PDF.
+- **Global Assistant** works across your library and always uses Agent mode. Switching reader tabs keeps you in the same global conversation. To find or compare papers, give their titles or select them in the library list and ask the assistant to read the selection.
+
+Starting with **v1.6.11**, Global Assistant can also read the open PDF. When you switch to another PDF, your next message gives the model the new attachment ID. Sending from the library clears the current PDF reference.
+
+If a paper has an original, a translation, or a side-by-side PDF, you can ask for a specific attachment. See [AI reading strategy](/en/reference/prompt-settings#ai-reading-strategy) for how the assistant chooses among a paper’s attachments.
+
 ## Open and switch chat
 
-Open a paper and select the AI assistant in the reader sidebar. To use a separate window, choose **Pop out** in the chat header or set the preferred chat location under **Edit → Settings → AI Bar**. Changing the default location may require restarting Zotero.
+Open a paper and choose **Article Q&A** or **Global Assistant** in the reader sidebar. You can also open Global Assistant from the library. To use a separate window, choose **Pop out** in the chat header or set the preferred chat location under **Edit → Settings → AI Bar**. Changing the default location may require restarting Zotero.
 
-The input accepts multiline text. Press **Enter** to send and **Shift + Enter** for a new line. The model selector and, when supported, reasoning-effort control are available beside the input.
+The input accepts multiline text. Press **Enter** to send and **Shift + Enter** for a new line. Use the model selector beside the input to switch models. If the model supports thinking effort, click the setting next to the sparkle icon to change it.
 
 ## Work with replies
 
-Each reply can be copied or regenerated, and generation can be stopped while it is in progress. When usage information is available from the provider, the reply shows token usage; the input area may also show context-window usage for models with a known limit.
+Replies can be copied, and the latest reply can be regenerated, and generation can be stopped while it is in progress. When usage information is available from the provider, the reply shows token usage; the input area may also show context-window usage for models with a known limit.
 
-The separate window identifies the source document for each reply. This helps when comparing materials, but check the paper itself before relying on a generated claim.
+Zotero citations in replies open the cited document. Web links open in your default browser.
 
 ## Add context when needed
 
@@ -32,7 +41,7 @@ Attaching full text can use substantially more of a model’s context. Use it fo
 
 ## Empty conversations and poetry
 
-New conversations show a greeting. When Zotero uses a Chinese locale, empty conversations in the global assistant, article chats, and translation views show a poem and attribution. Click the poem to refresh it, or use the retry control if the first load fails. The empty view disappears when the conversation starts.
+Starting with v1.6.11-beta.1, if Zotero uses a Chinese locale, empty conversations in the global assistant, article chats, and translation views show a poem and attribution by default. Click the poem to get a new one, or use the retry control if the first load fails. Turn off **Show a poem in new conversations (Chinese UI)** in AI Bar settings to show a greeting in its place.
 
 The global assistant uses the Jinrishici v2 primary service, attempted at most five times per plugin session across all global-assistant conversations, including initial loads and manual refreshes. Article chats and translation views use the legacy Jinrishici v1 fallback service directly, without consuming that quota. The global assistant also uses the fallback after reaching the limit or a failed primary request. If the legacy service fails, the plugin tries Hitokoto; if all fail, it keeps the previous poem. Poetry comes from external services and does not use your configured chat model.
 

@@ -1,49 +1,33 @@
-# Starlight Starter Kit: Basics
+# Zotero AI Bar 文档网站
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+Zotero AI Bar 的中英文官网与使用文档，线上地址：<https://zotero.fukeke.com>。
 
-```
-pnpm create astro@latest -- --template starlight
-```
+使用 Astro、Starlight 和 Svelte，部署到 Cloudflare Workers。插件源码位于相邻的 `../zotero-ai-bar` 仓库；发布信息以 [GitHub Releases](https://github.com/swcxito/zotero-ai-bar/releases) 为准。
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 开发与发布
 
-## 🚀 Project Structure
-
-Inside of your Astro + Starlight project, you'll see the following folders and files:
-
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+```sh
+pnpm install
+pnpm dev
+pnpm build
+pnpm deploy
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+开发预览默认为 `http://localhost:4321`。`pnpm preview` 构建后通过 Wrangler 预览，`pnpm deploy` 将构建结果发布到 `wrangler.toml` 配置的 Worker，需要有效的 Cloudflare 登录。
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+## 内容位置
 
-Static assets, like favicons, can be placed in the `public/` directory.
+- `src/content/docs/en/`、`src/content/docs/zh-cn/`：英文与简体中文指南。
+- `src/i18n/ui.ts`：首页、下载页及公共组件文案。
+- `src/data/plugin.ts`：已核验的插件版本、发布日期、下载地址与最低 Codex 运行时版本。
+- `src/components/SettingsPanelMock.astro`：设置界面导览；文案、默认值与锚点需要随插件同步。
+- `public/screenshots/`、`public/videos/`：截图与演示。
 
-## 🧞 Commands
+## 同步插件信息
 
-All commands are run from the root of the project, from a terminal:
+1. 核对插件源码、最新正式 Release 及 `.xpi` 下载资产。
+2. 更新 `src/data/plugin.ts`、双语「版本与反馈」和「功能概览」。
+3. 按实际实现同步双语功能、设置、集成说明及设置导览；实验性集成状态与插件正式发布状态分别标注。
+4. 构建并检查内部链接、下载入口、中英文页面，再发布并验证线上内容。
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+最近同步为 2026-11-19，对应插件正式版 v1.6.11。

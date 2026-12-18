@@ -1,5 +1,6 @@
 ---
 import { useTranslations, type SupportedLanguage } from '../i18n/utils';
+import { plugin } from "../data/plugin";
 import { Download, FileBox, Zap } from "@lucide/astro";
 
 interface Props {
@@ -41,7 +42,8 @@ const successLink = lang === 'en' ? '/success' : `/${lang}/success`;
           </div>
           
           <div class="space-y-4">
-            <h2 class="font-serif text-3xl font-medium tracking-tight">{t('downloads.latestRelease')}</h2>
+            <h2 class="font-serif text-3xl font-medium tracking-tight">{t('downloads.latestRelease')} · v{plugin.version}</h2>
+            <p class="text-sm text-slate-500 dark:text-slate-400">{t('downloads.releaseDate')}: <time datetime={plugin.releasedAt}>{plugin.releasedAt}</time> · <a href={plugin.releaseUrl} class="underline underline-offset-4">{t('downloads.releaseNotes')}</a></p>
             <div class="flex flex-wrap justify-center gap-3">
               <span class="flex items-center gap-1.5 rounded-full bg-rose-50 px-3 py-1.5 text-sm font-semibold text-rose-900 dark:bg-rose-950/50 dark:text-rose-100">
                 <Zap size={14} class="text-amber-500"/> {t('downloads.compatible')}

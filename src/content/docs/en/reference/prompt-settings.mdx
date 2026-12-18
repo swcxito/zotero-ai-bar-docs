@@ -18,6 +18,15 @@ When enabled, the plugin includes nearby text with the selection. This is useful
 
 When enabled, the plugin includes bibliographic details available from the Zotero item. It is off by default. You can leave it off for a focused question about a passage and enable it when the document’s identity or background matters.
 
+## AI reading strategy
+
+Available starting with **v1.6.11**. This setting applies when Agent reads a paper by its Zotero item and finds multiple PDF attachments.
+
+- **Prefer the original** (default). The plugin looks for markers such as `mono`, `dual`, `compare`, and `zh-CN` in the file name or attachment title. If filtering leaves one candidate, it reads that file. If several remain, it gives the model those candidates. If every candidate has a marker, it gives the model the full list.
+- **Let the model choose**. When multiple attachments are eligible, the model gets the full list.
+
+Agent reads a specific attachment when one is specified. Article Q&A uses the open PDF by default for questions about the current paper, so you can read a translation by opening that PDF.
+
 ## Custom actions
 
 Open the custom prompt editor to create, edit, and remove actions, or change their order in the reader toolbar’s **More** menu. You write the action yourself; use the editor’s selected-text variable when it should apply to the current selection. Keep only instructions you expect to reuse.
@@ -26,6 +35,14 @@ Built-in Explain, Translate, Smart Copy, and Summarize actions need no setup her
 
 ## Translation preferences
 
-Prompt Settings also includes translation options such as automatic translation, a dedicated translation model, and target language. These controls take effect when enabled; available models and output depend on the provider.
+- **Target language** follows Zotero by default, or can be set explicitly.
+- **Auto-translate selection** is off by default. Enable it to translate when text is selected.
+- **Context for automatic translation** can follow selection settings, stay on, or stay off.
+- **Dedicated translation model** uses a configured model when enabled; the default uses the active chat model.
+- **Use translation model for words** is off by default. Enable it as well as the dedicated model option to use that model for single-word selections; otherwise words use the active chat model.
+- **Translation thinking depth** defaults to **Minimum**, with an option to follow chat.
+- **Separate translation tab** is off by default. Enable it to display translations separately from regular chat.
+
+Word translations can show multiple meanings, and turn navigation includes translation previews. Model capabilities and output depend on the provider.
 
 Full-document context is controlled by [Default Chat Mode](/en/reference/model-settings#default-chat-mode). See [Context Management](/en/features/context-management).

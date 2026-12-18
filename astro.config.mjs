@@ -105,6 +105,7 @@ export default defineConfig({
           items: [
             "reference/working",
             "reference/codex-integration",
+            "reference/claude-code-integration",
           ],
         },
       ],

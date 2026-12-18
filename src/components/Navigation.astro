@@ -1,5 +1,5 @@
 ---
-import BetaBadge from "./BetaBadge.astro";
+import ReleaseBadge from "./ReleaseBadge.astro";
 import DayNightButton from "./DayNightButton.astro";
 import {ExternalLink, Languages, FileText, Download, Menu, X} from '@lucide/astro';
 import { useTranslations } from '../i18n/utils';
@@ -27,7 +27,7 @@ const label = lang === 'en' ? '中文' : 'English';
           <span class="text-lg font-semibold tracking-tight text-slate-950 dark:text-white sm:text-xl">
                   {t('nav.title')}
                 </span>
-          <BetaBadge />
+          <ReleaseBadge />
         </a>
       </div>
 

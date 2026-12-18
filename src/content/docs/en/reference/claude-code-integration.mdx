@@ -1,0 +1,24 @@
+---
+title: Claude Code Subscription Integration
+description: Install the Claude Code CLI and connect an existing Claude subscription to Zotero AI Bar.
+---
+
+Starting with the stable [v1.6.11](https://github.com/swcxito/zotero-ai-bar/releases/tag/v1.6.11), Zotero AI Bar can use an existing Claude subscription through the local Claude Code CLI.
+
+## Install the CLI
+
+- Follow the [official Claude Code installation guide](https://code.claude.com/docs/en/setup#install-claude-code).
+- To install from AI Bar, open the menu next to **Connect ChatGPT** in **Edit Models** and choose **Connect Claude Code**. On the card, expand **Runtime settings** and select **Install CLI**. This uses npm and requires Node.js and npm.
+
+## Sign in and connect
+
+1. Run `claude` in a terminal and sign in with a Claude subscription that includes Claude Code access.
+2. In Zotero, go to **Settings → AI Bar → Edit Models**. Open the menu beside **Connect ChatGPT** and choose **Connect Claude Code**. The card opens and automatically checks for a sign-in.
+3. If you already opened the card before signing in, select **Check login** once sign-in is complete. If detection misses the program, use **Choose executable** and select **Check login** again. On Windows, choose `claude.exe`.
+4. Select an available Claude Code model from the chat model menu.
+
+## Use and disconnect
+
+Available models and usage limits depend on your Claude account. In Agent mode, AI Bar provides Zotero tools, including library search, document reading, and PDF page capture. Claude Code's built-in file and terminal tools remain disabled.
+
+Before connecting, choose **Cancel connection** to the right of **Runtime settings** to stop the check and hide the card. Once connected, **Disconnect** in the same place removes Claude Code models from AI Bar. The CLI keeps its sign-in.
