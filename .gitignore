@@ -5,6 +5,9 @@ dist/
 # Cloudflare Wrangler
 .wrangler/
 
+# local raw video assets
+or_video/
+
 # dependencies
 node_modules/
 
